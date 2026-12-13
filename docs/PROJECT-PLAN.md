@@ -1,0 +1,60 @@
+# Project Plan — v0.2 (Draft)
+
+## Purpose
+
+Develop two independent, accessible, technically accurate educational presentations about money and Bitcoin. The audience is a retirement community with attendees approximately ages 65–95. Do not assume that attendees have technical expertise or any particular allocation of assets.
+
+## Deliverables
+
+- Two Google Slides presentations, each 40 minutes, followed by 20 minutes of Q&A.
+- Speaker notes and supplementary Q&A slides for each session.
+- One US Letter, double-sided handout per session.
+- Reproducible historical charts, conceptual diagrams and prepared demonstration screenshots.
+- References and glossary.
+- Public landing page linking to approved view-only presentations, PDF copies, handouts and supporting resources; QR code and readable URL.
+
+## Development milestones
+
+| ID | Milestone | Exit criterion |
+|---|---|---|
+| M00 | Establish repository | Correct local root and origin; parent isolation verified; initial documentation committed and pushed |
+| M01 | Freeze requirements | Presenter approves scope and acceptance criteria |
+| M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation |
+| M03 | Freeze Part II outline | Presenter approves narrative and 40-minute allocation |
+| M04 | Acquire historical data | Sources, acquisition dates, definitions and limitations documented |
+| M05 | Generate charts | Retained inputs, reproducible transformations and automated tests |
+| M06 | Develop diagrams | Technical accuracy and legibility reviewed |
+| M07 | Prepare wallet screenshots | Dedicated test environment; privacy and accuracy reviewed |
+| M08 | Develop Part I slide content | Content reviewed against approved outline |
+| M09 | Develop Part II slide content | Content reviewed against approved outline |
+| M10 | Create Google Slides | Both decks accessible to presenter |
+| M11 | Develop speaker notes | Notes support timed delivery |
+| M12 | Create handouts | Each fits one double-sided US Letter sheet; legible in grayscale |
+| M13 | Prepare Q&A | Likely questions covered; sources recorded |
+| M14 | Review | Accuracy, balance, accessibility and privacy checks pass |
+| M15 | Rehearse Part I | Delivery fits 40 minutes without rushing |
+| M16 | Rehearse Part II | Delivery fits 40 minutes without rushing |
+| M17 | Prepare public distribution | View-only links, PDFs, landing page and QR code verified |
+| M18 | Freeze and publish v1.0 | Presenter approves release and public materials |
+
+## Historical chart work
+
+1. Dollar purchasing power since 1945 using annual CPI-U, normalized to 1945.
+2. Cost of a CPI-indexed basket originally costing $100 in 1945 (inverse of chart 1).
+3. Prices of familiar goods where comparable historical series exist. Do not splice incompatible price series without documenting limitations.
+4. Satoshis per US dollar from the earliest defensible 2009 quotation, with logarithmic scale and early thin-market data clearly distinguished. Do not imply that a Bitcoin exchange rate measures general consumer purchasing power.
+5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections.
+
+Candidate sources: BLS and FRED for CPI; archived early Bitcoin quotations and documented exchange-rate series; Bitcoin Core source and protocol documentation for issuance. No datasets or preliminary numerical charts are accepted until independently checked.
+
+## Demonstration approach
+
+Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a dedicated Signet demonstration wallet and label it as test-network Bitcoin with no intended monetary value. Show viewing, receiving, preparing, verifying, signing and broadcasting a transaction, and independently inspecting it. No live transaction is required. Do not use production wallets or reveal signing credentials, wallet identifiers or personal transaction history.
+
+## Workflow
+
+Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs. Work in discrete review checkpoints. Keep the decision log and current status current. Add directories and files as needed, rather than creating empty placeholders.
+
+## Release criteria
+
+See [Requirements](REQUIREMENTS.md). Final publication requires the presenter's explicit approval. The repository itself is already public; all commits must be suitable for public disclosure.
