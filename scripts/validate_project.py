@@ -10,7 +10,8 @@ from urllib.parse import unquote, urlsplit
 
 REQUIRED = frozenset({
     'README.md', '.gitignore', 'docs/PROJECT-PLAN.md', 'docs/REQUIREMENTS.md',
-    'docs/CURRENT-STATUS.md', 'docs/DECISIONS.md', 'part-1/OUTLINE.md',
+    'docs/CURRENT-STATUS.md', 'docs/DECISIONS.md', 'docs/TRACEABILITY.md',
+    'part-1/OUTLINE.md',
     'part-2/OUTLINE.md', 'docs/CI-SPECIFICATION.md',
     '.github/workflows/ci.yml', 'scripts/validate_project.py',
     'tests/test_validate_project.py',

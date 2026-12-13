@@ -1,0 +1,47 @@
+# Requirements Traceability — v0.1 (Planning baseline)
+
+Maps all 41 approved requirements to intended content, process controls or acceptance evidence. Every row is a coverage plan, not a claim of release compliance. Some controls already exist; evidence must be reviewed and recorded at the appropriate milestone. CI08 checks identifier completeness only, not whether a requirement is satisfied. At M14/M18, record substantive coverage, evidence and disposition for every requirement before release.
+
+| Requirement | Coverage |
+|---|---|
+| R01 | Both outlines, I.1 and II.1; standalone comprehension review |
+| R02 | Both timing tables; CI05; M15/M16 timed rehearsals |
+| R03 | Both outlines and speaker notes; M14 nontechnical review |
+| R04 | I.1, I.8, II.1, II.9; editorial and release review |
+| R05 | M10 Google Slides decks; authoring review |
+| R06 | M12 primary handouts; print and page-count review |
+| R07 | II.7; M07 prepared screenshots |
+| R08 | II.7; M07 device and privacy review |
+| R09 | I.4; M04/M05 CPI data and charts |
+| R10 | I.7; M04/M05 sats/USD data and chart |
+| R11 | M17/M18 GitHub publication; unauthenticated access check |
+| R12 | I.9, II.10; M12/M17 QR and URL verification |
+| R13 | M04–M14 source register and claim review |
+| R14 | Repository and Markdown sources; ongoing Git workflow |
+| R15 | M04/M05 retained data, provenance, transformations and tests |
+| R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
+| R17 | I.1, II.1; editorial review of slides, handouts and links |
+| R18 | M10/M12/M14 legibility, contrast and grayscale print review |
+| R19 | I.2, I.5; ownership and custody comparison |
+| R20 | I.6, II.2, II.4; node-count and trust-model review |
+| R21 | I.7, II.3, II.4; Q14/Q35 supplementary slides |
+| R22 | II.5–II.8; I.7 introductory treatment |
+| R23 | I.8, II.8–II.9; Q&A, handouts and risk review |
+| R24 | I.9, II.10; BIBLIOGRAPHY.md; M13 numbered FAQ slides |
+| R25 | Both outlines, learning-objective tables; M14 comprehension review |
+| R26 | I.3, I.7; consistent comparison criteria and trade-offs |
+| R27 | I.4, I.7; M04/M05 methodology and chart labeling review |
+| R28 | I.8, II.9; Q37 supporting explanation |
+| R29 | I.7; Q08 supplementary answer |
+| R30 | M10/M14 slide typography inspection and exception review |
+| R31 | M14 nontechnical reviewer for each presentation |
+| R32 | This matrix; CI08 identifier check; M14/M18 substantive coverage review |
+| R33 | M04/M06/M07/M14/M18 data, image and publication license review |
+| R34 | M17/M18 deck and handout version and publication-date checks |
+| R35 | I.9, II.10; M12/M17 approved reporting email and corrections URL |
+| R36 | CI workflow and GitHub Actions push evidence; pull-request trigger inspection |
+| R37 | Local CI gate and offline validator; local execution evidence |
+| R38 | Validator tests; CI execution evidence |
+| R39 | CI workflow permissions and pinned checkout; dependency review |
+| R40 | M18 release commit deterministic CI results |
+| R41 | Pre-push staged review, limited CI09 screening and M14 privacy review |

@@ -11,6 +11,7 @@ def fixture():
     files = {name: b'# Document\n' for name in REQUIRED}
     files['docs/REQUIREMENTS.md'] = b'# Requirements\n\n| ID | Requirement |\n|---|---|\n| R01 | Example |\n| R02 | Example |\n'
     files['docs/PROJECT-PLAN.md'] = b'# Plan\n\n| ID | Milestone | Exit criterion |\n|---|---|---|\n| M00 | Start | Done |\n| M01a | CI | Done |\n| M01 | Review | Done |\n'
+    files['docs/TRACEABILITY.md'] = b'| Requirement | Coverage |\n|---|---|\n| R01 | Pending |\n| R02 | Pending |\n'
     for number, roman in [(1, 'I'), (2, 'II')]:
         files[f'part-{number}/OUTLINE.md'] = (
             f'# Outline\n\n| Section | Minutes |\n|---|---:|\n'
@@ -96,6 +97,10 @@ class ProjectTests(unittest.TestCase):
     def test_BB_malformed_milestone(self):
         self.change('docs/PROJECT-PLAN.md', 'M01a', 'M1a')
         self.fails('CI07')
+
+    def test_BB_absent_traceability_file(self):
+        del self.files['docs/TRACEABILITY.md']
+        self.fails('CI01')
 
     def test_BB_missing_traceability(self):
         self.files['docs/TRACEABILITY.md'] = b'| Requirement | Coverage |\n|---|---|\n| R01 | Pending |\n'

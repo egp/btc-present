@@ -1,4 +1,4 @@
-# Project Plan — v0.5 (Working plan)
+# Project Plan — v0.6 (Working plan)
 
 ## Purpose
 
@@ -21,7 +21,7 @@ Develop two independent, accessible, technically accurate educational presentati
 | M01a | Establish continuous integration | Local validation and tests pass; GitHub Actions green; CI coverage documented |
 | M01 | Freeze requirements | Presenter approves scope and acceptance criteria |
 | M03 | Freeze Part II outline | Presenter approves narrative and 40-minute allocation; precedes M02 |
-| M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation, including preview of approved Part II |
+| M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation, including preview of approved Part II; traceability coverage plan established |
 | M04 | Acquire historical data | Sources, acquisition dates, definitions and limitations documented |
 | M05 | Generate charts | Retained inputs, reproducible transformations and automated tests |
 | M06 | Develop diagrams | Technical accuracy and legibility reviewed |
@@ -56,8 +56,8 @@ Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a d
 
 ## Workflow
 
-Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (README, decision log, project plan and traceability when introduced), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders.
+Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (README, decision log, project plan and traceability), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders.
 
 ## Release criteria
 
-See [Requirements](REQUIREMENTS.md). Final publication requires the presenter's explicit approval. The repository itself is already public; all commits must be suitable for public disclosure.
+See [Requirements](REQUIREMENTS.md) and [traceability](TRACEABILITY.md). Final publication requires the presenter's explicit approval. The repository itself is already public; all commits must be suitable for public disclosure.

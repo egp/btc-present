@@ -1,4 +1,4 @@
-# Continuous Integration — v0.1
+# Continuous Integration — v0.2
 
 M01a establishes an offline structural gate, run on every push and pull request, and available for manual workflow dispatch. CI does not establish factual accuracy or approve publication.
 
@@ -25,11 +25,11 @@ The validator reads tracked blobs from the Git index, not unstaged or untracked 
 | CI05 | Outline budgets | Missing/malformed timing table, nonpositive duration, inconsistent section IDs/headings, presentation not exactly 40 minutes, Q&A not 20 minutes |
 | CI06 | Requirement IDs | Missing/malformed designated table, invalid or duplicate IDs |
 | CI07 | Milestone IDs | Missing/malformed designated table, invalid or duplicate IDs; letter suffix permitted |
-| CI08 | Traceability | If the matrix exists, its requirement IDs must match the requirements exactly, without duplicates |
+| CI08 | Traceability | The required matrix must contain exactly the requirement IDs, without duplicates |
 | CI09 | Limited confidentiality screening | Prohibited wallet/credential filenames or recognizable private/extended key-like patterns in supported text |
 | CI10 | Repository hygiene | Prohibited cache, environment or generated local artifact filenames |
 
-CI08 is explicitly SKIP until a traceability matrix is introduced. Its designated header is `Requirement` and `Coverage`; use one row per requirement. A pending coverage entry is permitted during development. This check does not establish substantive coverage. Once the matrix is adopted, require its presence and add a release completeness gate.
+The traceability matrix is now required by CI01, and CI08 checks its identifiers. If the file is absent, CI01 fails and CI08 is skipped. Its designated header is `Requirement` and `Coverage`; use one row per requirement. A pending coverage entry is permitted during development. This check does not establish substantive coverage; release completeness remains a separate gate.
 
 CI05 expects a `Section` / `Minutes` table followed by `## I.n` or `## II.n` section headings in sequential order. The final two timing rows must be `Presentation total` and `Q&A`. CI06 and CI07 check the designated ID tables in the requirements and project plan. Identifiers must be unique and syntactically valid, but gaps are not prohibited.
 

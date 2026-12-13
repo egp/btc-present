@@ -11,6 +11,7 @@ Each session consists of 40 minutes of presentation and 20 minutes of questions 
 
 - [Project plan](docs/PROJECT-PLAN.md)
 - [Requirements](docs/REQUIREMENTS.md)
+- [Requirements traceability](docs/TRACEABILITY.md)
 - [Current status](docs/CURRENT-STATUS.md)
 - [Decision log](docs/DECISIONS.md)
 - [CI specification](docs/CI-SPECIFICATION.md)
@@ -26,4 +27,4 @@ The purpose is education, not investment advice, solicitation or sales. No produ
 
 ## Status
 
-Requirements and Part II outline v1.0 approved; Part I and the Q&A bank remain drafts. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
+Requirements and both presentation outlines v1.0 approved; initial requirements traceability is in place. Historical data acquisition is next after verification of the Part I freeze. The Q&A bank remains a draft. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
