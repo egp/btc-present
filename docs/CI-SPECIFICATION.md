@@ -1,0 +1,44 @@
+# Continuous Integration — v0.1
+
+M01a establishes an offline structural gate, run on every push and pull request, and available for manual workflow dispatch. CI does not establish factual accuracy or approve publication.
+
+## Local gate
+
+Requires Git and Python 3.10 or later; no third-party Python packages or network access are required. Run from the repository root after staging the intended changes:
+
+```zsh
+git diff --cached --check
+python3 scripts/validate_project.py
+python3 -m unittest discover -s tests -v
+```
+
+The validator reads tracked blobs from the Git index, not unstaged or untracked files. The validator and tests themselves execute from the working tree; ensure their versions match the staged versions before committing. Inspect the staged diff for confidential information before any push. GitHub CI runs after disclosure to the public repository and cannot prevent an initial disclosure.
+
+## Coverage
+
+| ID | Deterministic gate | Failure condition |
+|---|---|---|
+| CI01 | Required files | Missing baseline or CI file |
+| CI02 | Markdown subset | Unclosed fenced code block |
+| CI03 | Text whitespace | Invalid UTF-8, CR line endings, missing final newline in nonempty text, trailing spaces/tabs |
+| CI04 | Relative links | Simple inline Markdown link/image targets absent from the tracked snapshot |
+| CI05 | Outline budgets | Missing/malformed timing table, nonpositive duration, inconsistent section IDs/headings, presentation not exactly 40 minutes, Q&A not 20 minutes |
+| CI06 | Requirement IDs | Missing/malformed designated table, invalid or duplicate IDs |
+| CI07 | Milestone IDs | Missing/malformed designated table, invalid or duplicate IDs; letter suffix permitted |
+| CI08 | Traceability | If the matrix exists, its requirement IDs must match the requirements exactly, without duplicates |
+| CI09 | Limited confidentiality screening | Prohibited wallet/credential filenames or recognizable private/extended key-like patterns in supported text |
+| CI10 | Repository hygiene | Prohibited cache, environment or generated local artifact filenames |
+
+CI08 is explicitly SKIP until a traceability matrix is introduced. Its designated header is `Requirement` and `Coverage`; use one row per requirement. A pending coverage entry is permitted during development. This check does not establish substantive coverage. Once the matrix is adopted, require its presence and add a release completeness gate.
+
+CI05 expects a `Section` / `Minutes` table followed by `## I.n` or `## II.n` section headings in sequential order. The final two timing rows must be `Presentation total` and `Q&A`. CI06 and CI07 check the designated ID tables in the requirements and project plan. Identifiers must be unique and syntactically valid, but gaps are not prohibited.
+
+## Tests and security boundary
+
+The tests use synthetic fixtures and a temporary Git repository. The workflow uses Ubuntu 24.04, its supplied Python interpreter, a full-SHA-pinned checkout action (v4.2.2), read-only contents permission, no persisted checkout credentials, and no project secrets. The runner image and interpreter patch version are not frozen; reevaluate them as dependencies evolve.
+
+The Markdown checks are intentionally a subset, not a CommonMark parser or complete linter. Link validation covers simple inline relative targets, not fragment correctness, reference-style links, external availability or complex escaped destinations. Text checks cover known extensions and `.gitignore`; binaries are not inspected. No scanning of full Git history, images, metadata, arbitrary seed phrases, arbitrary private-key encodings or all credential formats is provided. Pattern matching can produce false positives and false negatives. Treat any finding locally; never publish the matched secret. A GitHub secret-scanning configuration review and human staged-content review are separate controls. Nonregular index entries (including submodules and symlinks) and unresolved merges are rejected.
+
+## Deferred gates
+
+Dataset schemas, provenance and checksums; numerical transforms and chart generation; traceability release completeness; image references and screenshot metadata; PDF page counts; publication versions, QR decoding and release manifests. External URL availability is a manual/periodic or release check, not a deterministic push gate. Accessibility, factual accuracy, balance and final privacy review remain human responsibilities.

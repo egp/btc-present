@@ -1,6 +1,6 @@
 # Current Status
 
-As of 2026-12-13. Documentation baseline v0.2, draft.
+As of 2026-12-13. Documentation baseline v0.3, draft.
 
 ## Repository
 
@@ -14,16 +14,17 @@ As of 2026-12-13. Documentation baseline v0.2, draft.
 
 | ID | Status |
 |---|---|
-| M00 | Clone and repository isolation verified; local parent exclusion, initial documentation review, commit and push not yet verified |
-| M01 | Requirements drafted; approval pending |
+| M00 | CLOSED — repository isolation and parent exclusion verified; baseline `970dda6` committed and pushed |
+| M01a | CI implementation prepared; presenter reports 22 local tests green; local project validator and first remote workflow run pending confirmation |
+| M01 | Requirements v0.3 drafted; approval pending |
 | M02 | Part I outline drafted; approval pending |
 | M03 | Part II outline drafted; approval pending |
 | M04–M18 | Pending |
 
 ## Next checkpoint
 
-Verify the parent exclusion, review the seven initial files, then commit and push the documentation baseline. After M00, review and freeze requirements before developing slide content.
+Stage the bibliography and GitHub distribution updates, rerun the local CI gate, review staged changes, then commit and push. Verify the first GitHub Actions run before closing M01a. Review and freeze the v0.3 requirements before developing slide content.
 
 ## Known limitations
 
-No historical datasets have been acquired or validated for this project. Historical claims, pricing data, active-node estimates, software details and public resource links require verification. Part II is dense; use supplementary Q&A slides rather than rushing delivery. GitHub Pages is proposed, not yet configured. License remains undecided.
+No historical datasets have been acquired or validated for this project. Historical claims, pricing data, active-node estimates, software details and public resource links require verification. Part II is dense; use supplementary Q&A slides rather than rushing delivery. GitHub public distribution is established as a requirement; GitHub Pages is optional and not yet configured. The initial bibliography is drafted; further sources and claim-level citations are pending. License remains undecided.

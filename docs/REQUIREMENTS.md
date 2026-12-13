@@ -1,4 +1,4 @@
-# Requirements — v0.2 (Draft)
+# Requirements — v0.3 (Draft — pending presenter review)
 
 | ID | Requirement |
 |---|---|
@@ -12,7 +12,7 @@
 | R08 | Show a physical Trezor Safe 7; avoid exposing a production wallet |
 | R09 | Historical consumer purchasing-power analysis beginning in 1945 |
 | R10 | Bitcoin exchange-rate history beginning in 2009 where defensible data exists; sats/USD presentation |
-| R11 | Approved public presentation materials, including view-only links and PDF copies |
+| R11 | Approved presentation PDFs, handouts and bibliography are publicly accessible through GitHub without requiring a Google account |
 | R12 | QR code and human-readable URL linking to public resources |
 | R13 | Attributable primary sources for material factual and quantitative claims wherever practical |
 | R14 | Version-controlled written source material in egp/btc-present |
@@ -25,7 +25,24 @@
 | R21 | Explain double-spend prevention and resistance to unilateral consensus-rule changes |
 | R22 | Explain public/private keys, signatures, wallet types, recovery and multisignature at an accessible level |
 | R23 | Present limitations, volatility, scams, custody, inheritance and technological risks without minimizing them |
-| R24 | Include primary-resource slides and supplementary material for questions |
+| R24 | Include primary-resource slides, a public bibliography of foundational reading and supplementary material for questions |
+| R25 | Establish measurable learning objectives for each presentation |
+| R26 | Evaluate monetary systems using consistent criteria, acknowledging respective strengths and weaknesses |
+| R27 | Historical comparisons disclose date ranges, baselines, units, scales, data limitations and potentially misleading interpretations |
+| R28 | Distinguish monetary predictability, network security, custody security and market-price stability |
+| R29 | Distinguish Bitcoin from the broader cryptocurrency ecosystem without evaluating individual competing cryptocurrencies |
+| R30 | Slide body text should normally be at least 32 points; exceptions require explicit legibility review |
+| R31 | At least one nontechnical reviewer evaluates each presentation before release |
+| R32 | Trace each educational requirement to presentation content or supporting materials |
+| R33 | Published materials comply with applicable copyright and licensing requirements |
+| R34 | Published presentations and handouts include a version identifier and publication date |
+| R35 | Published materials identify a mechanism for reporting errors and accessing corrections |
+| R36 | Automated project validation executes on every push and pull request |
+| R37 | Deterministic project checks are executable locally without network access |
+| R38 | Validation software has automated positive and negative tests |
+| R39 | CI uses least-privilege permissions and controlled dependencies |
+| R40 | Release requires all applicable deterministic CI checks to pass |
+| R41 | Confidentiality screening and human review occur before public disclosure |
 
 ## Acceptance criteria
 
@@ -37,6 +54,9 @@
 - No confidential material is present in screenshots, metadata, exports or staged files.
 - Both sessions fit 40 minutes in rehearsal, with 20 minutes reserved for questions.
 - Both handouts print legibly in grayscale on one double-sided sheet each.
-- At least one nontechnical reviewer evaluates each presentation (proposed criterion, pending approval).
-- Links and QR codes work for unauthenticated visitors; Google Slides links are view-only.
+- At least one nontechnical reviewer evaluates each presentation (pending approval of R31).
+- Links and QR codes work for unauthenticated visitors; the approved presentation PDFs, handouts and bibliography are accessible through GitHub. No public Google Slides or Google Docs sharing is required.
+- Learning objectives, comparison framework, chart labeling, security distinctions and Bitcoin scope are reviewed against R25–R29.
+- Slide type sizes and exceptions are reviewed; traceability is complete; licenses and attribution are recorded; version/date and correction mechanism are verified.
+- Local deterministic checks and automated tests pass; CI run is green for the release commit.
 - Presenter approves release.

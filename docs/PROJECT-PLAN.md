@@ -1,4 +1,4 @@
-# Project Plan — v0.2 (Draft)
+# Project Plan — v0.3 (Draft)
 
 ## Purpose
 
@@ -10,14 +10,15 @@ Develop two independent, accessible, technically accurate educational presentati
 - Speaker notes and supplementary Q&A slides for each session.
 - One US Letter, double-sided handout per session.
 - Reproducible historical charts, conceptual diagrams and prepared demonstration screenshots.
-- References and glossary.
-- Public landing page linking to approved view-only presentations, PDF copies, handouts and supporting resources; QR code and readable URL.
+- Annotated bibliography, claim-level references and glossary.
+- GitHub-hosted public distribution of approved presentation PDFs, handouts, bibliography and supporting resources; QR code and readable URL. A GitHub Pages landing page remains an optional implementation.
 
 ## Development milestones
 
 | ID | Milestone | Exit criterion |
 |---|---|---|
 | M00 | Establish repository | Correct local root and origin; parent isolation verified; initial documentation committed and pushed |
+| M01a | Establish continuous integration | Local validation and tests pass; GitHub Actions green; CI coverage documented |
 | M01 | Freeze requirements | Presenter approves scope and acceptance criteria |
 | M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation |
 | M03 | Freeze Part II outline | Presenter approves narrative and 40-minute allocation |
@@ -34,7 +35,7 @@ Develop two independent, accessible, technically accurate educational presentati
 | M14 | Review | Accuracy, balance, accessibility and privacy checks pass |
 | M15 | Rehearse Part I | Delivery fits 40 minutes without rushing |
 | M16 | Rehearse Part II | Delivery fits 40 minutes without rushing |
-| M17 | Prepare public distribution | View-only links, PDFs, landing page and QR code verified |
+| M17 | Prepare public distribution | GitHub-hosted PDFs, handouts, bibliography, public links and QR code verified |
 | M18 | Freeze and publish v1.0 | Presenter approves release and public materials |
 
 ## Historical chart work
@@ -53,7 +54,7 @@ Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a d
 
 ## Workflow
 
-Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs. Work in discrete review checkpoints. Keep the decision log and current status current. Add directories and files as needed, rather than creating empty placeholders.
+Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Keep the decision log and current status current. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders.
 
 ## Release criteria
 
