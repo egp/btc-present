@@ -1,6 +1,6 @@
 # Part II — Understanding Bitcoin: How It Actually Works
 
-Draft v0.2. Objective: explain the technological foundations and practical security responsibilities without requiring cryptographic mathematics. Independently attendable.
+Outline v1.0 — approved by the presenter on 2026-12-13. Slide content and release approval remain pending. Objective: explain the technological foundations and practical security responsibilities without requiring cryptographic mathematics. Independently attendable.
 
 | Section | Minutes |
 |---|---:|
@@ -19,7 +19,7 @@ Draft v0.2. Objective: explain the technological foundations and practical secur
 
 ## II.1 — Recap
 
-Money, custody and the purpose of a decentralized ledger. Educational, not promotional.
+Money, custody and the purpose of a decentralized ledger. Educational, not promotional. Recap the essential Part I concepts for first-time attendees; introduce the objectives.
 
 ## II.2 — Blockchain and distributed nodes
 
@@ -43,7 +43,7 @@ The blockchain records transactions and spending conditions; the current unspent
 
 ## II.7 — Prepared screenshots
 
-Dedicated Signet demonstration, explicitly labeled. Sparrow balance/history, receiving address, transaction construction, Trezor Safe 7 device verification and signature, broadcast, independent block-explorer view. Disconnect the signer to illustrate observation versus authorization. No live demonstration or production credentials.
+Dedicated Signet demonstration, explicitly labeled. Sparrow balance/history, receiving address, transaction construction, Trezor Safe 7 device verification and signature, broadcast, independent block-explorer view. Use prepared screenshots to illustrate observation versus authorization with the signer disconnected; show the physical Trezor without exposing a production wallet. No live demonstration or production credentials.
 
 ## II.8 — Multisignature and inheritance
 
@@ -51,12 +51,25 @@ A safe requiring multiple keys; any two of three keys in a 2-of-3 arrangement. S
 
 ## II.9 — Limitations and future risks
 
-Energy use, mining difficulty, fees and capacity, Lightning Network, network attacks, cryptographic threats including quantum computing. Brief overview only; supplementary material for depth. Fraud, irreversible errors and custody responsibilities remain relevant.
+Energy use, mining difficulty, fees and capacity, Lightning Network, network attacks, cryptographic threats including quantum computing. Brief overview only; supplementary material for depth. Distinguish protocol security from purchasing-power stability and custody risk. Fraud, irreversible errors and custody responsibilities remain relevant.
 
 ## II.10 — Summary and resources
 
-Ledger versus wallet; verification versus signing; custody and responsibility. Resource slide: whitepaper, Bitcoin Core, developer documentation, block explorer, Sparrow, Trezor and approved public landing page. Readable URL and QR code.
+Ledger versus wallet; verification versus signing; custody and responsibility. Brief comprehension check. Resource slide: whitepaper, Bitcoin Core, developer documentation, block explorer, Sparrow, Trezor and GitHub. Include readable URL, QR code and presenter-approved reporting email at publication. Close with optional FAQ prompts to transition into Q&A.
 
-## Supplementary Q&A candidates
+## Learning objectives
 
-Hashing and elliptic curve signatures; proof-of-work economics and difficulty; issuance and halvings; transaction fees; Lightning; UTXO details; multisignature recovery; privacy versus anonymity; quantum threats; network disruptions; protocol changes; taxes and legal issues (jurisdiction- and date-specific); scams and estate planning. Avoid personalized financial or legal advice.
+| Objective | Attendee can | Section |
+|---|---|---|
+| LO-II-01 | Distinguish miners, full nodes, wallets and block explorers | II.2 |
+| LO-II-02 | Explain why double-spending is a problem and how Bitcoin addresses it | II.3 |
+| LO-II-03 | Explain why a developer cannot unilaterally change consensus rules | II.4 |
+| LO-II-04 | Distinguish a private key, public key, receiving address and signature | II.5 |
+| LO-II-05 | Explain where spendable funds are recorded and what wallets manage | II.6 |
+| LO-II-06 | Identify the roles of Sparrow and a hardware signer in a transaction | II.7 |
+| LO-II-07 | Explain a 2-of-3 signing policy and its recovery implications | II.8 |
+| LO-II-08 | Identify technical, custody and operational limitations | II.9 |
+
+## Q&A
+
+See the [question bank](../docs/QUESTION-BANK.md). Provide audience-facing prompts and an indexed supplementary slide for every question assigned to this session, with additional slides if warranted. Q41 covers the 100-block coinbase maturity rule; defer it to Q&A. A separate FAQ handout is optional. Keep sourced answer notes in supplementary materials. No personalized financial, tax or legal advice.

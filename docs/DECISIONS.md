@@ -19,6 +19,16 @@
 | D20 | Offline standard-library validator of staged Git content; read-only Actions workflow | Implemented and verified in GitHub Actions run #1 |
 | D22 | Initial bibliography: Alden, Ammous and Nakamoto | Presenter-selected foundational reading; claim-level references maintained separately |
 | D23 | Approve requirements v1.0 with email-based error reporting | Presenter approved scope and acceptance criteria on 2026-12-13; corrections distributed through GitHub |
+| D24 | Finalize Part II before Part I | Part I includes a preview of the approved Part II outline; retain milestone IDs |
+| D25 | Review and update project metadata before each push | Keep status, decisions and other affected metadata consistent with the staged work |
+| D26 | Distribute Part I handout before starting and reserve questions for Q&A | Protect the 40-minute presentation budget |
+| D27 | Include suggested FAQ prompts and develop question bank early | Facilitate Q&A and prepare answers ranked by accessibility and presenter readiness |
+| D28 | Presenter permits publication of reporting email | Exact address to be confirmed before insertion; do not infer from Git metadata |
+| D29 | Include gift cards, real estate and savings interest versus inflation | Connect monetary and custody concepts to everyday experience |
+| D30 | Approve Part II outline v1.0 | Presenter approved narrative and timing; Part I can now preview Part II |
+| D31 | Investigate historical savings interest and a common-good USD/gold/BTC comparison from 1947 | Presenter requests empirical purchasing-power comparisons; retain the 1945 CPI baseline |
+
+| D34 | Stable FAQ identifiers shared by questions, handouts, answer slides and speaker notes | Enable rapid navigation during Q&A |
 
 ## Proposed implementation decisions — pending review
 
@@ -32,7 +42,9 @@
 | D15 | Optional GitHub Pages landing page and one shared QR code | Stable single entry point; proposed URL https://egp.github.io/btc-present/ |
 | D16 | Python chart generation with retained data and tests | Reproducibility |
 | D18 | Extra technical topics in Part II supplementary slides and Q&A | Keep 40-minute presentation accessible |
+| D32 | One indexed supplementary slide per FAQ, optional separate FAQ handout | Presenter favors prepared visual answers; keep main handout legible and timed presentation unchanged |
+| D33 | Use a pound of white bread as common-good anchor if comparable data are available | Familiar standardized quantity; alternatives milk or gasoline; final selection at M04 |
 
 ## Open decisions
 
-License and third-party asset permissions; presentation dates and interval; exact chart sources and date granularity; final slide count; final scope of Part II; physical device configuration; GitHub release layout and landing-page implementation; presenter-approved public reporting email address. No public release license is selected yet.
+License and third-party asset permissions; presentation dates and interval; exact chart sources and date granularity; final slide count; physical device configuration; GitHub release layout and landing-page implementation; exact public reporting email address and final FAQ shortlist. No public release license is selected yet.

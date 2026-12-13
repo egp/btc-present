@@ -1,4 +1,4 @@
-# Project Plan — v0.3 (Draft)
+# Project Plan — v0.5 (Working plan)
 
 ## Purpose
 
@@ -7,8 +7,8 @@ Develop two independent, accessible, technically accurate educational presentati
 ## Deliverables
 
 - Two Google Slides presentations, each 40 minutes, followed by 20 minutes of Q&A.
-- Speaker notes and supplementary Q&A slides for each session.
-- One US Letter, double-sided handout per session.
+- Speaker notes and indexed supplementary Q&A slides for each session; at least one slide per assigned question, with diagrams or charts where useful.
+- One US Letter, double-sided primary handout per session; optional separate FAQ sheet if needed to preserve legibility.
 - Reproducible historical charts, conceptual diagrams and prepared demonstration screenshots.
 - Annotated bibliography, claim-level references and glossary.
 - GitHub-hosted public distribution of approved presentation PDFs, handouts, bibliography and supporting resources; QR code and readable URL. A GitHub Pages landing page remains an optional implementation.
@@ -20,8 +20,8 @@ Develop two independent, accessible, technically accurate educational presentati
 | M00 | Establish repository | Correct local root and origin; parent isolation verified; initial documentation committed and pushed |
 | M01a | Establish continuous integration | Local validation and tests pass; GitHub Actions green; CI coverage documented |
 | M01 | Freeze requirements | Presenter approves scope and acceptance criteria |
-| M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation |
-| M03 | Freeze Part II outline | Presenter approves narrative and 40-minute allocation |
+| M03 | Freeze Part II outline | Presenter approves narrative and 40-minute allocation; precedes M02 |
+| M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation, including preview of approved Part II |
 | M04 | Acquire historical data | Sources, acquisition dates, definitions and limitations documented |
 | M05 | Generate charts | Retained inputs, reproducible transformations and automated tests |
 | M06 | Develop diagrams | Technical accuracy and legibility reviewed |
@@ -31,7 +31,7 @@ Develop two independent, accessible, technically accurate educational presentati
 | M10 | Create Google Slides | Both decks accessible to presenter |
 | M11 | Develop speaker notes | Notes support timed delivery |
 | M12 | Create handouts | Each fits one double-sided US Letter sheet; legible in grayscale |
-| M13 | Prepare Q&A | Likely questions covered; sources recorded |
+| M13 | Prepare Q&A | Question bank initiated during M02/M03; sourced answers, indexed supplementary slides, readiness review and audience-facing prompts completed |
 | M14 | Review | Accuracy, balance, accessibility and privacy checks pass |
 | M15 | Rehearse Part I | Delivery fits 40 minutes without rushing |
 | M16 | Rehearse Part II | Delivery fits 40 minutes without rushing |
@@ -45,6 +45,8 @@ Develop two independent, accessible, technically accurate educational presentati
 3. Prices of familiar goods where comparable historical series exist. Do not splice incompatible price series without documenting limitations.
 4. Satoshis per US dollar from the earliest defensible 2009 quotation, with logarithmic scale and early thin-market data clearly distinguished. Do not imply that a Bitcoin exchange rate measures general consumer purchasing power.
 5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections.
+6. Historical annual savings-account interest versus CPI inflation, and cumulative nominal and real savings balances with interest reinvested. Retain illustrative examples if useful. Research comparable deposit rates; document breaks, gaps, timing and account definitions; never substitute policy rates, Treasury yields or CD rates without identifying a different instrument.
+7. Common-good purchasing power of USD, gold and BTC beginning in 1947, with BTC beginning at the earliest defensible quotation. Candidate anchor: one pound of white bread, with milk or gasoline alternatives. Keep CPI as the broad purchasing-power metric. Compare physical quantities per unit of each asset and normalized indices over a shared observation period; do not fabricate pre-Bitcoin observations or equate historical official gold prices with freely accessible retail prices. Use consistent time aggregation, units, and logarithmic scales where needed. See [candidate historical sources](HISTORICAL-DATA-CANDIDATES.md).
 
 Candidate sources: BLS and FRED for CPI; archived early Bitcoin quotations and documented exchange-rate series; Bitcoin Core source and protocol documentation for issuance. No datasets or preliminary numerical charts are accepted until independently checked.
 
@@ -54,7 +56,7 @@ Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a d
 
 ## Workflow
 
-Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Keep the decision log and current status current. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders.
+Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (README, decision log, project plan and traceability when introduced), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders.
 
 ## Release criteria
 

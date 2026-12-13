@@ -15,6 +15,8 @@ Each session consists of 40 minutes of presentation and 20 minutes of questions 
 - [Decision log](docs/DECISIONS.md)
 - [CI specification](docs/CI-SPECIFICATION.md)
 - [Bibliography](docs/BIBLIOGRAPHY.md)
+- [Draft Q&A question bank](docs/QUESTION-BANK.md)
+- [Candidate historical data sources](docs/HISTORICAL-DATA-CANDIDATES.md)
 - [Part I outline](part-1/OUTLINE.md)
 - [Part II outline](part-2/OUTLINE.md)
 
@@ -24,4 +26,4 @@ The purpose is education, not investment advice, solicitation or sales. No produ
 
 ## Status
 
-Requirements v1.0 approved; Part I outline review in progress. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
+Requirements and Part II outline v1.0 approved; Part I and the Q&A bank remain drafts. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
