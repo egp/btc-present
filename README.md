@@ -24,4 +24,4 @@ The purpose is education, not investment advice, solicitation or sales. No produ
 
 ## Status
 
-Documentation baseline v0.3 draft; requirements approval pending. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
+Requirements v1.0 approved; Part I outline review in progress. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.

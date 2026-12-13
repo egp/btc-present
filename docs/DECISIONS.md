@@ -16,7 +16,9 @@
 | D17 | Local exclusion in parent repository | Implemented and verified; prevents inadvertent staging |
 | D19 | Establish CI before requirements freeze | Presenter approved sequencing; structural gate supports subsequent milestones |
 | D21 | GitHub for public distribution; Google Slides for authoring | Public presentation PDFs, handouts and bibliography accessible without Google account or public Google document sharing |
+| D20 | Offline standard-library validator of staged Git content; read-only Actions workflow | Implemented and verified in GitHub Actions run #1 |
 | D22 | Initial bibliography: Alden, Ammous and Nakamoto | Presenter-selected foundational reading; claim-level references maintained separately |
+| D23 | Approve requirements v1.0 with email-based error reporting | Presenter approved scope and acceptance criteria on 2026-12-13; corrections distributed through GitHub |
 
 ## Proposed implementation decisions — pending review
 
@@ -30,8 +32,7 @@
 | D15 | Optional GitHub Pages landing page and one shared QR code | Stable single entry point; proposed URL https://egp.github.io/btc-present/ |
 | D16 | Python chart generation with retained data and tests | Reproducibility |
 | D18 | Extra technical topics in Part II supplementary slides and Q&A | Keep 40-minute presentation accessible |
-| D20 | Offline standard-library validator of staged Git content; read-only Actions workflow | Minimal dependency footprint; reproducible structural checks |
 
 ## Open decisions
 
-License and third-party asset permissions; presentation dates and interval; exact chart sources and date granularity; final slide count; final scope of Part II; physical device configuration; GitHub release layout and landing-page implementation. No public release license is selected yet.
+License and third-party asset permissions; presentation dates and interval; exact chart sources and date granularity; final slide count; final scope of Part II; physical device configuration; GitHub release layout and landing-page implementation; presenter-approved public reporting email address. No public release license is selected yet.

@@ -1,4 +1,6 @@
-# Requirements — v0.3 (Draft — pending presenter review)
+# Requirements — v1.0 (Approved)
+
+Approved by the presenter on 2026-12-13. This is the requirements baseline, not the presentation release.
 
 | ID | Requirement |
 |---|---|
@@ -36,7 +38,7 @@
 | R32 | Trace each educational requirement to presentation content or supporting materials |
 | R33 | Published materials comply with applicable copyright and licensing requirements |
 | R34 | Published presentations and handouts include a version identifier and publication date |
-| R35 | Published materials identify a mechanism for reporting errors and accessing corrections |
+| R35 | Published presentations and handouts provide a presenter-approved email address for reporting errors and direct readers to GitHub for corrected materials |
 | R36 | Automated project validation executes on every push and pull request |
 | R37 | Deterministic project checks are executable locally without network access |
 | R38 | Validation software has automated positive and negative tests |
@@ -54,9 +56,9 @@
 - No confidential material is present in screenshots, metadata, exports or staged files.
 - Both sessions fit 40 minutes in rehearsal, with 20 minutes reserved for questions.
 - Both handouts print legibly in grayscale on one double-sided sheet each.
-- At least one nontechnical reviewer evaluates each presentation (pending approval of R31).
+- At least one nontechnical reviewer evaluates each presentation.
 - Links and QR codes work for unauthenticated visitors; the approved presentation PDFs, handouts and bibliography are accessible through GitHub. No public Google Slides or Google Docs sharing is required.
 - Learning objectives, comparison framework, chart labeling, security distinctions and Bitcoin scope are reviewed against R25–R29.
-- Slide type sizes and exceptions are reviewed; traceability is complete; licenses and attribution are recorded; version/date and correction mechanism are verified.
+- Slide type sizes and exceptions are reviewed; traceability is complete; licenses and attribution are recorded; version/date, presenter-approved reporting email and access to corrected materials on GitHub are verified.
 - Local deterministic checks and automated tests pass; CI run is green for the release commit.
 - Presenter approves release.
