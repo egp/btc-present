@@ -42,3 +42,7 @@ The Markdown checks are intentionally a subset, not a CommonMark parser or compl
 ## Deferred gates
 
 Dataset schemas, provenance and checksums; numerical transforms and chart generation; traceability release completeness; image references and screenshot metadata; PDF page counts; publication versions, QR decoding and release manifests. External URL availability is a manual/periodic or release check, not a deterministic push gate. Accessibility, factual accuracy, balance and final privacy review remain human responsibilities.
+
+## DS01 dataset regression tests
+
+The existing unittest discovery command now also executes DS01 parser, exact arithmetic, raw digest and retained derived-output checks. These tests read the working tree (CI uses a clean checkout); stage the raw and derived files and verify working tree/index agreement before pushing. No network access is required.

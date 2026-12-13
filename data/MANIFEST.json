@@ -1,0 +1,27 @@
+{
+  "DS01": {
+    "source": "U.S. Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis",
+    "series": "CPIAUCNS",
+    "bls_series": "CUUR0000SA0",
+    "source_url": "https://fred.stlouisfed.org/series/CPIAUCNS",
+    "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=1945-01-01&coed=2025-12-31",
+    "acquired": "2026-12-13",
+    "units": "Index 1982–1984 = 100; not seasonally adjusted",
+    "frequency": "monthly",
+    "first_period": "1945-01-01",
+    "last_period": "2025-12-01",
+    "periods": 972,
+    "valid_observations": 971,
+    "missing_periods": [
+      "2025-10-01"
+    ],
+    "annual_observations": 81,
+    "raw_path": "data/raw/ds01-cpi-u-monthly.csv",
+    "raw_sha256": "85a3e0abd62a9506d2249b327ca8c05ad2456830115b964a44c720aabb8fe4df",
+    "derived_path": "data/derived/ds01-cpi-u-annual.csv",
+    "derived_sha256": "c5005640802e26942784e6b73605775f6eb5a075d543645993e0d020b95a0b54",
+    "rights": "Underlying BLS observations are public domain; cite BLS and FRED.",
+    "rights_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "method": "Exact arithmetic mean of available monthly observations; 2025 uses 11 months. Rational values serialized as integers or numerator/denominator."
+  }
+}

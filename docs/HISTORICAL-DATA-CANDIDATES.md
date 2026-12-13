@@ -1,10 +1,10 @@
 # Historical data candidates — M04 research notes
 
-Candidate sources identified 2026-12-13; not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
+Candidate sources identified 2026-12-13. DS01 has been acquired and independently validated; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
 
 | Series | Candidate source | Coverage and caveat |
 |---|---|---|
-| All-items CPI-U | [FRED CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS) | Preserve 1945 baseline; use a consistent annual aggregation |
+| All-items CPI-U | [FRED CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS) | DS01 retained monthly snapshot 1945–2025; exact monthly means; October 2025 missing |
 | Savings account rates | [1971 President's Commission report](https://fraser.stlouisfed.org/files/docs/historical/presidents_commission/hunt_commission_report_1971.pdf) | Annual rates by institution type 1945–1970; archival extraction and verification pending |
 | Passbook savings | [Federal Reserve Bulletin May 1971](https://fraser.stlouisfed.org/title/federal-reserve-bulletin-62/may-1971-21437/fulltext) | Candidate archival surveys for earlier decades; continuity and definitions not established |
 | Savings account APY | [Bankrate BRMSA0101](https://fred.stlouisfed.org/series/BRMSA0101) | Annual 1987 onward; survey methodology and data redistribution rights require review |
