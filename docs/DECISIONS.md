@@ -29,6 +29,10 @@
 | D31 | Investigate historical savings interest and a common-good USD/gold/BTC comparison from 1947 | Presenter requests empirical purchasing-power comparisons; retain the 1945 CPI baseline |
 | D34 | Stable FAQ identifiers shared by questions, handouts, answer slides and speaker notes | Enable rapid navigation during Q&A |
 | D35 | Approve Part I outline v1.0 from review draft v0.5 | Presenter approved narrative and timing on 2026-12-13; both outline baselines are now approved |
+| D36 | KeepItSimple: only public-domain or openly licensed data permitting redistribution; exclude permission-dependent sources and derived charts | Avoid permission requests and licensing uncertainty |
+| D37 | Preserve documented gaps and methodology changes; no incompatible proxies or fabricated continuity | Historical integrity |
+| D38 | Begin DS02 analytical coverage in 1950; retain DS01 baseline and original Hunt transcription | Exclude the early postwar period and printed-year defect from analysis |
+| D39 | Add DS07 monetary aggregates and DS08 federal debt candidate charts | Distinguish money supply, borrowing and price inflation |
 
 ## Proposed implementation decisions — pending review
 

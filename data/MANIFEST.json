@@ -23,5 +23,82 @@
     "rights": "Underlying BLS observations are public domain; cite BLS and FRED.",
     "rights_url": "https://www.bls.gov/opub/copyright-information.htm",
     "method": "Exact arithmetic mean of available monthly observations; 2025 uses 11 months. Rational values serialized as integers or numerator/denominator."
+  },
+  "DS02": {
+    "sources": {
+      "HUNT": {
+        "source_url": "https://fraser.stlouisfed.org/files/docs/historical/presidents_commission/hunt_commission_report_1971.pdf#page=155",
+        "source": "President's Commission on Financial Structure and Regulation, Appendix Table 4, printed page 146; FDIC statistics; transcription",
+        "acquired": "2026-12-13",
+        "frequency": "annual",
+        "first_period": "1945",
+        "last_period": "1970",
+        "observations": 26,
+        "units": "percent per year",
+        "raw_path": "data/raw/ds02-hunt-commercial-banks-annual.csv",
+        "raw_sha256": "71d8960ea6562dea7655461c391c06afa50df5bbb012a48742aca0148bdb46a9",
+        "rights": "Public-domain government numerical observations; attribute source.",
+        "exception": "Printed 1948 row reads 1945; corrected year retained separately; excluded from analysis."
+      },
+      "SAVNRNJ": {
+        "source_url": "https://fred.stlouisfed.org/series/SAVNRNJ",
+        "source": "Federal Deposit Insurance Corporation via FRED",
+        "acquired": "2026-12-13",
+        "frequency": "weekly",
+        "first_period": "2009-05-18",
+        "last_period": "2021-03-29",
+        "observations": 620,
+        "units": "percent per year",
+        "raw_path": "data/raw/ds02-fdic-weekly.csv",
+        "raw_sha256": "2200808dbf56e08576126a87572dd39541f224a72b3c8126bb0853f46c58d80e",
+        "rights": "Public domain; citation requested (FRED series page).",
+        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAVNRNJ"
+      },
+      "SNDR": {
+        "source_url": "https://fred.stlouisfed.org/series/SNDR",
+        "source": "Federal Deposit Insurance Corporation via FRED",
+        "acquired": "2026-12-13",
+        "frequency": "monthly",
+        "first_period": "2021-04-01",
+        "last_period": "2025-12-01",
+        "observations": 57,
+        "units": "percent per year",
+        "raw_path": "data/raw/ds02-fdic-monthly.csv",
+        "raw_sha256": "7ef62b5e9993ef62e1c23a482080f94b171fa194c5e195a1391dbfe4bc7f2ddb",
+        "rights": "Public domain; citation requested (FRED series page).",
+        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SNDR&cosd=2021-04-01&coed=2025-12-31"
+      }
+    },
+    "cpi_dependency": "DS01",
+    "derived_path": "data/derived/ds02-savings-annual.csv",
+    "derived_sha256": "76b50c2795e0c6ce1f1f91d03360005ab811c256d49fb40427a68b9544c54b21",
+    "annual_observations": 36,
+    "segments": [
+      {
+        "source": "HUNT",
+        "first_year": 1950,
+        "last_year": 1970,
+        "baseline_year": 1949
+      },
+      {
+        "source": "SAVNRNJ",
+        "first_year": 2010,
+        "last_year": 2020,
+        "baseline_year": 2009
+      },
+      {
+        "source": "SNDR",
+        "first_year": 2022,
+        "last_year": 2025,
+        "baseline_year": 2021
+      }
+    ],
+    "excluded_periods": [
+      "1945–1949 (outside analysis window)",
+      "1971–2008 (no accepted series)",
+      "2009 (partial year)",
+      "2021 (methodology transition)"
+    ],
+    "method": "Arithmetic means of quoted FDIC rates, exact decimal strings treated as rational numbers; annual-average CPI ratios; illustrative annual compounding, reset at each segment."
   }
 }

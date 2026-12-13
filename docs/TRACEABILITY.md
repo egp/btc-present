@@ -18,7 +18,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R12 | I.9, II.10; M12/M17 QR and URL verification |
 | R13 | M04–M14 source register and claim review |
 | R14 | Repository and Markdown sources; ongoing Git workflow |
-| R15 | M04 DS01 manifest, retained data and transformation tests; M05 and remaining datasets pending |
+| R15 | M04 DS01/DS02 manifest, retained data and transformation tests; M05 and remaining datasets pending |
 | R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
 | R17 | I.1, II.1; editorial review of slides, handouts and links |
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |

@@ -19,3 +19,18 @@ python3 -m unittest discover -s tests -q
 ```
 
 The unit tests also verify the retained raw and derived bytes against the manifest and recompute the derived CSV. No network refresh occurs in CI.
+
+## DS02 — Savings interest
+
+Three government sources: [Hunt Commission report](https://fraser.stlouisfed.org/files/docs/historical/presidents_commission/hunt_commission_report_1971.pdf#page=155), Appendix Table 4, printed page 146, insured commercial banks (transcription); FDIC [SAVNRNJ](https://fred.stlouisfed.org/series/SAVNRNJ) and [SNDR](https://fred.stlouisfed.org/series/SNDR) via FRED. Numerical data are public domain; attribute original providers and FRED. Bankrate is excluded; no redistribution permission is sought.
+
+The raw Hunt transcription retains 1945–1970, including a separately recorded inferred correction of a printed 1945 label to 1948. Analysis begins in 1950. The FDIC weekly series is validated by Monday–Sunday coverage, retaining actual dates including holiday shifts; the annual mean groups observations by their recorded calendar year. The monthly series retains the original decimal strings including apparent serialization artifacts. No numerical normalization is applied. The FDIC revised its weighting and institutional coverage in April 2021. Exclude partial 2009 and transition 2021; no accepted 1971–2008 series. Do not connect or compound across gaps or changes of source.
+
+The 36 analytical rows cover 1950–1970, 2010–2020 and 2022–2025. For each contiguous segment, start a hypothetical $100 balance at the preceding year's annual-average CPI (1949, 2009 or 2021); apply each year's rate as an illustrative annual return before taxes, fees and withdrawals. FDIC rates are arithmetic averages of quoted annual rates, not realized returns. Inflation uses ratios of annual CPI means (including the 11-month 2025 exception), not end-of-year CPI. Real and cash balances are expressed in each segment's own baseline-year dollars. Compare periods separately, not as a single investment history. All numerical outputs are exact rational strings.
+
+```sh
+python3 scripts/transform_savings.py
+python3 scripts/transform_savings.py --check
+```
+
+DS02 regression tests verify retained source and output fingerprints and deterministic regeneration offline.

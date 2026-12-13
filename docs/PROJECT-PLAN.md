@@ -1,4 +1,4 @@
-# Project Plan — v0.6 (Working plan)
+# Project Plan — v0.7 (Working plan)
 
 ## Purpose
 
@@ -47,6 +47,11 @@ Develop two independent, accessible, technically accurate educational presentati
 5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections.
 6. Historical annual savings-account interest versus CPI inflation, and cumulative nominal and real savings balances with interest reinvested. Retain illustrative examples if useful. Research comparable deposit rates; document breaks, gaps, timing and account definitions; never substitute policy rates, Treasury yields or CD rates without identifying a different instrument.
 7. Common-good purchasing power of USD, gold and BTC beginning in 1947, with BTC beginning at the earliest defensible quotation. Candidate anchor: one pound of white bread, with milk or gasoline alternatives. Keep CPI as the broad purchasing-power metric. Compare physical quantities per unit of each asset and normalized indices over a shared observation period; do not fabricate pre-Bitcoin observations or equate historical official gold prices with freely accessible retail prices. Use consistent time aggregation, units, and logarithmic scales where needed. See [candidate historical sources](HISTORICAL-DATA-CANDIDATES.md).
+
+8. M1/M2 money supply (DS07), including the May 2020 M1 definition break; consider M2/CPI normalized comparison and annual growth rates.
+9. US federal debt (DS08), nominal, real and relative to GDP where compatible coverage exists; distinguish debt from money creation.
+
+Historical data policy: use public-domain or openly licensed data permitting redistribution. Exclude permission-dependent datasets and derived charts; do not fabricate, silently splice incompatible measurements, interpolate undocumented gaps, or compound across gaps or source changes. DS02 begins in 1950; DS01 remains 1945.
 
 Candidate sources: BLS and FRED for CPI; archived early Bitcoin quotations and documented exchange-rate series; Bitcoin Core source and protocol documentation for issuance. No datasets or preliminary numerical charts are accepted until independently checked.
 

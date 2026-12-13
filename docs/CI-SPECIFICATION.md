@@ -46,3 +46,7 @@ Dataset schemas, provenance and checksums; numerical transforms and chart genera
 ## DS01 dataset regression tests
 
 The existing unittest discovery command now also executes DS01 parser, exact arithmetic, raw digest and retained derived-output checks. These tests read the working tree (CI uses a clean checkout); stage the raw and derived files and verify working tree/index agreement before pushing. No network access is required.
+
+## DS02 dataset regression tests
+
+The existing unittest discovery command checks DS02 source schemas, coverage, exact arithmetic, independent segment baselines, source and derived digests, and deterministic regeneration. Use `python3 scripts/transform_savings.py --check` for the focused offline check. No additional dependencies or network access.
