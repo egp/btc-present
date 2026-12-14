@@ -82,3 +82,7 @@ Unittest discovery verifies source fingerprints, schemas, exact satoshi quantiti
 ## M05/C01 chart regression tests
 
 Unittest discovery validates the frozen DS01 input, complete annual coverage, exact purchasing-power relationships, axis limits, SVG dimensions and accessibility metadata, visible endpoints and caveats, synchronized interpretation notes, deterministic regeneration and corruption rejection. Use `python3 scripts/generate_charts.py --check` for the focused offline chart check. SVG generation requires only the standard library; visual inspection and PNG export remain separate from CI.
+
+## M05/C02 chart regression tests
+
+Unittest discovery checks all 81 exact reciprocal CPI basket values, fixed zero-based axis, affine SVG geometry, visible endpoints, synchronized notes, input corruption rejection and retained C01/C02 outputs against deterministic regeneration. The shared `python3 scripts/generate_charts.py --check` gate verifies both charts without writing. No additional dependencies or network access are required.

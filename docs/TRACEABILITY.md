@@ -12,13 +12,13 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R06 | M12 primary handouts; print and page-count review |
 | R07 | II.7; M07 prepared screenshots |
 | R08 | II.7; M07 device and privacy review |
-| R09 | I.4; M04 DS01 retained inputs and exact transformations; M05 C01 SVG and interpretation notes complete; presenter visual approval; release review pending |
+| R09 | I.4; M04 DS01 retained inputs and exact transformations; M05 C01 SVG and interpretation notes complete; presenter visual approval; C02 SVG and interpretation notes complete; presenter visual approval; release review pending |
 | R10 | I.7; M04/M05 sats/USD data and chart |
 | R11 | M17/M18 GitHub publication; unauthenticated access check |
 | R12 | I.9, II.10; M12/M17 QR and URL verification |
 | R13 | M04–M14 source register and claim review |
 | R14 | Repository and Markdown sources; ongoing Git workflow |
-| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01 exact model and deterministic SVG tests; remaining charts pending |
+| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01/C02 exact models and deterministic SVG tests; remaining charts pending |
 | R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
 | R17 | I.1, II.1; editorial review of slides, handouts and links |
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |

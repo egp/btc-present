@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">What does a $100 basket from 1945 cost in 2025?</title>
+  <desc id="chart-description">Annual cost of an equivalent CPI basket from $100.00 in 1945 to $1,789.40 in 2025; 17.89 times the original cost. Source: BLS CPI-U via FRED (CPIAUCNS), DS01. 2025 average uses 11 months; October is missing.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">What does a $100 basket from 1945 cost in 2025?</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Cost of equivalent basket (USD)</text>
+  <line x1="230" x2="1740" y1="802.000" y2="802.000" stroke="#c9d3da" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$0</text>
+  <line x1="230" x2="1740" y1="661.000" y2="661.000" stroke="#c9d3da" stroke-width="2" />
+  <text x="206" y="673.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$500</text>
+  <line x1="230" x2="1740" y1="520.000" y2="520.000" stroke="#c9d3da" stroke-width="2" />
+  <text x="206" y="532.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$1,000</text>
+  <line x1="230" x2="1740" y1="379.000" y2="379.000" stroke="#c9d3da" stroke-width="2" />
+  <text x="206" y="391.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$1,500</text>
+  <line x1="230" x2="1740" y1="238.000" y2="238.000" stroke="#c9d3da" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$2,000</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1945</text>
+  <line x1="513.125" x2="513.125" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="513.125" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="890.625" x2="890.625" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="890.625" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1980</text>
+  <line x1="1268.125" x2="1268.125" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1268.125" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2000</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C02-series" points="230.000,773.800 248.875,771.410 267.750,767.008 286.625,764.317 305.500,764.683 324.375,764.278 343.250,761.313 362.125,760.386 381.000,760.046 399.875,759.916 418.750,760.033 437.625,759.393 456.500,757.969 475.375,756.768 494.250,756.311 513.125,755.644 532.000,755.148 550.875,754.586 569.750,753.999 588.625,753.385 607.500,752.614 626.375,751.125 645.250,749.714 664.125,747.481 683.000,744.503 701.875,741.146 720.750,738.534 739.625,736.457 758.500,732.408 777.375,724.714 796.250,717.648 815.125,712.802 834.000,707.003 852.875,699.754 871.750,688.247 890.625,672.834 909.500,659.485 928.375,650.747 947.250,645.888 966.125,639.174 985.000,633.401 1003.875,630.201 1022.750,623.905 1041.625,616.643 1060.500,607.696 1079.375,597.207 1098.250,588.534 1117.125,582.069 1136.000,575.577 1154.875,569.673 1173.750,563.156 1192.625,556.155 1211.500,550.407 1230.375,546.502 1249.250,540.912 1268.125,532.095 1287.000,524.467 1305.875,520.065 1324.750,513.665 1343.625,505.946 1362.500,495.901 1381.375,486.027 1400.250,477.013 1419.125,464.537 1438.000,465.736 1456.875,460.221 1475.750,449.432 1494.625,442.136 1513.500,436.865 1532.375,430.942 1551.250,430.501 1570.125,425.815 1589.000,417.801 1607.875,408.417 1626.750,401.285 1645.625,396.341 1664.500,377.284 1683.375,343.295 1702.250,324.413 1721.125,310.327 1740.000,297.389" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="230.000" cy="773.800" r="10" fill="#21618c" />
+  <circle cx="1740.000" cy="297.389" r="10" fill="#21618c" />
+  <text x="255" y="743.8" font-size="48" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">$100.00</text>
+  <text x="1722" y="218" font-size="48" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold" text-anchor="end">$1,789.40</text>
+  <text x="370" y="350" font-size="64" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">17.89 times the cost</text>
+  <text x="90" y="954" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Source: BLS CPI-U via FRED (CPIAUCNS), DS01.</text>
+  <text x="90" y="1008" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">2025 average uses 11 months; October is missing.</text>
+</svg>
