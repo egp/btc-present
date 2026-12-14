@@ -70,3 +70,7 @@ Unittest discovery verifies consensus subsidy and halving boundaries, integer tr
 ## DS07 dataset regression tests
 
 Unittest discovery verifies monthly source fingerprints and schema, date continuity, positive monetary values, M1/M2 containment, DS01 dependency, exact annual means, M1 definition segmentation, annual growth, matched-month M2/CPI comparisons, normalization and deterministic retained output. Use `python3 scripts/transform_money.py --check` for offline verification. No network access or third-party dependencies.
+
+## DS08 dataset regression tests
+
+Unittest discovery verifies the original OMB workbook and DS01 fingerprints, worksheet schema, published precision, component tolerance, fiscal dates and transition intervals, exact CPI deflation, deterministic CSV and corruption rejection. Use `python3 scripts/transform_debt.py --check`. No network or third-party dependencies. DS09 refresh will be explicitly invoked outside offline CI; tests use frozen fixtures.

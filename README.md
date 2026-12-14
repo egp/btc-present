@@ -15,7 +15,7 @@ Each session consists of 40 minutes of presentation and 20 minutes of questions 
 - [Current status](docs/CURRENT-STATUS.md)
 - [Decision log](docs/DECISIONS.md)
 - [CI specification](docs/CI-SPECIFICATION.md)
-- [Bibliography](docs/BIBLIOGRAPHY.md)
+- [Bibliography and supplementary resources](docs/BIBLIOGRAPHY.md)
 - [Licensing and third-party notices](LICENSE)
 - [Draft Q&A question bank](docs/QUESTION-BANK.md)
 - [Candidate historical data sources](docs/HISTORICAL-DATA-CANDIDATES.md)
@@ -28,4 +28,4 @@ The purpose is education, not investment advice, solicitation or sales. No produ
 
 ## Status
 
-Requirements and both presentation outlines v1.0 approved; initial requirements traceability is in place. Both outline freezes have verified green CI. Historical data acquisition is active; DS01–DS06 are frozen; DS07 implementation is ready for local validation; see [dataset documentation](data/README.md). The Q&A bank remains a draft. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
+Requirements and both presentation outlines v1.0 approved; initial requirements traceability is in place. Both outline freezes have verified green CI. Historical data acquisition is active; DS01–DS07 are frozen; DS08 implementation is ready for local validation; DS09 dated ownership snapshot planned; see [dataset documentation](data/README.md). The Q&A bank remains a draft. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.

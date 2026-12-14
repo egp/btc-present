@@ -105,3 +105,16 @@ python3 scripts/transform_money.py --check
 ```
 
 DS07 tests verify retained source and output digests, DS01 input and derived dependency integrity, exact arithmetic and deterministic regeneration offline.
+
+## DS08 — Federal debt
+
+Source: [OMB FY 2027 Historical Tables, Table 7.1](https://www.govinfo.gov/app/details/BUDGET-2027-TAB/BUDGET-2027-TAB-8-1), acquired 2026-12-14; US government public-domain observations. Retain original workbook (1940–2025 and 1976 transition quarter); extract with standard-library ZIP/XML. Amounts are millions of USD; independently rounded components may differ from published totals by $1 million. GDP ratios are retained at published 0.1 percentage-point precision, not binary serialization artifacts.
+
+Analysis includes 81 fiscal-year observations (1945–2025) and the transition quarter (TQ). June 30 through FY 1976, September 30 for TQ and from FY 1977. Real gross and public debt use corresponding DS01 monthly CPI, expressed in June 1945 USD. TQ is three months after FY 1976; FY 1977 is 15 months after FY 1976, not an ordinary annual interval. Annual nominal and real gross growth are blank for 1945, TQ and 1977. `months_since_previous_fy` refers to the preceding fiscal-year end, not the preceding CSV row. Published debt/GDP ratios use OMB definitions. Debt is not money supply. All numerical calculations use exact rational arithmetic.
+
+```sh
+python3 scripts/transform_debt.py
+python3 scripts/transform_debt.py --check
+```
+
+The independent [U.S. Debt Clock](https://www.usdebtclock.org/) is a supplementary link, not a source for DS08.

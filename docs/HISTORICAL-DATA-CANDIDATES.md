@@ -1,6 +1,6 @@
 # Historical data candidates — M04 research notes
 
-Candidate sources identified 2026-12-13. DS01–DS06 are frozen; DS07 accepted source snapshots are retained; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
+Candidate sources identified 2026-12-13. DS01–DS07 are frozen; DS08 accepted source workbook is retained; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
 
 | Series | Candidate source | Coverage and caveat |
 |---|---|---|
@@ -15,7 +15,8 @@ Candidate sources identified 2026-12-13. DS01–DS06 are frozen; DS07 accepted s
 | Bitcoin USD price | [Coin Metrics Community Data](https://github.com/coinmetrics/data) | DS05 daily 2010-07-18–2025-12-31; CC BY-NC 4.0; isolated 2009 quotation separate; common comparison 2011–2024 |
 | Bitcoin monetary issuance (DS06) | [Bitcoin Core subsidy rules](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp), [mainnet parameters](https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp), [BIP 42](https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki) | Deterministic 33 paying eras plus open-ended zero era; scheduled upper bound, not circulating supply; nominal time only |
 | M1/M2 (DS07) | [M1SL](https://fred.stlouisfed.org/series/M1SL), [M2SL](https://fred.stlouisfed.org/series/M2SL) | Retained monthly 1959–2025; public domain, citation requested; M1 definition break May 2020; omit 2020 annual M1; matched M2/CPI months in 2025 |
-| Federal debt (DS08) | [Treasury historical debt](https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/), [GFDEGDQ188S](https://fred.stlouisfed.org/series/GFDEGDQ188S) | Candidate; align fiscal-year dates and GDP definitions |
+| Federal debt (DS08) | [OMB FY 2027 Table 7.1](https://www.govinfo.gov/app/details/BUDGET-2027-TAB/BUDGET-2027-TAB-8-1) | Retained workbook, 1940–2025; analysis 1945–2025 plus TQ; fiscal-year-end CPI; published GDP ratios |
+| Institutional Bitcoin holdings (DS09) | Primary disclosures or redistribution-compatible feed, pending review | Dated, refreshable snapshot; distinguish treasury ownership, fund assets and government holdings; no custody double counting |
 
 Only public-domain or openly licensed data permitting redistribution are eligible. Leave gaps and exclude permission-dependent sources.
 

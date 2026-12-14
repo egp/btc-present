@@ -293,5 +293,25 @@
     "derived_sha256": "deb0b82fe583a3c0cd55b5de512b1fa081f5135102d518113d49f66deebc021c",
     "rights": "Public domain: citation requested. Attribute Board of Governors of the Federal Reserve System and FRED; CPI attribution per DS01.",
     "method": "Exact arithmetic means; M1 segments 1959\u20132019 and 2021\u20132025, 2020 omitted from analytical M1 fields. Nominal M2 uses all months; matched M2 and CPI use the same available CPI months (11 in 2025). Matched growth uses the identical month set in the preceding year. Real M2 in 1959 dollars is matched M2 times 1959 CPI divided by current CPI."
+  },
+  "DS08": {
+    "source": "OMB FY 2027 Historical Tables, Table 7.1, Federal Debt at the End of Year: 1940\u20132025",
+    "source_url": "https://www.govinfo.gov/app/details/BUDGET-2027-TAB/BUDGET-2027-TAB-8-1",
+    "download_url": "https://www.govinfo.gov/content/pkg/BUDGET-2027-TAB/xls/BUDGET-2027-TAB-8-1.xlsx",
+    "acquired": "2026-12-14",
+    "raw_path": "data/raw/ds08-omb-table-7.1.xlsx",
+    "raw_sha256": "c3cfce645fe7e4eb9beeb46a970e2b0b30301f02f03f3e5461e9950538641ff9",
+    "source_rows": 87,
+    "annual_rows": 81,
+    "transition_quarter_rows": 1,
+    "first_period": "1945-06-30",
+    "last_period": "2025-09-30",
+    "units": "millions of USD; debt/GDP percent at published precision",
+    "cpi_raw_sha256": "85a3e0abd62a9506d2249b327ca8c05ad2456830115b964a44c720aabb8fe4df",
+    "real_baseline": "1945-06-01",
+    "derived_path": "data/derived/ds08-debt-annual.csv",
+    "derived_sha256": "700391f57a4345e680b8d86ec2fe1fd6593f83ba8730dbf21374af4bb7bf3611",
+    "rights": "US government public-domain data; attribute OMB and BLS/FRED.",
+    "method": "Extract original workbook via standard-library ZIP/XML; retain independently rounded amounts (component tolerance $1 million) and GDP ratios at published one-decimal precision. Join fiscal-year-end monthly CPI; retain TQ; no annual growth for 1945, TQ or 1977 (15 months from previous fiscal year). Exact rational arithmetic."
   }
 }

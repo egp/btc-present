@@ -38,6 +38,8 @@
 | D42 | Record source-specific licensing in root LICENSE | Preserve Coin Metrics noncommercial restrictions without restricting public-domain data; original project license remains open |
 
 | D43 | Develop speaker notes concurrently with each main and supplementary slide | Presenter-directed paired deliverables; keep notes synchronized and preserve timed budgets |
+| D44 | Add U.S. Debt Clock to supplementary resources | Independent changing estimates; official OMB data remain DS08 source |
+| D45 | Implement a pre-presentation DS09 refresh script | Dated institutional holdings become stale; retain provenance and review before publication |
 
 ## Proposed implementation decisions — pending review
 

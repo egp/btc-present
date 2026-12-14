@@ -1,4 +1,4 @@
-# Bibliography — v0.3 (Draft)
+# Bibliography — v0.4 (Draft)
 
 Foundational reading for the two-part educational presentation. Entries are grouped by recommended reading level, from most accessible to most technical. Reading levels are editorial guidance for this audience, not formal prerequisites. Inclusion does not imply endorsement of every conclusion, nor an investment recommendation. Links are to informational resources, not affiliate links.
 
@@ -21,3 +21,7 @@ Foundational reading for the two-part educational presentation. Entries are grou
 The first two books provide interpretive perspectives on money and Bitcoin; Rosenbaum provides technical instruction. The whitepaper is a primary historical and technical source. Supplement these works with independent economic references, official historical datasets, current protocol documentation and empirical evidence before final publication. Record claim-level citations and chart provenance separately from this reading list. Do not treat these works as the sole authorities on contested claims.
 
 Public presentation PDFs, handouts and this bibliography will be distributed through [the project repository](https://github.com/egp/btc-present). Google Slides remains an authoring tool; no Google account should be necessary for audience access to the released materials.
+
+## Supplementary online resources
+
+- [U.S. Debt Clock](https://www.usdebtclock.org/) — independent visualization of changing debt and other economic indicators. Treat continuously changing figures as estimates, not official point-in-time observations. See OMB Table 7.1 for the frozen historical dataset; the clock is not a DS08 input.

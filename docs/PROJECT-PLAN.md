@@ -1,4 +1,4 @@
-# Project Plan — v0.9 (Working plan)
+# Project Plan — v0.10 (Working plan)
 
 ## Purpose
 
@@ -50,6 +50,7 @@ Develop two independent, accessible, technically accurate educational presentati
 
 8. M1/M2 money supply (DS07), including the May 2020 M1 definition break; consider M2/CPI normalized comparison and annual growth rates.
 9. US federal debt (DS08), nominal, real and relative to GDP where compatible coverage exists; distinguish debt from money creation.
+10. DS09: dated top-ten identified institutional Bitcoin holdings snapshot, using eligible sources. Separate corporate, fund and government holdings; exclude custody-only balances and avoid double counting. Implement a manually invoked, tested refresh script before presentation; preserve source dates, attribution, license and prior snapshot, reject invalid or incomplete refreshes, and require presenter review before replacing slides or publishing. Run shortly before each relevant presentation, outside offline CI. No claim of comprehensive global beneficial ownership.
 
 Historical data policy: use public-domain or openly licensed data permitting redistribution. Exclude permission-dependent datasets and derived charts; do not fabricate, silently splice incompatible measurements, interpolate undocumented gaps, or compound across gaps or source changes. DS02 begins in 1950; DS01 remains 1945.
 
