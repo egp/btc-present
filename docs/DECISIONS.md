@@ -42,6 +42,7 @@
 | D45 | Implement a pre-presentation DS09 refresh script | Dated institutional holdings become stale; retain provenance and review before publication |
 
 | D46 | Audience-facing root README with six presentation resource links | Keep development documentation separate; publish only approved audience materials |
+| D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; manual deployment and public HTTPS content verification |
 
 ## Proposed implementation decisions — pending review
 
@@ -52,7 +53,6 @@
 | D12 | CPI-U principal long-run consumer price metric; individual goods supplementary | Comparability over time |
 | D13 | Explain UTXO concept using banknote/change analogy; acronym optional | Accuracy without unnecessary jargon |
 | D14 | Describe multisignature as a safe with multiple keys, e.g. 2-of-3 | Accessible model of shared signing authority |
-| D15 | Optional GitHub Pages landing page and one shared QR code | Stable single entry point; proposed URL https://egp.github.io/btc-present/ |
 | D16 | Standard-library Python SVG chart generation with retained data and tests; separate PNG export | Reproducibility without additional CI dependencies |
 | D47 | Retain broad CPI purchasing power and add reciprocal bread purchasing power (C05B) | Familiar commodity example complements, rather than replaces, the general CPI measure |
 | D18 | Extra technical topics in Part II supplementary slides and Q&A | Keep 40-minute presentation accessible |

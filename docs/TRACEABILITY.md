@@ -14,8 +14,8 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R08 | II.7; M07 device and privacy review |
 | R09 | I.4; M04 DS01 retained inputs and exact transformations; M05 C01 SVG and interpretation notes complete; presenter visual approval; C02 SVG and interpretation notes complete; presenter visual approval; release review pending |
 | R10 | I.7; M04/M05 sats/USD data and chart |
-| R11 | M17/M18 GitHub publication; unauthenticated access check |
-| R12 | I.9, II.10; M12/M17 QR and URL verification |
+| R11 | Initial GitHub Pages portal and separate public HTTPS deployment check during M05; M17/M18 approved GitHub publication and unauthenticated access checks |
+| R12 | I.9, II.10; shared GitHub Pages QR destination (D15); M12/M17 QR and URL verification |
 | R13 | M04–M14 source register and claim review |
 | R14 | Repository and Markdown sources; ongoing Git workflow |
 | R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01/C02 exact models and deterministic SVG tests; remaining charts pending |

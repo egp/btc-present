@@ -1,0 +1,85 @@
+name: Publish audience website
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: audience-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      index_sha256: ${{ steps.digest.outputs.sha256 }}
+    steps:
+      - name: Require main branch
+        run: test "$GITHUB_REF" = refs/heads/main
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate project
+        run: python3 scripts/validate_project.py
+      - name: Run offline regression tests
+        run: python3 -m unittest discover -s tests -q
+      - name: Record deployed content digest
+        id: digest
+        run: echo "sha256=$(sha256sum site/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Upload only audience website
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions: {}
+    steps:
+      - name: Verify public HTTPS response and content
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.index_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://egp.github.io/btc-present/'
+          body=$(mktemp)
+          trap 'rm -f "$body"' EXIT
+          # Retry to allow CDN propagation, but never accept an old page.
+          for attempt in {1..12}; do
+            if status=$(curl --fail --silent --show-error --max-time 20 \
+                --proto '=https' --header 'Cache-Control: no-cache' \
+                --output "$body" --write-out '%{http_code}' \
+                "$url"); then
+              actual=$(sha256sum "$body" | cut -d ' ' -f1)
+              if [[ "$status" == 200 && "$actual" == "$EXPECTED_SHA256" ]]; then
+                echo "PASS: public HTTP 200 and matching SHA-256 at $url"
+                exit 0
+              fi
+            fi
+            echo "Attempt $attempt: public page unavailable or content differs"
+            if [[ "$attempt" != 12 ]]; then sleep 5; fi
+          done
+          echo '::error::Public website verification failed'
+          exit 1

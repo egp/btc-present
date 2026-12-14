@@ -86,3 +86,9 @@ Unittest discovery validates the frozen DS01 input, complete annual coverage, ex
 ## M05/C02 chart regression tests
 
 Unittest discovery checks all 81 exact reciprocal CPI basket values, fixed zero-based axis, affine SVG geometry, visible endpoints, synchronized notes, input corruption rejection and retained C01/C02 outputs against deterministic regeneration. The shared `python3 scripts/generate_charts.py --check` gate verifies both charts without writing. No additional dependencies or network access are required.
+
+## GitHub Pages audience portal
+
+The ordinary project CI remains offline and read-only. Its unittest discovery includes the landing-page structure, mobile metadata, README heading consistency, six pending resources, no active or external content and the initial explicit site file allowlist. Update the allowlist and resource-link tests when approved materials become available.
+
+The separate manually triggered Publish audience website workflow (main only) validates the project and runs the offline regression suite, uploads only site/ and deploys using job-scoped Pages and OIDC write permissions. The credential-free verification job retrieves the public HTTPS page, requires HTTP 200, and checks the SHA-256 against the uploaded index.html, retrying briefly for propagation. This detects a missing or stale page and does not replace accessibility, content, PDF link and QR review. No project secrets are needed. No automatic deployment on push. The live gate runs after deployment, not on unrelated CI pushes.

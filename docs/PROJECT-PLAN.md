@@ -1,4 +1,4 @@
-# Project Plan — v0.12 (Working plan)
+# Project Plan — v0.13 (Working plan)
 
 ## Purpose
 
@@ -11,7 +11,7 @@ Develop two independent, accessible, technically accurate educational presentati
 - One US Letter, double-sided primary handout per session; a separate public FAQ for each session.
 - Reproducible historical charts, conceptual diagrams and prepared demonstration screenshots.
 - Annotated bibliography, claim-level references and glossary.
-- GitHub-hosted public distribution of approved presentation PDFs, handouts, bibliography and supporting resources; QR code and readable URL. A GitHub Pages landing page remains an optional implementation.
+- GitHub-hosted public distribution of approved presentation PDFs, handouts, bibliography and supporting resources; QR code and readable URL. GitHub Pages is the selected audience portal and shared QR destination: https://egp.github.io/btc-present/. Establish the initial portal during M05; complete and verify the public materials at M17.
 
 ## Development milestones
 
@@ -35,7 +35,7 @@ Develop two independent, accessible, technically accurate educational presentati
 | M14 | Review | Accuracy, balance, accessibility and privacy checks pass |
 | M15 | Rehearse Part I | Delivery fits 40 minutes without rushing |
 | M16 | Rehearse Part II | Delivery fits 40 minutes without rushing |
-| M17 | Prepare public distribution | GitHub-hosted PDFs, handouts, FAQs, bibliography, six audience-facing README links and QR code verified |
+| M17 | Prepare public distribution | GitHub-hosted PDFs, handouts, FAQs, bibliography, six audience-facing README and Pages links, unauthenticated HTTPS access and QR code verified |
 | M18 | Freeze and publish v1.0 | Presenter approves release and public materials |
 
 ## Historical chart work
@@ -62,7 +62,7 @@ Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a d
 
 ## Workflow
 
-Maintain Markdown as the canonical written source; generate deterministic standalone SVG charts and tests using the Python standard library; render PNG separately for presentation use; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (decision log, project plan and traceability), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders. The root README is an audience-facing landing page with six links: slides, handouts/notes and FAQ for each presentation. Mark unpublished materials as forthcoming; activate links only when their approved targets exist. Exclude development metadata and dataset documentation from the root README.
+Maintain Markdown as the canonical written source; generate deterministic standalone SVG charts and tests using the Python standard library; render PNG separately for presentation use; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (decision log, project plan and traceability), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders. The root README is an audience-facing landing page with six links: slides, handouts/notes and FAQ for each presentation. Mark unpublished materials as forthcoming; activate links only when their approved targets exist. Exclude development metadata and dataset documentation from the root README. Maintain a matching accessible static landing page in site/index.html with no client-side JavaScript or external assets. A separate main-only, manually triggered GitHub Actions workflow publishes only the site directory after offline validation and tests; a post-deployment credential-free HTTPS smoke test compares the returned HTML digest with the deployed content. Keep network verification separate from offline project CI. Add only reviewed audience materials to the site and update its explicit file allowlist at release.
 
 Each slide has a stable identifier shared with its canonical Markdown notes. Draft and review slide content and notes together, including teaching objective, talking points, delivery time, transition, chart interpretation, sources and caveats as applicable. Mark optional elaboration to omit when time is short. Keep timed main notes within the approved 40-minute budget for each session; supplementary Q&A notes belong outside that budget. Carry the notes into Google Slides and check synchronization at M11. Notes are not automatically approved for public release.
 
