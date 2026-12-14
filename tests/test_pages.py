@@ -1,4 +1,5 @@
 """Offline checks for the audience-facing Pages landing page."""
+import hashlib
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -25,6 +26,12 @@ class Page(HTMLParser):
 class PagesTests(unittest.TestCase):
     def page(self):
         return Page((SITE / 'index.html').read_text(encoding='utf-8'))
+
+    def test_BB_PAGES_006_approved_qr_asset(self):
+        # Digest of the presenter-supplied PNG, independently decoded before freeze.
+        raw = (ROOT / 'assets/QRcode.png').read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         'd54e662b1d33f83b4c70648d41388df2b2658e933dc1ed69864863437403b79b')
 
     def test_BB_PAGES_001_only_initial_public_file(self):
         # Extend this explicit allowlist when approved materials are released.

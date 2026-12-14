@@ -1,4 +1,4 @@
-# Project Plan — v0.13 (Working plan)
+# Project Plan — v0.14 (Working plan)
 
 ## Purpose
 
@@ -11,7 +11,7 @@ Develop two independent, accessible, technically accurate educational presentati
 - One US Letter, double-sided primary handout per session; a separate public FAQ for each session.
 - Reproducible historical charts, conceptual diagrams and prepared demonstration screenshots.
 - Annotated bibliography, claim-level references and glossary.
-- GitHub-hosted public distribution of approved presentation PDFs, handouts, bibliography and supporting resources; QR code and readable URL. GitHub Pages is the selected audience portal and shared QR destination: https://egp.github.io/btc-present/. Establish the initial portal during M05; complete and verify the public materials at M17.
+- GitHub-hosted public distribution of approved presentation PDFs, handouts, bibliography and supporting resources; QR code and readable URL. GitHub Pages is the selected audience portal and shared QR destination: https://egp.github.io/btc-present/. Initial portal deployed during M05. Keep the repository public on GitHub Free. Include approved PDFs directly in the site/ deployment, with relative audience resource links; complete and verify materials at M17. Retain the supplied QR PNG at assets/QRcode.png and verify printed and projected readability before release.
 
 ## Development milestones
 

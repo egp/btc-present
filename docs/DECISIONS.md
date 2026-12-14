@@ -43,6 +43,7 @@
 
 | D46 | Audience-facing root README with six presentation resource links | Keep development documentation separate; publish only approved audience materials |
 | D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; manual deployment and public HTTPS content verification |
+| D48 | Keep repository public on GitHub Free; publish approved PDFs within site/; retain supplied assets/QRcode.png | No paid GitHub plan; attendees remain on Pages without repository navigation; preserve original QR bytes and destination |
 
 ## Proposed implementation decisions — pending review
 
