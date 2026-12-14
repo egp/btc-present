@@ -27,4 +27,4 @@ The purpose is education, not investment advice, solicitation or sales. No produ
 
 ## Status
 
-Requirements and both presentation outlines v1.0 approved; initial requirements traceability is in place. Both outline freezes have verified green CI. Historical data acquisition is active; DS01 is frozen and DS02 is prepared for local validation; see [dataset documentation](data/README.md). The Q&A bank remains a draft. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.
+Requirements and both presentation outlines v1.0 approved; initial requirements traceability is in place. Both outline freezes have verified green CI. Historical data acquisition is active; DS01 and DS02 are frozen; DS03 is prepared for local validation; see [dataset documentation](data/README.md). The Q&A bank remains a draft. Not yet approved for presentation. The repository is public; do not commit personal financial information, private keys, recovery words or other confidential material.

@@ -34,3 +34,18 @@ python3 scripts/transform_savings.py --check
 ```
 
 DS02 regression tests verify retained source and output fingerprints and deterministic regeneration offline.
+
+## DS03 — White bread prices
+
+Historical BLS observations are transcribed from US Census Bureau [Historical Statistics, 1975](https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html), series E188, printed page 213 (1947–1970), and [Statistical Abstract, 1978](https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf#page=62), table 801, printed page 497 (1971–1977). The source tables agree in the overlapping years 1965 and 1970. Historical prices are retained in cents per pound with a row-level source identifier. Modern BLS white pan bread monthly prices in USD per pound are retained from [FRED APU0000702111](https://fred.stlouisfed.org/series/APU0000702111), 1980–2025. These BLS government observations are public domain; attribute BLS, Census Bureau and FRED.
+
+The derived CSV covers 1947–2025 with 79 rows, 77 valid annual prices and explicit missing rows for 1978 and 1979. No accepted observations for those two years are used; no interpolation or zero-valued prices. Historical rows count as one annual observation, not one month; modern rows count contributing months (12 except 2025, which uses 11 because October is missing). Source identifiers mark the historical and modern boundaries. Changes in sampling and product definitions limit comparability; do not portray the series as a homogeneous long-run price index or connect a chart across the missing years. Bread is a single-good purchasing-power reference, not a measure of general inflation.
+
+Prices use USD per pound; pounds per USD is the reciprocal of the price, and the purchasing-power index is 100 times the 1947 price divided by the annual price. All numerical measures are exact rational strings. Missing price and index fields are empty, with zero contributing observations. Gold and BTC comparisons remain deferred to DS04/DS05.
+
+```sh
+python3 scripts/transform_bread.py
+python3 scripts/transform_bread.py --check
+```
+
+DS03 tests verify source fingerprints, coverage, exact transformations, and retained output bytes offline.

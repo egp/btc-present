@@ -50,3 +50,7 @@ The existing unittest discovery command now also executes DS01 parser, exact ari
 ## DS02 dataset regression tests
 
 The existing unittest discovery command checks DS02 source schemas, coverage, exact arithmetic, independent segment baselines, source and derived digests, and deterministic regeneration. Use `python3 scripts/transform_savings.py --check` for the focused offline check. No additional dependencies or network access.
+
+## DS03 dataset regression tests
+
+Unittest discovery checks source schemas and fingerprints, chronological coverage, explicit missing years and month, exact price and purchasing-power transformations, and deterministic regeneration of the retained annual CSV. Use `python3 scripts/transform_bread.py --check` for the focused offline check. Stage the raw and derived files before the final gate.

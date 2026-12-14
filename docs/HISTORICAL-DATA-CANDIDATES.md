@@ -1,6 +1,6 @@
 # Historical data candidates — M04 research notes
 
-Candidate sources identified 2026-12-13. DS01 is frozen; DS02 accepted sources are retained with documented gaps; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
+Candidate sources identified 2026-12-13. DS01 and DS02 are frozen; DS03 accepted sources are retained with documented gaps; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
 
 | Series | Candidate source | Coverage and caveat |
 |---|---|---|
@@ -9,7 +9,7 @@ Candidate sources identified 2026-12-13. DS01 is frozen; DS02 accepted sources a
 | Passbook savings | [Federal Reserve Bulletin May 1971](https://fraser.stlouisfed.org/title/federal-reserve-bulletin-62/may-1971-21437/fulltext) | Research discontinued under KeepItSimple; no accepted 1971–2008 annual series |
 | Savings account APY | [Bankrate BRMSA0101](https://fred.stlouisfed.org/series/BRMSA0101) | EXCLUDED: copyrighted; no permission requests or derived charts |
 | FDIC savings | [SAVNRNJ](https://fred.stlouisfed.org/series/SAVNRNJ), [SNDR](https://fred.stlouisfed.org/series/SNDR) | Retained weekly and monthly snapshots; analytical years 2010–2020 and 2022–2025; partial 2009 and transition 2021 excluded |
-| White bread per pound | [BLS historical CPI article](https://www.bls.gov/opub/mlr/2014/article/one-hundred-years-of-price-change-the-consumer-price-index-and-the-american-inflation-experience.htm), [1946–1947 BLS bulletin](https://fraser.stlouisfed.org/title/retail-prices-food-3963/retail-prices-food-1946-1947-494945/fulltext), [APU0000702111](https://fred.stlouisfed.org/series/APU0000702111) | 1947 historical observations; modern series starts 1980; earlier continuity and definition comparability unknown |
+| White bread per pound (DS03) | [Census Historical Statistics, E188](https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html), [Census Statistical Abstract 1978, Table 801](https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf#page=62), [APU0000702111](https://fred.stlouisfed.org/series/APU0000702111) | Retained 1947–1977 and 1980–2025; 1978–1979 not accepted; historical and modern sampling definitions may differ; 2025 uses 11 months |
 | Gasoline | [EIA historical prices](https://www.eia.gov/totalenergy/data/annual/showtext.php?t=ptb0524) | 1949–2011; earlier and later comparable sources needed |
 | Gold | [MeasuringWorth historical gold prices](https://www.measuringworth.com/datasets/gold/result.php), [World Gold Council](https://www.gold.org/goldhub/data/gold-prices) | Distinguish official from market prices, historical US ownership restrictions, unit (troy ounce), and market/aggregation definitions |
 | Bitcoin USD price | Archived early quotations and exchange histories | No pre-2009 observations; early quoted rates not necessarily representative traded prices; select and verify dataset at M04 |

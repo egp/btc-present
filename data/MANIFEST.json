@@ -100,5 +100,66 @@
       "2021 (methodology transition)"
     ],
     "method": "Arithmetic means of quoted FDIC rates, exact decimal strings treated as rational numbers; annual-average CPI ratios; illustrative annual compounding, reset at each segment."
+  },
+  "DS03": {
+    "sources": {
+      "CENSUS": {
+        "source": "BLS retail white bread prices transcribed from US Census Bureau publications",
+        "references": [
+          {
+            "id": "CENSUS_1975_E188",
+            "title": "Historical Statistics of the United States, Colonial Times to 1970, Bicentennial Edition (1975), Series E188, printed page 213",
+            "url": "https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html",
+            "first_year": 1947,
+            "last_year": 1970
+          },
+          {
+            "id": "CENSUS_1978_801",
+            "title": "Statistical Abstract of the United States (1978), Table 801, printed page 497",
+            "url": "https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf#page=62",
+            "first_year": 1971,
+            "last_year": 1977
+          }
+        ],
+        "acquired": "2026-12-13",
+        "frequency": "annual",
+        "units": "cents per pound",
+        "observations": 31,
+        "raw_path": "data/raw/ds03-bread-historical-annual.csv",
+        "raw_sha256": "5b19fa5ce25f62ed51b863de191632adbaf68e4de8601166a9e7bea0c163ba42",
+        "rights": "US government BLS numerical data; public domain; attribute BLS and Census Bureau."
+      },
+      "APU0000702111": {
+        "source": "US Bureau of Labor Statistics via FRED, Federal Reserve Bank of St. Louis",
+        "source_url": "https://fred.stlouisfed.org/series/APU0000702111",
+        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=APU0000702111&cosd=1980-01-01&coed=2025-12-31",
+        "acquired": "2026-12-13",
+        "frequency": "monthly",
+        "units": "USD per pound, white pan bread, US city average",
+        "first_period": "1980-01-01",
+        "last_period": "2025-12-01",
+        "periods": 552,
+        "valid_observations": 551,
+        "missing_periods": [
+          "2025-10-01"
+        ],
+        "raw_path": "data/raw/ds03-bread-monthly.csv",
+        "raw_sha256": "191b03b289ffb62b811742b3d69b014f28a78085dc155273f641bc989ad8b5ef",
+        "rights": "Underlying BLS observations are public domain; cite BLS and FRED.",
+        "rights_url": "https://www.bls.gov/opub/copyright-information.htm"
+      }
+    },
+    "derived_path": "data/derived/ds03-bread-annual.csv",
+    "derived_sha256": "d50f096a1f3b750bb31075ee75a166eb9026c55cf78ac36aa48979c88d4145ff",
+    "first_year": 1947,
+    "last_year": 2025,
+    "annual_rows": 79,
+    "annual_observations": 77,
+    "missing_years": [
+      1978,
+      1979
+    ],
+    "baseline_year": 1947,
+    "method": "Convert historical cents to USD per pound; exact arithmetic means of available monthly prices (11 months in 2025); pounds per USD = reciprocal of price; index = 100 times 1947 price divided by annual price. Missing rows have no price or index. Source boundaries are retained; no assumed equivalence of sampling methods."
   }
 }
