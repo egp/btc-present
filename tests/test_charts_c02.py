@@ -120,7 +120,8 @@ class BasketChartTests(unittest.TestCase):
     def test_WB_C02_005_inventory_keeps_c01_unchanged(self):
         c01 = charts.c01_outputs(ROOT)
         c02 = charts.c02_outputs(ROOT)
-        self.assertEqual(charts.chart_outputs(ROOT), c01 | c02)
+        all_outputs = charts.chart_outputs(ROOT)
+        self.assertEqual({name: all_outputs[name] for name in c01 | c02}, c01 | c02)
         charts.check_outputs(ROOT, c01)
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

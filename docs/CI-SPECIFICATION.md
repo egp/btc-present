@@ -87,6 +87,10 @@ Unittest discovery validates the frozen DS01 input, complete annual coverage, ex
 
 Unittest discovery checks all 81 exact reciprocal CPI basket values, fixed zero-based axis, affine SVG geometry, visible endpoints, synchronized notes, input corruption rejection and retained C01/C02 outputs against deterministic regeneration. The shared `python3 scripts/generate_charts.py --check` gate verifies both charts without writing. No additional dependencies or network access are required.
 
+## M05/C03 chart regression tests
+
+Unittest discovery validates the frozen DS02 source, 36 exact annual observations, source-specific counts, real-return and balance identities, three separate panels, common percent-axis geometry, negative inflation, visible source and gap labels, synchronized interpretation notes, corruption rejection and retained C01/C02/C03 bytes. The C02 inventory test checks preservation of its approved charts without rejecting new chart IDs. The chart check remains offline and standard-library only.
+
 ## GitHub Pages audience portal
 
 The ordinary project CI remains offline and read-only. Its unittest discovery includes the landing-page structure, mobile metadata, README heading consistency, six relative PDF links, placeholder labels, basic PDF signatures, no active or external content and an explicit seven-file site allowlist with no symlinks. Update placeholder-status tests and the allowlist as appropriate when approved materials become available. An offline SHA-256 regression test freezes the independently decoded presenter-supplied assets/QRcode.png; physical scan tests remain a separate release gate.

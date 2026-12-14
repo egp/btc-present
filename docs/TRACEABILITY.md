@@ -14,11 +14,11 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R08 | II.7; M07 device and privacy review |
 | R09 | I.4; M04 DS01 retained inputs and exact transformations; M05 C01 SVG and interpretation notes complete; presenter visual approval; C02 SVG and interpretation notes complete; presenter visual approval; release review pending |
 | R10 | I.7; M04/M05 sats/USD data and chart |
-| R11 | Initial GitHub Pages portal deployed with public HTTPS verification in run 49375610560; M05 six placeholder PDF links and all-file live verification prepared; M17/M18 replace placeholders with approved PDFs within site/ and verify unauthenticated access |
+| R11 | Initial GitHub Pages portal deployed with public HTTPS verification in run 49375610560; M05 six placeholder PDF links and all-file live verification GREEN at `ea5391e`; presenter confirmed browser access; M17/M18 replace placeholders with approved PDFs within site/ and verify unauthenticated access |
 | R12 | I.9, II.10; shared GitHub Pages QR destination (D15/D48); approved assets/QRcode.png decoded and digest-tested; M12/M17 printed and projected QR and URL verification |
 | R13 | M04–M14 source register and claim review |
 | R14 | Repository and Markdown sources; ongoing Git workflow |
-| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01/C02 exact models and deterministic SVG tests; remaining charts pending |
+| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01/C02 exact models and deterministic SVG tests; C03 exact segmented savings model and deterministic SVG tests; presenter visual approval; remaining charts pending |
 | R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
 | R17 | I.1, II.1; editorial review of slides, handouts and links |
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |
@@ -30,7 +30,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R24 | I.9, II.10; BIBLIOGRAPHY.md; M13 numbered FAQ slides |
 | R25 | Both outlines, learning-objective tables; M14 comprehension review |
 | R26 | I.3, I.7; consistent comparison criteria and trade-offs |
-| R27 | I.4, I.7; M04/M05 methodology and chart labeling review |
+| R27 | I.4, I.7; M04/M05 methodology and chart labeling review; C03 SVG and interpretation notes complete; presenter visual approval; release review pending |
 | R28 | I.8, II.9; Q37 supporting explanation |
 | R29 | I.7; Q08 supplementary answer |
 | R30 | M10/M14 slide typography inspection and exception review |

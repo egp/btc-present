@@ -300,9 +300,195 @@ def c02_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C02.svg': render_c02_svg(chart), 'charts/C02-notes.md': render_c02_notes(chart)}
 
 
+@dataclass(frozen=True)
+class SavingsPoint:
+    year: int
+    source: str
+    observations: int
+    rate_percent: Fraction
+    inflation_percent: Fraction
+    real_return_percent: Fraction
+    baseline_year: int
+    nominal_balance: Fraction
+    real_balance: Fraction
+    cash_balance: Fraction
+
+
+@dataclass(frozen=True)
+class SavingsChart:
+    chart_id: str
+    title: str
+    y_min: Fraction
+    y_max: Fraction
+    panels: tuple[tuple[SavingsPoint, ...], ...]
+    source: str
+    caveat: str
+
+
+SAVINGS_SEGMENTS = (('HUNT', 1950, 1970, 1949),
+                    ('SAVNRNJ', 2010, 2020, 2009),
+                    ('SNDR', 2022, 2025, 2021))
+
+
+def load_savings(raw: bytes) -> tuple[SavingsPoint, ...]:
+    """Load and validate the 36 frozen DS02 annual observations."""
+    header = ['year', 'source', 'observations', 'rate_percent', 'inflation_percent',
+              'real_return_percent', 'baseline_year', 'nominal_balance', 'real_balance', 'cash_balance']
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 37 or rows[0] != header:
+            raise ValueError('Unexpected DS02 schema or count')
+        points = []
+        offset = 1
+        for source, start, end, baseline in SAVINGS_SEGMENTS:
+            nominal = cash = Fraction(100)
+            for year in range(start, end + 1):
+                row = rows[offset]
+                offset += 1
+                count = 1 if source == 'HUNT' else 12 if source == 'SNDR' else 53 if year in (2012, 2018) else 52
+                if len(row) != 10 or row[:3] != [str(year), source, str(count)] or row[6] != str(baseline):
+                    raise ValueError(f'Invalid DS02 coverage: {year}')
+                fields = row[3:6] + row[7:10]
+                if not all(re.fullmatch(r'-?[0-9]+(?:/[0-9]+)?', v) for v in fields):
+                    raise ValueError(f'Invalid DS02 rational: {year}')
+                rate, inflation, real_return, balance, real, cash_balance = map(Fraction, fields)
+                if rate < 0 or inflation <= -100:
+                    raise ValueError(f'Invalid DS02 rate: {year}')
+                nominal_factor = 1 + rate / 100
+                price_factor = 1 + inflation / 100
+                nominal *= nominal_factor
+                cash /= price_factor
+                if (real_return != 100 * (nominal_factor / price_factor - 1)
+                        or balance != nominal or cash_balance != cash or real != nominal * cash / 100):
+                    raise ValueError(f'Inconsistent DS02 balances or return: {year}')
+                points.append(SavingsPoint(year, source, count, rate, inflation, real_return,
+                                           baseline, balance, real, cash_balance))
+        return tuple(points)
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS02 annual CSV') from exc
+
+
+def c03_model(points: tuple[SavingsPoint, ...]) -> SavingsChart:
+    """Build separate source panels with a common percent axis."""
+    expected = tuple((y, s, b) for s, start, end, b in SAVINGS_SEGMENTS
+                     for y in range(start, end + 1))
+    if tuple((p.year, p.source, p.baseline_year) for p in points) != expected:
+        raise ValueError('Unexpected C03 coverage')
+    panels = tuple(tuple(p for p in points if p.source == s) for s, _, _, _ in SAVINGS_SEGMENTS)
+    lo, hi = Fraction(-2), Fraction(10)
+    if any(not lo <= value <= hi for p in points for value in (p.rate_percent, p.inflation_percent)):
+        raise ValueError('C03 values exceed fixed axis')
+    return SavingsChart('C03', 'Savings interest versus inflation', lo, hi, panels,
+                        'Sources: Hunt Commission; FDIC and BLS CPI-U via FRED (DS01/DS02).',
+                        'Missing: 1971–2009 and 2021. Different sources; 2025 CPI uses 11 months.')
+
+
+def render_c03_svg(chart: SavingsChart) -> bytes:
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Annual savings interest (solid) and CPI inflation (dashed), in percent. '
+        'Three independent panels: 1950–1970, 2010–2020, 2022–2025. '
+        f'Identical vertical scales, different horizontal scales. {chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, 'Annual rate (%)', 38)
+    colors = ('#21618c', '#9b431d')
+    shape('line', x1=690, x2=775, y1=142, y2=142, stroke=colors[0], stroke_width=7)
+    text(795, 154, 'Savings interest', 38)
+    shape('line', x1=1280, x2=1365, y1=142, y2=142, stroke=colors[1],
+          stroke_width=7, stroke_dasharray='18 12')
+    text(1385, 154, 'Inflation', 38)
+    top, bottom = 238, 802
+    bounds = ((155, 855), (960, 1405), (1510, 1830))
+    headings = ('Hunt Commission', 'FDIC weekly rates', 'FDIC monthly rates')
+    ticks = ((1950, 1960, 1970), (2010, 2015, 2020), (2022, 2025))
+
+    def y(value):
+        return Fraction(bottom) - (value-chart.y_min)/(chart.y_max-chart.y_min)*(bottom-top)
+
+    for i, (panel, (left, right), heading, years) in enumerate(zip(chart.panels, bounds, headings, ticks), 1):
+        def x(year):
+            return Fraction(left) + Fraction(year-panel[0].year, panel[-1].year-panel[0].year)*(right-left)
+
+        text((left+right)//2, 211, heading, 34, text_anchor='middle', font_weight='bold')
+        for value in range(-2, 11, 2):
+            yy = float(y(Fraction(value)))
+            shape('line', x1=left, x2=right, y1=yy, y2=yy,
+                  stroke='#718493' if value == 0 else '#d5dfe5', stroke_width=3 if value == 0 else 2)
+            if i == 1:
+                text(left-20, yy+12, f'{value}%', 32, text_anchor='end')
+        shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+        shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+        for year in years:
+            xx = float(x(year))
+            shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+            text(xx, bottom+55, str(year), 34, text_anchor='middle')
+        for field, color in zip(('rate', 'inflation'), colors):
+            coords = ' '.join(f'{float(x(p.year)):.3f},{float(y(getattr(p, field+"_percent"))):.3f}' for p in panel)
+            attrs = {'stroke_dasharray': '18 12'} if field == 'inflation' else {}
+            shape('polyline', id=f'C03-{i}-{field}', points=coords, fill='none', stroke=color,
+                  stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+        # All observations have visible markers, especially the short last panel.
+        for p in panel:
+            shape('circle', cx=float(x(p.year)), cy=float(y(p.rate_percent)), r=5, fill=colors[0])
+            shape('circle', cx=float(x(p.year)), cy=float(y(p.inflation_percent)), r=5,
+                  fill='#ffffff', stroke=colors[1], stroke_width=3)
+    text(90, 912, 'Separate time scales; no observations joined across gaps.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c03_notes(chart: SavingsChart) -> bytes:
+    counts = [sum(p.inflation_percent > p.rate_percent for p in panel) for panel in chart.panels]
+    return (f'# {chart.chart_id} — Savings interest versus inflation\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: compare quoted nominal savings rates with annual CPI inflation.\n'
+            '- The solid line is savings interest; the dashed line is inflation. All three panels '
+            'have the same linear vertical scale, but different horizontal time scales.\n'
+            f'- Inflation exceeds the quoted savings rate in {counts[0]} of 21 years (1950–1970), '
+            f'{counts[1]} of 11 years (2010–2020), and {counts[2]} of 4 years (2022–2025). '
+            'Some early years have positive real returns; do not generalize to all years or accounts.\n'
+            '- Sources differ: Hunt Commission (insured commercial banks, 1950–1970); '
+            'FDIC weekly SAVNRNJ (2010–2020); FDIC monthly SNDR (2022–2025). '
+            'No accepted series for 1971–2008, partial 2009 excluded, 2021 excluded for the methodology change.\n'
+            '- The rates are representative quoted rates; treating them as annual returns is '
+            'illustrative, not a realized account return, before taxes and fees.\n'
+            '- Inflation is the change in annual-average CPI-U (CPIAUCNS), not December-to-December '
+            'inflation. 2025 CPI average uses 11 months; October is missing.\n'
+            '- When inflation exceeds the savings rate, the illustrative real return is negative. '
+            'C04 will show cumulative effects separately for each segment, not compound across gaps.\n\n'
+            f'{chart.source}\n'
+            'https://fraser.stlouisfed.org/files/docs/historical/presidents_commission/hunt_commission_report_1971.pdf#page=155\n'
+            'https://fred.stlouisfed.org/series/SAVNRNJ\n'
+            'https://fred.stlouisfed.org/series/SNDR\n'
+            'https://fred.stlouisfed.org/series/CPIAUCNS\n').encode('utf-8')
+
+
+def c03_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS02']
+    raw = (root / 'data/derived/ds02-savings-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS02 chart input SHA-256 mismatch')
+    chart = c03_model(load_savings(raw))
+    return {'charts/C03.svg': render_c03_svg(chart), 'charts/C03-notes.md': render_c03_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root)
 
 
 def main() -> None:
@@ -314,6 +500,7 @@ def main() -> None:
         check_outputs(ROOT, outputs)
         print('C01: PASS')
         print('C02: PASS')
+        print('C03: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

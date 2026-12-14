@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Savings interest versus inflation</title>
+  <desc id="chart-description">Annual savings interest (solid) and CPI inflation (dashed), in percent. Three independent panels: 1950–1970, 2010–2020, 2022–2025. Identical vertical scales, different horizontal scales. Sources: Hunt Commission; FDIC and BLS CPI-U via FRED (DS01/DS02). Missing: 1971–2009 and 2021. Different sources; 2025 CPI uses 11 months.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Savings interest versus inflation</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Annual rate (%)</text>
+  <line x1="690" x2="775" y1="142" y2="142" stroke="#21618c" stroke-width="7" />
+  <text x="795" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Savings interest</text>
+  <line x1="1280" x2="1365" y1="142" y2="142" stroke="#9b431d" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="1385" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Inflation</text>
+  <text x="505" y="211" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Hunt Commission</text>
+  <line x1="155" x2="855" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="135" y="814.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">-2%</text>
+  <line x1="155" x2="855" y1="708.0" y2="708.0" stroke="#718493" stroke-width="3" />
+  <text x="135" y="720.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">0%</text>
+  <line x1="155" x2="855" y1="614.0" y2="614.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="135" y="626.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">2%</text>
+  <line x1="155" x2="855" y1="520.0" y2="520.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="135" y="532.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">4%</text>
+  <line x1="155" x2="855" y1="426.0" y2="426.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="135" y="438.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">6%</text>
+  <line x1="155" x2="855" y1="332.0" y2="332.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="135" y="344.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">8%</text>
+  <line x1="155" x2="855" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="135" y="250.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10%</text>
+  <line x1="155" x2="155" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="155" x2="855" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="155.0" x2="155.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="155.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1950</text>
+  <line x1="505.0" x2="505.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="505.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="855.0" x2="855.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="855.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1970</text>
+  <polyline id="C03-1-rate" points="155.000,663.820 190.000,659.590 225.000,653.950 260.000,649.720 295.000,645.960 330.000,643.140 365.000,633.740 400.000,610.240 435.000,604.130 470.000,597.080 505.000,587.680 540.000,580.630 575.000,558.540 610.000,552.430 645.000,547.260 680.000,534.570 715.000,518.120 750.000,508.720 785.000,497.440 820.000,479.110 855.000,475.350" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="C03-1-inflation" points="155.000,657.002 190.000,338.575 225.000,600.873 260.000,669.645 295.000,693.367 330.000,721.128 365.000,636.322 400.000,550.949 435.000,579.729 470.000,660.498 505.000,639.475 540.000,657.676 575.000,651.658 610.000,649.736 645.000,647.891 680.000,633.497 715.000,566.291 750.000,577.679 785.000,507.226 820.000,451.268 855.000,433.602" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <circle cx="155.0" cy="663.82" r="5" fill="#21618c" />
+  <circle cx="155.0" cy="657.0024501225062" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="190.0" cy="659.59" r="5" fill="#21618c" />
+  <circle cx="190.0" cy="338.5747922437673" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="225.0" cy="653.95" r="5" fill="#21618c" />
+  <circle cx="225.0" cy="600.8731942215088" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="260.0" cy="649.72" r="5" fill="#21618c" />
+  <circle cx="260.0" cy="669.6446955430006" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="295.0" cy="645.96" r="5" fill="#21618c" />
+  <circle cx="295.0" cy="693.3673723536738" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="330.0" cy="643.14" r="5" fill="#21618c" />
+  <circle cx="330.0" cy="721.1284916201117" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="365.0" cy="633.74" r="5" fill="#21618c" />
+  <circle cx="365.0" cy="636.322440087146" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="400.0" cy="610.24" r="5" fill="#21618c" />
+  <circle cx="400.0" cy="550.949110974862" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="435.0" cy="604.13" r="5" fill="#21618c" />
+  <circle cx="435.0" cy="579.7294571343815" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="470.0" cy="597.08" r="5" fill="#21618c" />
+  <circle cx="470.0" cy="660.4978342477621" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="505.0" cy="587.68" r="5" fill="#21618c" />
+  <circle cx="505.0" cy="639.47512864494" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="540.0" cy="580.63" r="5" fill="#21618c" />
+  <circle cx="540.0" cy="657.6759650605804" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="575.0" cy="558.54" r="5" fill="#21618c" />
+  <circle cx="575.0" cy="651.6576526345135" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="610.0" cy="552.43" r="5" fill="#21618c" />
+  <circle cx="610.0" cy="649.7355371900826" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="645.0" cy="547.26" r="5" fill="#21618c" />
+  <circle cx="645.0" cy="647.8911564625851" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="680.0" cy="534.57" r="5" fill="#21618c" />
+  <circle cx="680.0" cy="633.4970445996776" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="715.0" cy="518.12" r="5" fill="#21618c" />
+  <circle cx="715.0" cy="566.2914572864322" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="750.0" cy="508.72" r="5" fill="#21618c" />
+  <circle cx="750.0" cy="577.6790757381258" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="785.0" cy="497.44" r="5" fill="#21618c" />
+  <circle cx="785.0" cy="507.2255808143892" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="820.0" cy="479.11" r="5" fill="#21618c" />
+  <circle cx="820.0" cy="451.2678485864878" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="855.0" cy="475.35" r="5" fill="#21618c" />
+  <circle cx="855.0" cy="433.6019990913221" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <text x="1182" y="211" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">FDIC weekly rates</text>
+  <line x1="960" x2="1405" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="960" x2="1405" y1="708.0" y2="708.0" stroke="#718493" stroke-width="3" />
+  <line x1="960" x2="1405" y1="614.0" y2="614.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="960" x2="1405" y1="520.0" y2="520.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="960" x2="1405" y1="426.0" y2="426.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="960" x2="1405" y1="332.0" y2="332.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="960" x2="1405" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="960" x2="960" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="960" x2="1405" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="960.0" x2="960.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="960.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2010</text>
+  <line x1="1182.5" x2="1182.5" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1182.5" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2015</text>
+  <line x1="1405.0" x2="1405.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1405.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <polyline id="C03-2-rate" points="960.000,698.952 1004.500,701.429 1049.000,703.717 1093.500,705.026 1138.000,705.180 1182.500,705.180 1227.000,705.180 1271.500,705.180 1316.000,704.373 1360.500,703.589 1405.000,704.972" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="C03-2-inflation" points="960.000,630.918 1004.500,559.628 1049.000,610.741 1093.500,639.153 1138.000,631.756 1182.500,702.425 1227.000,648.706 1271.500,607.885 1316.000,593.199 1360.500,622.826 1405.000,650.022" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <circle cx="960.0" cy="698.9525" r="5" fill="#21618c" />
+  <circle cx="960.0" cy="630.9179582076752" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1004.5" cy="701.4290384615384" r="5" fill="#21618c" />
+  <circle cx="1004.5" cy="559.6284462747634" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1049.0" cy="703.7167924528302" r="5" fill="#21618c" />
+  <circle cx="1049.0" cy="610.7411485327515" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1093.5" cy="705.0263461538461" r="5" fill="#21618c" />
+  <circle cx="1093.5" cy="639.152865185525" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1138.0" cy="705.18" r="5" fill="#21618c" />
+  <circle cx="1138.0" cy="631.755520061814" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1182.5" cy="705.18" r="5" fill="#21618c" />
+  <circle cx="1182.5" cy="702.424524629035" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1227.0" cy="705.18" r="5" fill="#21618c" />
+  <circle cx="1227.0" cy="648.7055893318482" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1271.5" cy="705.18" r="5" fill="#21618c" />
+  <circle cx="1271.5" cy="607.8848298279981" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1316.0" cy="704.3730188679245" r="5" fill="#21618c" />
+  <circle cx="1316.0" cy="593.1985850443746" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1360.5" cy="703.5892307692308" r="5" fill="#21618c" />
+  <circle cx="1360.5" cy="622.8261264627738" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1405.0" cy="704.9721153846153" r="5" fill="#21618c" />
+  <circle cx="1405.0" cy="650.0215333735999" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <text x="1670" y="211" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">FDIC monthly rates</text>
+  <line x1="1510" x2="1830" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1510" x2="1830" y1="708.0" y2="708.0" stroke="#718493" stroke-width="3" />
+  <line x1="1510" x2="1830" y1="614.0" y2="614.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1510" x2="1830" y1="520.0" y2="520.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1510" x2="1830" y1="426.0" y2="426.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1510" x2="1830" y1="332.0" y2="332.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1510" x2="1830" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1510" x2="1510" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="1510" x2="1830" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="1510.0" x2="1510.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1510.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2022</text>
+  <line x1="1830.0" x2="1830.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1830.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C03-3-rate" points="1510.000,701.968 1616.667,688.652 1723.333,686.732 1830.000,689.200" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="C03-3-inflation" points="1510.000,331.868 1616.667,514.532 1723.333,569.372 1830.000,584.328" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <circle cx="1510.0" cy="701.9683333333334" r="5" fill="#21618c" />
+  <circle cx="1510.0" cy="331.86840843550493" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1616.6666666666667" cy="688.6516666666666" r="5" fill="#21618c" />
+  <circle cx="1616.6666666666667" cy="514.5320959639895" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1723.3333333333333" cy="686.7325" r="5" fill="#21618c" />
+  <circle cx="1723.3333333333333" cy="569.3723153719527" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1830.0" cy="689.2" r="5" fill="#21618c" />
+  <circle cx="1830.0" cy="584.3278153031694" r="5" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Separate time scales; no observations joined across gaps.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Sources: Hunt Commission; FDIC and BLS CPI-U via FRED (DS01/DS02).</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Missing: 1971–2009 and 2021. Different sources; 2025 CPI uses 11 months.</text>
+</svg>
