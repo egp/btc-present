@@ -42,8 +42,9 @@
 | D45 | Implement a pre-presentation DS09 refresh script | Dated institutional holdings become stale; retain provenance and review before publication |
 
 | D46 | Audience-facing root README with six presentation resource links | Keep development documentation separate; publish only approved audience materials |
-| D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; manual deployment and public HTTPS content verification |
+| D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; deployment and public HTTPS content verification (see D49) |
 | D48 | Keep repository public on GitHub Free; publish approved PDFs within site/; retain supplied assets/QRcode.png | No paid GitHub plan; attendees remain on Pages without repository navigation; preserve original QR bytes and destination |
+| D49 | Six replaceable placeholder PDFs with stable relative URLs; automatic Pages deployment on relevant main pushes, retaining manual trigger | Presenter requests link validation before final content; verify each deployed file by HTTP status, media type and SHA-256; publish only reviewed site files |
 
 ## Proposed implementation decisions — pending review
 

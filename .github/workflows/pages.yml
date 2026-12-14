@@ -1,6 +1,13 @@
 name: Publish audience website
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+      - 'scripts/verify_site.py'
+      - 'tests/test_pages.py'
   workflow_dispatch:
 
 permissions: {}
@@ -16,7 +23,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      index_sha256: ${{ steps.digest.outputs.sha256 }}
+      manifest: ${{ steps.digest.outputs.manifest }}
     steps:
       - name: Require main branch
         run: test "$GITHUB_REF" = refs/heads/main
@@ -28,9 +35,9 @@ jobs:
         run: python3 scripts/validate_project.py
       - name: Run offline regression tests
         run: python3 -m unittest discover -s tests -q
-      - name: Record deployed content digest
+      - name: Record deployed file digests
         id: digest
-        run: echo "sha256=$(sha256sum site/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+        run: echo "manifest=$(python3 scripts/verify_site.py --manifest site)" >> "$GITHUB_OUTPUT"
       - name: Upload only audience website
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
@@ -54,32 +61,15 @@ jobs:
   verify:
     needs: [build, deploy]
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
-    permissions: {}
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - name: Verify public HTTPS response and content
+      - name: Check out verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify every public file without credentials
         env:
-          EXPECTED_SHA256: ${{ needs.build.outputs.index_sha256 }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          url='https://egp.github.io/btc-present/'
-          body=$(mktemp)
-          trap 'rm -f "$body"' EXIT
-          # Retry to allow CDN propagation, but never accept an old page.
-          for attempt in {1..12}; do
-            if status=$(curl --fail --silent --show-error --max-time 20 \
-                --proto '=https' --header 'Cache-Control: no-cache' \
-                --output "$body" --write-out '%{http_code}' \
-                "$url"); then
-              actual=$(sha256sum "$body" | cut -d ' ' -f1)
-              if [[ "$status" == 200 && "$actual" == "$EXPECTED_SHA256" ]]; then
-                echo "PASS: public HTTP 200 and matching SHA-256 at $url"
-                exit 0
-              fi
-            fi
-            echo "Attempt $attempt: public page unavailable or content differs"
-            if [[ "$attempt" != 12 ]]; then sleep 5; fi
-          done
-          echo '::error::Public website verification failed'
-          exit 1
+          EXPECTED_MANIFEST: ${{ needs.build.outputs.manifest }}
+        run: python3 scripts/verify_site.py --verify "$EXPECTED_MANIFEST"

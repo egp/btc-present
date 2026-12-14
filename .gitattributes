@@ -1,0 +1,2 @@
+# PDFs are binary; never normalize or whitespace-check their internal syntax.
+*.pdf binary
