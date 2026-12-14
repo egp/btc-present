@@ -77,3 +77,18 @@ Annual prices are exact arithmetic means; sats/USD is 100 million divided by the
 python3 scripts/transform_bitcoin.py
 python3 scripts/transform_bitcoin.py --check
 ```
+
+## DS06 — Bitcoin theoretical monetary issuance
+
+Sources: [Bitcoin Core `GetBlockSubsidy`](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp), [mainnet consensus parameters](https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp), and [BIP 42](https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki). DS06 is an independent calculation of consensus rules, not imported blockchain observations or copied implementation. BIP 42 is public domain; the original project material license remains undecided. No Coin Metrics input or restriction applies to this calculation.
+
+Start with 5,000,000,000 satoshis per block at height zero. Halve using integer truncation every 210,000 blocks. The last positive subsidy is one satoshi at height 6,929,999; the subsidy is zero at and after 6,930,000. The theoretical cumulative cap including genesis is 2,099,999,997,690,000 satoshis (20,999,999.9769 BTC). Subtracting the unspendable 50 BTC genesis subsidy gives an upper bound of 20,999,949.9769 BTC; this is not measured spendable or circulating supply. Unclaimed subsidies, provably unspendable outputs and lost keys can further reduce usable supply. Transaction fees transfer existing coins and are not new issuance.
+
+The derived CSV contains 33 finite paying eras and one open-ended zero-subsidy era (empty end height). Start and end heights are inclusive. Cumulative columns describe the end of each era (for the zero era, the fixed terminal total). Nominal elapsed days at the start of an era equal its start height divided by 144, assuming 600 seconds per block; the field is an exact rational string. Actual block production varies, so calendar projections, including approximately 2140, are not consensus deadlines. Use block height as the primary independent variable. For a cumulative chart starting before genesis, use zero at the pre-genesis boundary; do not label an era-end cumulative total as its start-height value. Predictable issuance does not imply stable purchasing power.
+
+```sh
+python3 scripts/transform_issuance.py
+python3 scripts/transform_issuance.py --check
+```
+
+DS06 tests verify halving boundaries, integer truncation, inclusive cumulative totals, genesis exclusion, nominal time, deterministic serialization, manifest digest and retained output integrity. No raw source file, third-party package or network access is required.

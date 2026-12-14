@@ -62,3 +62,7 @@ Unittest discovery checks gold source schema, complete 1975–2024 coverage, exa
 ## DS05 dataset regression tests
 
 Unittest discovery verifies daily coverage, prices, exact annual aggregates, partial-year handling, common-period normalization, raw and derived fingerprints, and deterministic regeneration including DS03 and DS04. No network access or additional dependencies.
+
+## DS06 dataset regression tests
+
+Unittest discovery verifies consensus subsidy and halving boundaries, integer truncation, invalid heights, cumulative issuance cap, genesis exclusion, nominal elapsed time, CSV serialization, manifest digest and retained output integrity. Use `python3 scripts/transform_issuance.py --check` for the focused offline check. No external dataset or dependencies are required.

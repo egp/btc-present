@@ -1,6 +1,6 @@
 # Historical data candidates — M04 research notes
 
-Candidate sources identified 2026-12-13. DS01–DS03 are frozen; DS04 accepted sources are retained; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
+Candidate sources identified 2026-12-13. DS01–DS05 are frozen; DS06 is independently calculated from consensus rules; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
 
 | Series | Candidate source | Coverage and caveat |
 |---|---|---|
@@ -13,6 +13,7 @@ Candidate sources identified 2026-12-13. DS01–DS03 are frozen; DS04 accepted s
 | Gasoline | [EIA historical prices](https://www.eia.gov/totalenergy/data/annual/showtext.php?t=ptb0524) | 1949–2011; earlier and later comparable sources needed |
 | Gold (DS04) | [USGS DS140](https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140), [MCS 2026 Gold](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf) | 1975–2024; market-price-based estimates; 2025 preliminary estimate excluded; World Bank series excluded under licensing policy |
 | Bitcoin USD price | [Coin Metrics Community Data](https://github.com/coinmetrics/data) | DS05 daily 2010-07-18–2025-12-31; CC BY-NC 4.0; isolated 2009 quotation separate; common comparison 2011–2024 |
+| Bitcoin monetary issuance (DS06) | [Bitcoin Core subsidy rules](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp), [mainnet parameters](https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp), [BIP 42](https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki) | Deterministic 33 paying eras plus open-ended zero era; scheduled upper bound, not circulating supply; nominal time only |
 | M1/M2 (DS07) | [M1SL](https://fred.stlouisfed.org/series/M1SL), [M2SL](https://fred.stlouisfed.org/series/M2SL) | Candidate; document May 2020 M1 redefinition |
 | Federal debt (DS08) | [Treasury historical debt](https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/), [GFDEGDQ188S](https://fred.stlouisfed.org/series/GFDEGDQ188S) | Candidate; align fiscal-year dates and GDP definitions |
 
