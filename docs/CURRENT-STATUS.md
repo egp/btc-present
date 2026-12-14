@@ -25,7 +25,7 @@ As of 2026-12-14. Requirements and both presentation outlines v1.0 approved; bot
 
 ## Next checkpoint
 
-M04 CLOSED. C02 CLOSED. Initial audience website prepared; enable GitHub Actions Pages publishing, validate, commit and manually deploy; verify public HTTP response and content. Then resume C03; develop C05/C05B reciprocal bread charts together. Use public-domain or openly licensed data only; exclude permission-dependent sources and retain documented gaps. Traceability is a coverage plan, not release evidence; complete substantive coverage review before release. Develop speaker notes in parallel with every main and supplementary slide (D43); preserve the 40-minute budgets. Prepare an indexed supplementary slide per FAQ and consider a separate FAQ handout. Run local validation and tests and review/update metadata before every push.
+M04 CLOSED. C02 CLOSED. Initial audience website deployed successfully; remote build, deploy and public HTTP content verification GREEN in run 49375610560. Node.js 24 action dependency updates pending remote verification. Then resume C03; develop C05/C05B reciprocal bread charts together. Use public-domain or openly licensed data only; exclude permission-dependent sources and retain documented gaps. Traceability is a coverage plan, not release evidence; complete substantive coverage review before release. Develop speaker notes in parallel with every main and supplementary slide (D43); preserve the 40-minute budgets. Prepare an indexed supplementary slide per FAQ and consider a separate FAQ handout. Run local validation and tests and review/update metadata before every push.
 
 ## Known limitations
 

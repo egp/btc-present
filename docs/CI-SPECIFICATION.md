@@ -35,7 +35,7 @@ CI05 expects a `Section` / `Minutes` table followed by `## I.n` or `## II.n` sec
 
 ## Tests and security boundary
 
-The tests use synthetic fixtures and a temporary Git repository. The workflow uses Ubuntu 24.04, its supplied Python interpreter, a full-SHA-pinned checkout action (v4.2.2), read-only contents permission, no persisted checkout credentials, and no project secrets. The runner image and interpreter patch version are not frozen; reevaluate them as dependencies evolve.
+The tests use synthetic fixtures and a temporary Git repository. The workflow uses Ubuntu 24.04, its supplied Python interpreter, a full-SHA-pinned checkout action (v7.0.1, Node.js 24), read-only contents permission, no persisted checkout credentials, and no project secrets. The runner image and interpreter patch version are not frozen; reevaluate them as dependencies evolve.
 
 The Markdown checks are intentionally a subset, not a CommonMark parser or complete linter. Link validation covers simple inline relative targets, not fragment correctness, reference-style links, external availability or complex escaped destinations. Text checks cover known extensions and `.gitignore`; binaries are not inspected. No scanning of full Git history, images, metadata, arbitrary seed phrases, arbitrary private-key encodings or all credential formats is provided. Pattern matching can produce false positives and false negatives. Treat any finding locally; never publish the matched secret. A GitHub secret-scanning configuration review and human staged-content review are separate controls. Nonregular index entries (including submodules and symlinks) and unresolved merges are rejected.
 
