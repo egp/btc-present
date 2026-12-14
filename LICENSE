@@ -14,7 +14,7 @@ Provider license notice: https://github.com/coinmetrics/data/blob/master/LICENSE
 
 Provider API documentation: https://github.com/coinmetrics/product-docs/blob/master/docs/access-our-data/api/README.md
 
-This notice applies to Coin Metrics source observations when added to the repository and to portions of derived tables, charts and presentations subject to that license. Preserve attribution, the license link and applicable notices; indicate modifications, including annual aggregation, reciprocal exchange-rate conversion and purchasing-power calculations. Do not use licensed material for commercial purposes or imply provider endorsement. No additional restrictions are imposed on the rights granted by that license. The data and derived outputs are not yet committed at the time this notice is introduced.
+This notice applies to Coin Metrics source observations retained in data/raw/ds05-bitcoin-daily.csv and to portions of derived tables, charts and presentations subject to that license. Preserve attribution, the license link and applicable notices; indicate modifications, including annual aggregation, reciprocal exchange-rate conversion and purchasing-power calculations. Do not use licensed material for commercial purposes or imply provider endorsement. No additional restrictions are imposed on the rights granted by that license. Derived files: data/derived/ds05-bitcoin-annual.csv and data/derived/ds05-common-comparison.csv.
 
 ## Government data and other third-party material
 

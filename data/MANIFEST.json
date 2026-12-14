@@ -198,5 +198,38 @@
     "derived_sha256": "8044438caf864bbe2532014d940276b22fd5a7e1bc039140bd4bb934f18eee47",
     "rights": "USGS government-produced numerical estimates; attribute USGS. World Bank series excluded.",
     "method": "Exact conversion using 31.1034768 grams per troy ounce; join DS03 annual bread prices by year; normalize gold bread purchasing power to 1975 = 100. Preserve missing bread years. 2025 preliminary partial-year estimate excluded."
+  },
+  "DS05": {
+    "source": "Coin Metrics Community API",
+    "source_url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d&start_time=2009-01-01&end_time=2025-12-31&format=csv&page_size=10000",
+    "acquired": "2026-12-14",
+    "metric": "PriceUSD",
+    "units": "USD per BTC",
+    "frequency": "daily UTC",
+    "first_period": "2010-07-18",
+    "last_period": "2025-12-31",
+    "observations": 5646,
+    "partial_years": [
+      2010
+    ],
+    "common_baseline": 2011,
+    "common_end": 2024,
+    "raw_path": "data/raw/ds05-bitcoin-daily.csv",
+    "raw_sha256": "495793ebb4f4182ed15f89ead31d3c2170fe3ebee2900edfd38b2cb16c532a89",
+    "bread_sha256": "d50f096a1f3b750bb31075ee75a166eb9026c55cf78ac36aa48979c88d4145ff",
+    "gold_sha256": "8044438caf864bbe2532014d940276b22fd5a7e1bc039140bd4bb934f18eee47",
+    "outputs": [
+      {
+        "path": "data/derived/ds05-bitcoin-annual.csv",
+        "sha256": "99596bf5b8cd158c3f6125cc12d2f394db73a4b7d929d88f7bcadfe010d6d3fe"
+      },
+      {
+        "path": "data/derived/ds05-common-comparison.csv",
+        "sha256": "c4c30248838011b9f614fa56427d1dca3e37faa4f76e315b24d316f20617aa52"
+      }
+    ],
+    "rights": "Coin Metrics CC BY-NC 4.0; attribution and modification notice required for applicable derivatives. See LICENSE.",
+    "rights_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "method": "Exact arithmetic mean of daily prices; reciprocal times 100 million for sats/USD; divide by annual bread price for complete BTC years; 2025 bread uses 11 months. Common indices 2011–2024 normalized to 100. No 2009 market observation."
   }
 }

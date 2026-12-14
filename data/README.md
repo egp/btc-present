@@ -65,4 +65,15 @@ DS04 checks verify the raw and derived fingerprints and the retained DS03 depend
 
 ## Licensing notices
 
-See the root [LICENSE](../LICENSE) for source-specific rights. Planned DS05 Coin Metrics Community API data is subject to CC BY-NC 4.0; applicable transformations and published charts must preserve attribution and identify changes. DS01–DS04 public-domain source data are not subject to this noncommercial restriction.
+See the root [LICENSE](../LICENSE) for source-specific rights. DS05 Coin Metrics Community API data is subject to CC BY-NC 4.0; applicable transformations and published charts must preserve attribution and identify changes. DS01–DS04 public-domain source data are not subject to this noncommercial restriction.
+
+## DS05 — Bitcoin exchange rates
+
+Source: Coin Metrics, Inc., [Community API](https://community-api.coinmetrics.io/v4/timeseries/asset-metrics), btc PriceUSD daily UTC, retrieved 2026-12-14. CC BY-NC 4.0; see root LICENSE. Modifications: annual aggregation, reciprocal exchange rates, bread purchasing power and normalized comparison. The raw snapshot contains 5,646 consecutive daily prices from July 18, 2010 through December 31, 2025. The isolated 2009 quotation is historical context, not part of the market series; its citation must be verified before publication.
+
+Annual prices are exact arithmetic means; sats/USD is 100 million divided by the annual mean, not a mean of daily reciprocals. The 167-day partial 2010 aggregate is retained but excluded from bread purchasing power. Complete BTC years 2011–2025 use annual bread prices (2025 uses 11 bread months). The separate common comparison covers 2011–2024, with USD, gold and BTC bread purchasing-power indices each normalized to 2011 = 100. Do not infer constant purchasing power or future returns. All numerical price and index fields are exact rational strings.
+
+```sh
+python3 scripts/transform_bitcoin.py
+python3 scripts/transform_bitcoin.py --check
+```

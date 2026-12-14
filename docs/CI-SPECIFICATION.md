@@ -58,3 +58,7 @@ Unittest discovery checks source schemas and fingerprints, chronological coverag
 ## DS04 dataset regression tests
 
 Unittest discovery checks gold source schema, complete 1975–2024 coverage, exact unit conversion, overlap tolerances, bread joins and missing-year preservation, raw and derived checksums, and deterministic regeneration including the DS03 dependency. No network access or third-party packages are needed.
+
+## DS05 dataset regression tests
+
+Unittest discovery verifies daily coverage, prices, exact annual aggregates, partial-year handling, common-period normalization, raw and derived fingerprints, and deterministic regeneration including DS03 and DS04. No network access or additional dependencies.
