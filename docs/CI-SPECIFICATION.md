@@ -74,3 +74,7 @@ Unittest discovery verifies monthly source fingerprints and schema, date continu
 ## DS08 dataset regression tests
 
 Unittest discovery verifies the original OMB workbook and DS01 fingerprints, worksheet schema, published precision, component tolerance, fiscal dates and transition intervals, exact CPI deflation, deterministic CSV and corruption rejection. Use `python3 scripts/transform_debt.py --check`. No network or third-party dependencies. DS09 refresh will be explicitly invoked outside offline CI; tests use frozen fixtures.
+
+## DS09 dataset regression tests
+
+Unittest discovery verifies source fingerprints, schemas, exact satoshi quantities, sample scope, latest-date fund reconciliation, same-date conflict rejection, stale and lower-bound disclosures, deterministic chart and speaker-note outputs, corruption rejection and transactional local snapshot selection. `python3 scripts/refresh_holdings.py --check` validates retained fixtures and, if present, the local selected snapshot without network access. CI03 retains one exact path-and-SHA-256 exception for the original Godric JSON missing its final newline; UTF-8, remaining whitespace and confidentiality checks still apply. CI10 rejects tracked local holdings snapshot files. Mocked acquisition tests do not verify live HTTP availability. The manually invoked refresh and review procedure is separate from CI.

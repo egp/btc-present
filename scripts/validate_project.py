@@ -1,6 +1,7 @@
 """Offline checks of the staged Git snapshot (Python 3.10+, standard library)."""
 from collections import Counter
 from dataclasses import dataclass
+import hashlib
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
@@ -17,6 +18,11 @@ REQUIRED = frozenset({
     'tests/test_validate_project.py',
 })
 TEXT_SUFFIXES = {'.md', '.py', '.yml', '.yaml', '.txt', '.csv', '.json', '.html', '.svg', '.toml', '.sh'}
+# Preserve the exact upstream DS09 JSON bytes, including its missing final LF.
+# This exception is specific to the audited source path and SHA-256, not to JSON generally.
+SOURCE_NO_FINAL_LF = {
+    'data/raw/ds09-godric.json': 'ca0bec65403fc7e8d4add3459793ffbf1bcfdf4ab4eb005b1fd831c71a61bf15',
+}
 CHECKS = {
     'CI01': 'Required files', 'CI02': 'Markdown fences', 'CI03': 'Text whitespace',
     'CI04': 'Relative inline links', 'CI05': 'Outline timing and sections',
@@ -141,7 +147,7 @@ def validate(files):
         fail('CI01', path, 'Required file missing')
     for path, raw in sorted(files.items()):
         p = PurePosixPath(path)
-        if any(part in {'.venv', 'venv', '__pycache__', '.pytest_cache', '.ruff_cache', '.mypy_cache', 'node_modules', '.DS_Store'} for part in p.parts) or p.suffix in {'.pyc', '.pyo'}:
+        if any(part in {'.venv', 'venv', '__pycache__', '.pytest_cache', '.ruff_cache', '.mypy_cache', 'node_modules', '.DS_Store'} for part in p.parts) or p.suffix in {'.pyc', '.pyo'} or p.parts[:2] == ('data', 'holdings-local'):
             fail('CI10', path, 'Prohibited generated/local artifact')
         if (p.name == '.env' or (p.name.startswith('.env.') and p.name != '.env.example')
                 or p.suffix.lower() in {'.wallet', '.key', '.pem', '.p12', '.pfx', '.kdbx'}
@@ -154,7 +160,8 @@ def validate(files):
         except UnicodeDecodeError:
             fail('CI03', path, 'Expected UTF-8 text')
             continue
-        if '\r' in text or (text and not text.endswith('\n')) or any(line.endswith((' ', '\t')) for line in text.splitlines()):
+        no_lf_exception = SOURCE_NO_FINAL_LF.get(path) == hashlib.sha256(raw).hexdigest()
+        if '\r' in text or (text and not text.endswith('\n') and not no_lf_exception) or any(line.endswith((' ', '\t')) for line in text.splitlines()):
             fail('CI03', path, 'Expected LF, final newline and no trailing spaces/tabs')
         if any(pattern.search(text) for pattern in SECRET_PATTERNS):
             fail('CI09', path, 'Potential credential pattern; inspect locally (value withheld)')

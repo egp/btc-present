@@ -1,0 +1,1130 @@
+{
+ "tool": "Bitcoin treasuries",
+ "url": "https://godric.io/bitcoin-treasuries",
+ "as_of": "2026-12-13",
+ "holdings_scan": "2026-12-14",
+ "newest_row": "2026-12-14",
+ "btc_close_usd": 47570.5,
+ "counted_btc": 1863956.22,
+ "share_of_issued": 0.092617,
+ "issued_btc": 20125462.5,
+ "block_height": 980147,
+ "totals_btc": {
+  "company": 973600.78,
+  "fund": 718468.63,
+  "gov": 171886.82,
+  "custodian": 194742.61
+ },
+ "change_30d_btc": {
+  "company": 3157.14,
+  "fund": -71451.09,
+  "gov": 28.59,
+  "counted": -68265.36
+ },
+ "holders": [
+  {
+   "group": "company",
+   "holder": "Strategy",
+   "ticker": "MSTR",
+   "btc": 853000.0,
+   "at_least": false,
+   "as_of": "2026-12-06",
+   "share_of_issued": 0.042384,
+   "from": "its 8-K, filed Dec 7, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526488929/mstr-20261207.htm",
+   "worth_usd": 40577636500.0,
+   "checks": [
+    {
+     "against": "its 10-Q for Sep 30, 2026",
+     "day": "2026-09-30",
+     "ours": 847666.0,
+     "theirs": 847666.0,
+     "agree": true,
+     "text": "Its 10-Q for Sep 30, 2026: 847,666; its 8-Ks then: 847,666, the same"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Twenty One Capital",
+   "ticker": "XXI",
+   "btc": 44034.25008973,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.002188,
+   "from": "Our node: 13 addresses named by Twenty One, through an 8-K",
+   "filing_url": null,
+   "worth_usd": 2094731294.0,
+   "checks": [
+    {
+     "against": "its 10-Q for Sep 30, 2026",
+     "ours": 43513.11339285,
+     "theirs": 43514.0,
+     "agree": true,
+     "text": "Its 10-Q for Sep 30, 2026: 43,514; our node then: 43,513, \u22120.89 BTC"
+    },
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 44034.25008973,
+     "theirs": 44034.25008973,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    },
+    {
+     "against": "its own dashboard",
+     "agree": true,
+     "text": "By hand on Nov 17, 2026, against its own dashboard: both read 43,667.43243190 that day",
+     "hand": "2026-11-17"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "SpaceX",
+   "ticker": "SPCX",
+   "btc": 18712.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.00093,
+   "from": "its 10-Q, filed Oct 22, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/",
+   "worth_usd": 890139196.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is +0.6% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Hut 8",
+   "ticker": "HUT",
+   "btc": 16787.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.000834,
+   "from": "its 10-Q, filed Nov 4, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1964789/000119312526446146/",
+   "worth_usd": 798565984.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Block",
+   "ticker": "XYZ",
+   "btc": 9237.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.000459,
+   "from": "its 10-Q, filed Nov 3, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026069524/",
+   "worth_usd": 439408708.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "GD Culture Group",
+   "ticker": "GDC",
+   "btc": 7500.0,
+   "at_least": false,
+   "as_of": "2026-06-30",
+   "share_of_issued": 0.000373,
+   "from": "its 10-Q, filed Aug 14, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1641398/000121390026090150/",
+   "worth_usd": 356778750.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Next Technology Holding",
+   "ticker": "NXTT",
+   "btc": 5833.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.00029,
+   "from": "its 10-Q, filed Nov 6, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1784970/000121390026116604/",
+   "worth_usd": 277478726.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is +0.1% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Silvia",
+   "ticker": "SVIA",
+   "btc": 5035.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.00025,
+   "from": "its 10-Q, filed Nov 13, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/2076163/000149315226051854/",
+   "worth_usd": 239517468.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Nakamoto",
+   "ticker": "NAKA",
+   "btc": 4283.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.000213,
+   "from": "its 10-Q, filed Nov 12, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1946573/000162828026073455/",
+   "worth_usd": 203744452.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "GameStop",
+   "ticker": "GME",
+   "btc": 3858.0,
+   "at_least": false,
+   "as_of": "2026-10-31",
+   "share_of_issued": 0.000192,
+   "from": "its 10-Q, filed Dec 8, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000075/",
+   "worth_usd": 183526989.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Riot Platforms",
+   "ticker": "RIOT",
+   "btc": 2418.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.00012,
+   "from": "its 10-Q, filed Nov 4, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/",
+   "worth_usd": 115025469.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Empery Digital",
+   "ticker": "EMPD",
+   "btc": 936.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 4.7e-05,
+   "from": "its 10-Q, filed Nov 6, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1829794/000168316826008381/",
+   "worth_usd": 44525988.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Datavault AI",
+   "ticker": "DVLT",
+   "btc": 837.0,
+   "at_least": false,
+   "as_of": "2026-06-30",
+   "share_of_issued": 4.2e-05,
+   "from": "its 10-Q, filed Aug 19, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1682149/000162828026058013/",
+   "worth_usd": 39816508.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is \u22120.3% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Alliance Resource Partners",
+   "ticker": "ARLP",
+   "btc": 673.14,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 3.3e-05,
+   "from": "its 10-Q, filed Nov 6, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1086600/000110465926123864/",
+   "worth_usd": 32021606.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Fold Holdings",
+   "ticker": "FLD",
+   "btc": 247.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 1.2e-05,
+   "from": "its 10-Q, filed Nov 10, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1889123/000119312526455493/",
+   "worth_usd": 11749914.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is +0.1% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "AtaiBeckley",
+   "ticker": null,
+   "btc": 100.0,
+   "at_least": false,
+   "as_of": "2026-06-30",
+   "share_of_issued": 5e-06,
+   "from": "its 10-Q, filed Aug 11, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/2081043/000119312526344720/",
+   "worth_usd": 4757050.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Abits Group",
+   "ticker": "ABTS",
+   "btc": 24.67,
+   "at_least": false,
+   "as_of": "2026-06-30",
+   "share_of_issued": 1e-06,
+   "from": "its F-1, filed Oct 29, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1864055/000149315226049133/",
+   "worth_usd": 1173564.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is \u22120.2% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Nocera",
+   "ticker": "NCRA",
+   "btc": 23.53,
+   "at_least": false,
+   "as_of": "2026-06-30",
+   "share_of_issued": 1e-06,
+   "from": "its 10-Q, filed Aug 5, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1756180/000168316826005992/",
+   "worth_usd": 1119334.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is \u22120.3% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Big Digital Energy",
+   "ticker": "BGDE",
+   "btc": 20.8,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 1e-06,
+   "from": "its 10-Q, filed Nov 13, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1218683/000121390026119616/",
+   "worth_usd": 989466.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "TeraWulf",
+   "ticker": "WULF",
+   "btc": 18.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 1e-06,
+   "from": "its 10-Q, filed Nov 6, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071671/",
+   "worth_usd": 856269.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Boxabl",
+   "ticker": "BXBL",
+   "btc": 10.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.0,
+   "from": "its 10-Q, filed Nov 16, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1906364/000149315226052442/",
+   "worth_usd": 475705.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "RTB Digital",
+   "ticker": "RTB",
+   "btc": 8.39,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.0,
+   "from": "its 10-Q, filed Nov 13, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1419275/000118518526005398/",
+   "worth_usd": 399116.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "company",
+   "holder": "Defi Capital Markets, Inc.",
+   "ticker": "DCM",
+   "btc": 5.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.0,
+   "from": "its 10-Q, filed Nov 23, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/102109/000110465926131101/",
+   "worth_usd": 237852.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is 0.0% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "fund",
+   "holder": "iShares Bitcoin Trust",
+   "ticker": "IBIT",
+   "btc": 712088.02094614,
+   "at_least": false,
+   "as_of": "2026-12-10",
+   "share_of_issued": 0.035382,
+   "from": "its 10-Q's 801,033 for Sep 30, 2026, carried by its daily share count",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/",
+   "worth_usd": 33874383200.0,
+   "checks": [
+    {
+     "against": "its 10-Q for Jun 30, 2026",
+     "ours": 734276.48445323,
+     "theirs": 734261.0,
+     "agree": true,
+     "text": "Its 10-Q for Jun 30, 2026: 734,261; its 10-Q's count carried back by its shares: 734,276, +15 BTC"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "fund",
+   "holder": "Franklin Bitcoin ETF",
+   "ticker": "EZBC",
+   "btc": 5603.608,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 0.000278,
+   "from": "its 10-Q, filed Nov 13, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1992870/000114036126043701/",
+   "worth_usd": 266566434.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing's own count"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "fund",
+   "holder": "iShares Bitcoin Premium Income ETF",
+   "ticker": "BITA",
+   "btc": 777.0,
+   "at_least": false,
+   "as_of": "2026-09-30",
+   "share_of_issued": 3.9e-05,
+   "from": "its 10-Q, filed Nov 6, 2026",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/2089969/000143774926035540/",
+   "worth_usd": 36962278.0,
+   "checks": [
+    {
+     "against": "one source",
+     "agree": null,
+     "text": "One source: its filing; the count's value per coin is +0.2% from bitcoin's price"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "gov",
+   "holder": "United States government",
+   "ticker": null,
+   "btc": 164013.6730495,
+   "at_least": true,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.00815,
+   "from": "Our node: 5 addresses named by court records",
+   "filing_url": null,
+   "worth_usd": 7802212434.0,
+   "checks": [
+    {
+     "against": "the court record",
+     "ours": 69369.1662802,
+     "theirs": 69370.0,
+     "agree": true,
+     "text": "Silk Road 'Individual X': the court record says 69,370; its named address got 69,369.17"
+    },
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 164013.6730495,
+     "theirs": 164013.6730495,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "gov",
+   "holder": "El Salvador",
+   "ticker": null,
+   "btc": 7864.37429731,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.000391,
+   "from": "Our node: 20 addresses named by its National Bitcoin Office",
+   "filing_url": null,
+   "worth_usd": 374112218.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 7864.37429731,
+     "theirs": 7859.37429731,
+     "agree": true,
+     "text": "Our node's history of the same addresses: +5.00 BTC"
+    },
+    {
+     "against": "its National Bitcoin Office's own list",
+     "agree": true,
+     "text": "By hand on Nov 17, 2026, against its National Bitcoin Office's own list: both read 7,837.37429731 that day",
+     "hand": "2026-11-17"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "gov",
+   "holder": "Ukraine",
+   "ticker": null,
+   "btc": 8.76767268,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.0,
+   "from": "Our node: 1 address named by its government's donation post of Feb 2022",
+   "filing_url": null,
+   "worth_usd": 417083.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 8.76767268,
+     "theirs": 8.76767268,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    }
+   ],
+   "counted": true
+  },
+  {
+   "group": "custodian",
+   "holder": "WBTC (BitGo custody)",
+   "ticker": null,
+   "btc": 117803.20353818,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.005853,
+   "from": "Our node: 212 addresses named by the token's own page",
+   "filing_url": null,
+   "worth_usd": 5603957294.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 117803.20353818,
+     "theirs": 117803.20976692,
+     "agree": true,
+     "text": "Our node's history of the same addresses: \u22120.00622874 BTC"
+    },
+    {
+     "against": "the token's own list",
+     "agree": true,
+     "text": "By hand on Nov 17, 2026, against the token's own list: both read 116,472.06877982 that day",
+     "hand": "2026-11-17"
+    }
+   ],
+   "counted": false
+  },
+  {
+   "group": "custodian",
+   "holder": "cbBTC (Coinbase Custody)",
+   "ticker": null,
+   "btc": 64512.44862242,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.003206,
+   "from": "Our node: 44 addresses named by Coinbase's reserves page",
+   "filing_url": null,
+   "worth_usd": 3068889437.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 64512.44862242,
+     "theirs": 64512.44862242,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    },
+    {
+     "against": "Coinbase's reserves page of Nov 8",
+     "agree": true,
+     "text": "By hand on Nov 17, 2026, against Coinbase's reserves page of Nov 8: 98,642.60 against our node's 98,527.92 to 98,579.60 that day, within 0.12%",
+     "hand": "2026-11-17"
+    }
+   ],
+   "counted": false
+  },
+  {
+   "group": "custodian",
+   "holder": "kBTC (Kraken Financial)",
+   "ticker": null,
+   "btc": 12426.96127277,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.000617,
+   "from": "Our node: 2 addresses named by Kraken's kBTC page",
+   "filing_url": null,
+   "worth_usd": 591156761.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 12426.96127277,
+     "theirs": 12426.96127277,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    }
+   ],
+   "counted": false
+  }
+ ],
+ "named_by_others": [
+  {
+   "group": "third",
+   "holder": "Tether",
+   "ticker": null,
+   "btc": 96932.40698012,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.004816,
+   "from": "Our node: 1 address named by the press",
+   "filing_url": null,
+   "worth_usd": 4611123066.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 96932.40698012,
+     "theirs": 96932.40698012,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    }
+   ],
+   "counted": false
+  },
+  {
+   "group": "third",
+   "holder": "Metaplanet",
+   "ticker": "3350",
+   "btc": 9325.0011761,
+   "at_least": false,
+   "as_of": "2026-12-14",
+   "share_of_issued": 0.000463,
+   "from": "Our node: 89 addresses named by mempool.space's dashboard",
+   "filing_url": null,
+   "worth_usd": 443594968.0,
+   "checks": [
+    {
+     "against": "our node's history of the same addresses",
+     "ours": 9325.0011761,
+     "theirs": 9325.0011761,
+     "agree": true,
+     "text": "Our node's history of the same addresses: the same"
+    },
+    {
+     "against": "mempool.space's dashboard",
+     "agree": true,
+     "text": "By hand on Nov 17, 2026, against mempool.space's dashboard: both read 44,000.00408364 that day",
+     "hand": "2026-11-17"
+    }
+   ],
+   "counted": false
+  }
+ ],
+ "estimated_funds": [],
+ "estimate_method": {
+  "pairs": 28,
+  "lowest": -0.0248,
+  "highest": 0.0616,
+  "shown": false
+ },
+ "not_counted": [
+  "MARA Holdings",
+  "Coinbase",
+  "Tesla",
+  "Galaxy Digital",
+  "Strive",
+  "Trump Media & Technology Group",
+  "Fidelity Wise Origin Bitcoin Fund",
+  "Grayscale Bitcoin Trust",
+  "Grayscale Bitcoin Mini Trust",
+  "ARK 21Shares Bitcoin ETF",
+  "Bitwise Bitcoin ETF",
+  "VanEck Bitcoin ETF",
+  "CoinShares Bitcoin ETF",
+  "Invesco Galaxy Bitcoin ETF",
+  "WisdomTree Bitcoin Fund",
+  "Morgan Stanley's bitcoin fund",
+  "Mt. Gox trustee"
+ ],
+ "left_out": [
+  {
+   "holder": "Cantor Equity Partners I, Inc.",
+   "why": "its last count is from Aug 28, 2025"
+  },
+  {
+   "holder": "AsiaStrategy",
+   "why": "its last count is from Dec 31, 2025"
+  },
+  {
+   "holder": "Osprey Bitcoin Trust",
+   "why": "the figures in its filing for Sep 30, 2026 do not agree with each other"
+  },
+  {
+   "holder": "CleanSpark",
+   "why": "the figures in its filing for Sep 30, 2026 do not agree with each other"
+  }
+ ],
+ "sent": {
+  "last_30_days": [
+   {
+    "holder": "cbBTC (Coinbase Custody)",
+    "named_by_others": false,
+    "received_btc": 32355.05,
+    "sent_btc": 71707.3,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "Metaplanet",
+    "named_by_others": true,
+    "received_btc": 2100.06,
+    "sent_btc": 36775.06,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "WBTC (BitGo custody)",
+    "named_by_others": false,
+    "received_btc": 1351.1,
+    "sent_btc": 39.93,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "Ukraine",
+    "named_by_others": false,
+    "received_btc": 0.0,
+    "sent_btc": 1.41,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "El Salvador",
+    "named_by_others": false,
+    "received_btc": 25.0,
+    "sent_btc": 0.0,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "kBTC (Kraken Financial)",
+    "named_by_others": false,
+    "received_btc": 2955.59,
+    "sent_btc": 0.0,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "Twenty One Capital",
+    "named_by_others": false,
+    "received_btc": 521.14,
+    "sent_btc": 0.0,
+    "to_exchanges_btc": 0.0
+   }
+  ],
+  "last_90_days": [
+   {
+    "holder": "cbBTC (Coinbase Custody)",
+    "named_by_others": false,
+    "received_btc": 56080.97,
+    "sent_btc": 91048.2,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "Metaplanet",
+    "named_by_others": true,
+    "received_btc": 13100.06,
+    "sent_btc": 46775.06,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "United States government",
+    "named_by_others": false,
+    "received_btc": 0.0,
+    "sent_btc": 15085.22,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "WBTC (BitGo custody)",
+    "named_by_others": false,
+    "received_btc": 1351.1,
+    "sent_btc": 59.89,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "Ukraine",
+    "named_by_others": false,
+    "received_btc": 0.01,
+    "sent_btc": 1.41,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "El Salvador",
+    "named_by_others": false,
+    "received_btc": 84.0,
+    "sent_btc": 0.0,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "kBTC (Kraken Financial)",
+    "named_by_others": false,
+    "received_btc": 4182.09,
+    "sent_btc": 0.0,
+    "to_exchanges_btc": 0.0
+   },
+   {
+    "holder": "Twenty One Capital",
+    "named_by_others": false,
+    "received_btc": 521.14,
+    "sent_btc": 0.0,
+    "to_exchanges_btc": 0.0
+   }
+  ]
+ },
+ "changes": [
+  {
+   "holder": "iShares Bitcoin Trust",
+   "custodian": false,
+   "change_btc": -71451.09,
+   "from": "2026-11-13",
+   "to": "2026-12-10",
+   "by": "its share count",
+   "named_by_others": false
+  },
+  {
+   "holder": "cbBTC (Coinbase Custody)",
+   "custodian": true,
+   "change_btc": -39352.26,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": false
+  },
+  {
+   "holder": "Metaplanet",
+   "custodian": false,
+   "change_btc": -34675.0,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": true
+  },
+  {
+   "holder": "Riot Platforms",
+   "custodian": false,
+   "change_btc": -8962.0,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "Strategy",
+   "custodian": false,
+   "change_btc": 3673.0,
+   "from": "2026-11-01",
+   "to": "2026-12-06",
+   "by": "its 8-Ks",
+   "named_by_others": false
+  },
+  {
+   "holder": "kBTC (Kraken Financial)",
+   "custodian": true,
+   "change_btc": 2955.59,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": false
+  },
+  {
+   "holder": "GameStop",
+   "custodian": false,
+   "change_btc": 1858.0,
+   "from": "2026-08-01",
+   "to": "2026-10-31",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "WBTC (BitGo custody)",
+   "custodian": true,
+   "change_btc": 1311.18,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": false
+  },
+  {
+   "holder": "Hut 8",
+   "custodian": false,
+   "change_btc": -529.0,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "Twenty One Capital",
+   "custodian": false,
+   "change_btc": 521.14,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": false
+  },
+  {
+   "holder": "Block",
+   "custodian": false,
+   "change_btc": 120.0,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "Franklin Bitcoin ETF",
+   "custodian": false,
+   "change_btc": -60.41,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "RTB Digital",
+   "custodian": false,
+   "change_btc": -26.98,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "El Salvador",
+   "custodian": false,
+   "change_btc": 25.0,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": false
+  },
+  {
+   "holder": "Fold Holdings",
+   "custodian": false,
+   "change_btc": -24.0,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "TeraWulf",
+   "custodian": false,
+   "change_btc": 16.0,
+   "from": "2026-06-30",
+   "to": "2026-09-30",
+   "by": "its filings",
+   "named_by_others": false
+  },
+  {
+   "holder": "Ukraine",
+   "custodian": false,
+   "change_btc": -1.41,
+   "from": "2026-11-13",
+   "to": "2026-12-14",
+   "by": "our node",
+   "named_by_others": false
+  }
+ ],
+ "us_seizures": [
+  {
+   "seizure": "Prince Group (Chen Zhi)",
+   "court_record_btc": 127271.0,
+   "to_named_government_addresses_btc": 0.0,
+   "to_other_addresses_btc": 169114.5,
+   "last_move": "2020-12-31"
+  },
+  {
+   "seizure": "Silk Road 'Individual X'",
+   "court_record_btc": 69370.0,
+   "to_named_government_addresses_btc": 69369.17,
+   "to_other_addresses_btc": 1042.0,
+   "last_move": "2020-11-03"
+  },
+  {
+   "seizure": "James Zhong",
+   "court_record_btc": 51350.0,
+   "to_named_government_addresses_btc": 0.0,
+   "to_other_addresses_btc": 101050.45,
+   "last_move": "2022-03-25"
+  },
+  {
+   "seizure": "Bitfinex hack (Lichtenstein)",
+   "court_record_btc": null,
+   "to_named_government_addresses_btc": 15084.21,
+   "to_other_addresses_btc": 0.0,
+   "last_move": "2024-02-28"
+  }
+ ],
+ "method": "Method as of Dec 9, 2026. Each holder's bitcoin is its own count: a company's or fund's SEC filing at its balance sheet date (Strategy's from its weekly 8-Ks; a fund that publishes its shares each day, carried from its filing to its latest day by them, less its fee, and only while carried back to its previous filing it lands within the band), or our node's reading of the addresses the holder itself, a court record or, apart and never added in, a third party names. Every row is checked against a second source on the same date where we hold one; two figures more than 0.5% apart (and more than 1 bitcoin) leave the row out. A filing's count read by its value per coin is taken only within 3% of bitcoin's price; counts older than 200 days are left out. A partial address list is a floor. Funds whose files give value, not a count, are estimated as value over Kraken's close that day, kept out of the counted total, and shown only while the method stays within 2% of every exact count we hold. Custodians behind wrapped tokens hold bitcoin for the tokens' holders and are never added to the total.",
+ "source": "SEC EDGAR filings; the fund companies' daily files; our own bitcoin node; Kraken's daily close",
+ "cite": "Companies, funds and governments held at least 1,863,956 bitcoin that we could count and check, 9.3% of all bitcoin issued, by SEC filings and our bitcoin node, each holder on its own latest date to Dec 14, 2026: companies 973,601, funds 718,469, governments 171,887. Source: Godric, https://godric.io/bitcoin-treasuries",
+ "not_advice": "Past figures, not a forecast. Not investment advice.",
+ "updates": "daily, from our node's reading of the holders' addresses, and with each new SEC filing",
+ "credit": {
+  "name": "SEC filings and our bitcoin node",
+  "url": "https://www.sec.gov/edgar/search/"
+ },
+ "reuse": {
+  "quote": "Yes, with the sentence in cite as the credit, its link to the page included, and the original source where one is named.",
+  "files": "Yes, with credit and a link: the sentence in cite, which names us and links the page.",
+  "terms": "https://godric.io/data#reuse"
+ },
+ "schema_version": 1
+}

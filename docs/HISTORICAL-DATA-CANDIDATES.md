@@ -1,6 +1,6 @@
 # Historical data candidates — M04 research notes
 
-Candidate sources identified 2026-12-13. DS01–DS07 are frozen; DS08 accepted source workbook is retained; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
+Candidate sources identified 2026-12-13. DS01–DS08 are frozen; DS09 candidate source snapshots are retained; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
 
 | Series | Candidate source | Coverage and caveat |
 |---|---|---|
@@ -16,7 +16,7 @@ Candidate sources identified 2026-12-13. DS01–DS07 are frozen; DS08 accepted s
 | Bitcoin monetary issuance (DS06) | [Bitcoin Core subsidy rules](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp), [mainnet parameters](https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp), [BIP 42](https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki) | Deterministic 33 paying eras plus open-ended zero era; scheduled upper bound, not circulating supply; nominal time only |
 | M1/M2 (DS07) | [M1SL](https://fred.stlouisfed.org/series/M1SL), [M2SL](https://fred.stlouisfed.org/series/M2SL) | Retained monthly 1959–2025; public domain, citation requested; M1 definition break May 2020; omit 2020 annual M1; matched M2/CPI months in 2025 |
 | Federal debt (DS08) | [OMB FY 2027 Table 7.1](https://www.govinfo.gov/app/details/BUDGET-2027-TAB/BUDGET-2027-TAB-8-1) | Retained workbook, 1940–2025; analysis 1945–2025 plus TQ; fiscal-year-end CPI; published GDP ratios |
-| Institutional Bitcoin holdings (DS09) | Primary disclosures or redistribution-compatible feed, pending review | Dated, refreshable snapshot; distinguish treasury ownership, fund assets and government holdings; no custody double counting |
+| Institutional Bitcoin holdings (DS09) | [Godric](https://godric.io/bitcoin-treasuries), [CoinBucha](https://coinbucha.com/data) | Dated scoped sample; retained 2026-12-14 fixtures; incomplete population and mixed observation dates; source-specific attribution and reuse terms; refresh and presenter review required |
 
 Only public-domain or openly licensed data permitting redistribution are eligible. Leave gaps and exclude permission-dependent sources.
 

@@ -13,3 +13,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# DS09 local candidate snapshots and selected pointer (review before publishing)
+/data/holdings-local/
