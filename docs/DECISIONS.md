@@ -41,6 +41,8 @@
 | D44 | Add U.S. Debt Clock to supplementary resources | Independent changing estimates; official OMB data remain DS08 source |
 | D45 | Implement a pre-presentation DS09 refresh script | Dated institutional holdings become stale; retain provenance and review before publication |
 
+| D46 | Audience-facing root README with six presentation resource links | Keep development documentation separate; publish only approved audience materials |
+
 ## Proposed implementation decisions — pending review
 
 | ID | Proposal | Rationale |
