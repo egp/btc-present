@@ -254,5 +254,44 @@
     "derived_sha256": "1869d57d4e925c045771c8e292f271ec432b52285bbcd32cacf538b9550bb83c",
     "rights": "Independent calculation of consensus rules; BIP 42 is public domain. No imported external observations or copied implementation. See LICENSE for original project material.",
     "method": "Integer satoshi subsidy halved at each 210000-block boundary; sum inclusive subsidies; 33 finite paying eras plus open-ended zero-subsidy era. Nominal elapsed days at era start = block height / 144. Cumulative totals are end-of-era amounts; genesis exclusion is an upper bound, not circulating supply."
+  },
+  "DS07": {
+    "source": "Board of Governors of the Federal Reserve System (US) via FRED",
+    "sources": {
+      "M1SL": {
+        "source_url": "https://fred.stlouisfed.org/series/M1SL",
+        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M1SL&cosd=1959-01-01&coed=2025-12-31",
+        "raw_path": "data/raw/ds07-M1SL-monthly.csv",
+        "raw_sha256": "efb117c0488e18544ebb5a21366e422cd54f08dd202256b4fd988bedf4a5cbf4",
+        "observations": 804
+      },
+      "M2SL": {
+        "source_url": "https://fred.stlouisfed.org/series/M2SL",
+        "download_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=M2SL&cosd=1959-01-01&coed=2025-12-31",
+        "raw_path": "data/raw/ds07-M2SL-monthly.csv",
+        "raw_sha256": "9641409e77abac1ca46120702fc733f9fa02705d33e10d1b80be0e4aeda7cd4f",
+        "observations": 804
+      }
+    },
+    "acquired": "2026-12-14",
+    "frequency": "monthly, seasonally adjusted",
+    "units": "billions of USD",
+    "first_period": "1959-01-01",
+    "last_period": "2025-12-01",
+    "annual_rows": 67,
+    "m1_transition_year": 2020,
+    "m1_baselines": [
+      1959,
+      2021
+    ],
+    "m2_cpi_baseline": 1959,
+    "cpi_raw_sha256": "85a3e0abd62a9506d2249b327ca8c05ad2456830115b964a44c720aabb8fe4df",
+    "matched_missing_months": [
+      "2025-10-01"
+    ],
+    "derived_path": "data/derived/ds07-money-annual.csv",
+    "derived_sha256": "deb0b82fe583a3c0cd55b5de512b1fa081f5135102d518113d49f66deebc021c",
+    "rights": "Public domain: citation requested. Attribute Board of Governors of the Federal Reserve System and FRED; CPI attribution per DS01.",
+    "method": "Exact arithmetic means; M1 segments 1959\u20132019 and 2021\u20132025, 2020 omitted from analytical M1 fields. Nominal M2 uses all months; matched M2 and CPI use the same available CPI months (11 in 2025). Matched growth uses the identical month set in the preceding year. Real M2 in 1959 dollars is matched M2 times 1959 CPI divided by current CPI."
   }
 }

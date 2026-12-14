@@ -66,3 +66,7 @@ Unittest discovery verifies daily coverage, prices, exact annual aggregates, par
 ## DS06 dataset regression tests
 
 Unittest discovery verifies consensus subsidy and halving boundaries, integer truncation, invalid heights, cumulative issuance cap, genesis exclusion, nominal elapsed time, CSV serialization, manifest digest and retained output integrity. Use `python3 scripts/transform_issuance.py --check` for the focused offline check. No external dataset or dependencies are required.
+
+## DS07 dataset regression tests
+
+Unittest discovery verifies monthly source fingerprints and schema, date continuity, positive monetary values, M1/M2 containment, DS01 dependency, exact annual means, M1 definition segmentation, annual growth, matched-month M2/CPI comparisons, normalization and deterministic retained output. Use `python3 scripts/transform_money.py --check` for offline verification. No network access or third-party dependencies.

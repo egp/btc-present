@@ -65,7 +65,7 @@ DS04 checks verify the raw and derived fingerprints and the retained DS03 depend
 
 ## Licensing notices
 
-See the root [LICENSE](../LICENSE) for source-specific rights. DS05 Coin Metrics Community API data is subject to CC BY-NC 4.0; applicable transformations and published charts must preserve attribution and identify changes. DS01–DS04 public-domain source data are not subject to this noncommercial restriction.
+See the root [LICENSE](../LICENSE) for source-specific rights. DS05 Coin Metrics Community API data is subject to CC BY-NC 4.0; applicable transformations and published charts must preserve attribution and identify changes. DS01–DS04 and DS07 public-domain source data are not subject to this noncommercial restriction.
 
 ## DS05 — Bitcoin exchange rates
 
@@ -92,3 +92,16 @@ python3 scripts/transform_issuance.py --check
 ```
 
 DS06 tests verify halving boundaries, integer truncation, inclusive cumulative totals, genesis exclusion, nominal time, deterministic serialization, manifest digest and retained output integrity. No raw source file, third-party package or network access is required.
+
+## DS07 — Monetary aggregates
+
+Source: Board of Governors of the Federal Reserve System (US), [M1SL](https://fred.stlouisfed.org/series/M1SL) and [M2SL](https://fred.stlouisfed.org/series/M2SL) via FRED, retrieved 2026-12-14. Public domain: citation requested. Both snapshots contain 804 consecutive monthly observations (January 1959–December 2025), in billions of USD, seasonally adjusted. The M1 definition changed in May 2020 to include savings deposits; reclassification alone did not create money or increase M2. Retain the original observations; exclude 2020 from annual M1 analytical fields. Do not calculate M1 growth across the definition break. Old M1 segment baseline 1959 = 100; new M1 segment baseline 2021 = 100.
+
+The 67 annual rows include full-year nominal M2 means, indices (1959 = 100) and annual-average growth. For M2/CPI comparisons use matching months from DS01, which is not seasonally adjusted. All years through 2024 use 12 months; 2025 excludes October for both M2 and CPI. Matched annual growth in 2025 uses the same 11 months in 2024, not the retained full-year 2024 mean. CPI and matched M2 indices use 1959 = 100. Real M2 is matched nominal M2 times 1959 CPI divided by current CPI, expressed in billions of 1959 USD; real M2 index uses the 1959 M2 baseline. This is an aggregate deflated stock, not household purchasing power. Annual-average growth is not December-to-December growth. No causal or proportional relationship between monetary expansion and inflation is assumed. Numerical measures are exact rational strings; missing M1 and initial growth fields are empty.
+
+```sh
+python3 scripts/transform_money.py
+python3 scripts/transform_money.py --check
+```
+
+DS07 tests verify retained source and output digests, DS01 input and derived dependency integrity, exact arithmetic and deterministic regeneration offline.

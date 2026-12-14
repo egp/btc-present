@@ -6,7 +6,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 |---|---|
 | R01 | Both outlines, I.1 and II.1; standalone comprehension review |
 | R02 | Both timing tables; CI05; M15/M16 timed rehearsals |
-| R03 | Both outlines and speaker notes; M14 nontechnical review |
+| R03 | Both outlines; paired slide and speaker notes at M08/M09/M13, synchronization review M11; M14 nontechnical review |
 | R04 | I.1, I.8, II.1, II.9; editorial and release review |
 | R05 | M10 Google Slides decks; authoring review |
 | R06 | M12 primary handouts; print and page-count review |
@@ -18,7 +18,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R12 | I.9, II.10; M12/M17 QR and URL verification |
 | R13 | M04–M14 source register and claim review |
 | R14 | Repository and Markdown sources; ongoing Git workflow |
-| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06 manifest, retained data and transformation tests; M05 and remaining datasets pending |
+| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07 manifest, retained data and transformation tests; M05 and remaining datasets pending |
 | R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
 | R17 | I.1, II.1; editorial review of slides, handouts and links |
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |

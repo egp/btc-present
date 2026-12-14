@@ -37,6 +37,8 @@
 | D41 | Add Rosenbaum, Grokking Bitcoin, to advanced bibliography | Presenter requested technical reading |
 | D42 | Record source-specific licensing in root LICENSE | Preserve Coin Metrics noncommercial restrictions without restricting public-domain data; original project license remains open |
 
+| D43 | Develop speaker notes concurrently with each main and supplementary slide | Presenter-directed paired deliverables; keep notes synchronized and preserve timed budgets |
+
 ## Proposed implementation decisions — pending review
 
 | ID | Proposal | Rationale |
