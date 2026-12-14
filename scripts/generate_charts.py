@@ -486,9 +486,170 @@ def c03_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C03.svg': render_c03_svg(chart), 'charts/C03-notes.md': render_c03_notes(chart)}
 
 
+@dataclass(frozen=True)
+class BalancePoint:
+    year: int
+    nominal_balance: Fraction
+    real_balance: Fraction
+
+
+@dataclass(frozen=True)
+class BalanceChart:
+    chart_id: str
+    title: str
+    y_min: Fraction
+    y_max: Fraction
+    panels: tuple[tuple[BalancePoint, ...], ...]
+    source: str
+    caveat: str
+
+
+def c04_model(points: tuple[SavingsPoint, ...]) -> BalanceChart:
+    """Compound independently within each source segment using rational arithmetic."""
+    segments = c03_model(points).panels
+    panels = []
+    lo, hi = Fraction(0), Fraction(200)
+    for panel in segments:
+        nominal = real = Fraction(100)
+        plotted = [BalancePoint(panel[0].baseline_year, nominal, real)]
+        for p in panel:
+            if (not isinstance(p.rate_percent, Fraction)
+                    or not isinstance(p.inflation_percent, Fraction)
+                    or p.rate_percent < 0 or p.inflation_percent <= -100):
+                raise ValueError(f'Invalid C04 rate: {p.year}')
+            nominal *= 1 + p.rate_percent / 100
+            real *= (1 + p.rate_percent / 100) / (1 + p.inflation_percent / 100)
+            if (p.nominal_balance != nominal or p.real_balance != real
+                    or not lo <= nominal <= hi or not lo <= real <= hi):
+                raise ValueError(f'Invalid C04 balance: {p.year}')
+            plotted.append(BalancePoint(p.year, nominal, real))
+        panels.append(tuple(plotted))
+    return BalanceChart('C04', 'What happened to $100 in savings?', lo, hi, tuple(panels),
+                        'Sources: Hunt Commission; FDIC and BLS CPI-U via FRED (DS01/DS02).',
+                        'Illustrative, before taxes/fees; 2025 CPI: 11 months.')
+
+
+def render_c04_svg(chart: BalanceChart) -> bytes:
+    """Draw independent balance panels with a shared zero-based dollar scale."""
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Three independent $100 starting balances. Nominal means bank account balance; '
+        'real means purchasing power measured in each starting year’s dollars. '
+        'Solid line is nominal; dashed line is real. Separate time scales; no compounding across gaps. '
+        + '; '.join(f'{p[0].year}–{p[-1].year}: nominal ${float(p[-1].nominal_balance):.2f}, '
+                    f'real ${float(p[-1].real_balance):.2f}' for p in chart.panels)
+        + f'. {chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, 'Each period starts at $100', 36)
+    colors = ('#21618c', '#9b431d')
+    shape('line', x1=620, x2=695, y1=142, y2=142, stroke=colors[0], stroke_width=7)
+    text(715, 154, 'Nominal: bank account balance', 36)
+    shape('line', x1=1300, x2=1375, y1=142, y2=142, stroke=colors[1],
+          stroke_width=7, stroke_dasharray='18 12')
+    text(1395, 154, 'Real: purchasing power', 36)
+    top, bottom = 238, 802
+    bounds = ((175, 840), (950, 1375), (1490, 1830))
+    headings = ('1950–1970 savings', '2010–2020 savings', '2022–2025 savings')
+    ticks = ((1949, 1960, 1970), (2009, 2015, 2020), (2021, 2025))
+
+    def y(value):
+        return Fraction(bottom) - (value-chart.y_min)/(chart.y_max-chart.y_min)*(bottom-top)
+
+    for i, (panel, (left, right), heading, years) in enumerate(zip(chart.panels, bounds, headings, ticks), 1):
+        def x(year):
+            return Fraction(left) + Fraction(year-panel[0].year, panel[-1].year-panel[0].year)*(right-left)
+
+        text((left+right)//2, 211, heading, 34, text_anchor='middle', font_weight='bold')
+        for value in range(0, 201, 50):
+            yy = float(y(Fraction(value)))
+            shape('line', x1=left, x2=right, y1=yy, y2=yy,
+                  stroke='#718493' if value == 100 else '#d5dfe5', stroke_width=3 if value == 100 else 2)
+            if i == 1:
+                text(left-20, yy+12, f'${value}', 32, text_anchor='end')
+        shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+        shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+        for year in years:
+            xx = float(x(year))
+            shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+            text(xx, bottom+50, str(year), 34, text_anchor='middle')
+        for field, color in zip(('nominal', 'real'), colors):
+            coords = ' '.join(f'{float(x(p.year)):.3f},{float(y(getattr(p, field+"_balance"))):.3f}' for p in panel)
+            attrs = {'stroke_dasharray': '18 12'} if field == 'real' else {}
+            shape('polyline', id=f'C04-{i}-{field}', points=coords, fill='none', stroke=color,
+                  stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+            last = getattr(panel[-1], field+'_balance')
+            yy = 899 if field == 'nominal' else 942
+            text((left+right)//2, yy, f'{field.capitalize()}: ${float(last):.2f}', 34,
+                 text_anchor='middle', font_weight='bold')
+        for p in (panel[0], panel[-1]):
+            shape('circle', cx=float(x(p.year)), cy=float(y(p.nominal_balance)), r=6, fill=colors[0])
+            shape('circle', cx=float(x(p.year)), cy=float(y(p.real_balance)), r=6,
+                  fill='#ffffff', stroke=colors[1], stroke_width=3)
+    text(90, 985, chart.source, 32)
+    text(90, 1031, 'Real: starting-year dollars. ' + chart.caveat + ' No compounding across gaps.', 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c04_notes(chart: BalanceChart) -> bytes:
+    outcomes = '\n'.join(f'- {panel[0].year} baseline → {panel[-1].year}: '
+                         f'bank account balance ${float(panel[-1].nominal_balance):.2f}; '
+                         f'purchasing power ${float(panel[-1].real_balance):.2f} in {panel[0].year} dollars.'
+                         for panel in chart.panels)
+    return (f'# {chart.chart_id} — Nominal and real savings balances\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: distinguish money in an account from what that money can buy.\n'
+            '- Nominal balance means the dollar amount on your bank statement. Real balance '
+            'means what those dollars can buy, expressed in the purchasing power of the starting year.\n'
+            '- Everyday example: deposit $100; one year later the bank statement says $105, '
+            'but groceries that cost $100 now cost $110. Your $105 buys only $95.45 worth of '
+            'last year’s groceries. You gained dollars but lost purchasing power. This is an '
+            'illustrative example, not historical data.\n'
+            '- The solid line shows bank account balance (nominal); the dashed line shows '
+            'purchasing power (real). Compare each pair with its own $100 starting value. '
+            'The real balance is not a second bank account or a withdrawal amount.\n'
+            '- Annual interest is reinvested and inflation adjustment compounds using exact rational '
+            'arithmetic; round only for display. Each period starts separately, in 1949, 2009 '
+            'or 2021 dollars. No compounding across missing 1971–2009 and 2021 rate observations. '
+            'The panels have a common dollar axis but different time scales. Baseline points '
+            'are illustrative starting balances, not additional rate observations.\n'
+            f'{outcomes}\n'
+            '- Sources differ: Hunt Commission (1950–1970); FDIC weekly SAVNRNJ (2010–2020); '
+            'FDIC monthly SNDR (2022–2025). Representative rates treated as annual returns '
+            'are illustrative, not actual individual account returns, before taxes and fees.\n'
+            '- Inflation uses annual-average CPI-U (CPIAUCNS); 2025 CPI uses 11 months. '
+            'A particular household’s expenses may differ.\n\n'
+            f'{chart.source}\n'
+            'https://fraser.stlouisfed.org/files/docs/historical/presidents_commission/hunt_commission_report_1971.pdf#page=155\n'
+            'https://fred.stlouisfed.org/series/SAVNRNJ\n'
+            'https://fred.stlouisfed.org/series/SNDR\n'
+            'https://fred.stlouisfed.org/series/CPIAUCNS\n').encode('utf-8')
+
+
+def c04_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS02']
+    raw = (root / 'data/derived/ds02-savings-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS02 chart input SHA-256 mismatch')
+    chart = c04_model(load_savings(raw))
+    return {'charts/C04.svg': render_c04_svg(chart), 'charts/C04-notes.md': render_c04_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root)
 
 
 def main() -> None:
@@ -501,6 +662,7 @@ def main() -> None:
         print('C01: PASS')
         print('C02: PASS')
         print('C03: PASS')
+        print('C04: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

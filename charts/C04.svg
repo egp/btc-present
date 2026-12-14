@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">What happened to $100 in savings?</title>
+  <desc id="chart-description">Three independent $100 starting balances. Nominal means bank account balance; real means purchasing power measured in each starting year’s dollars. Solid line is nominal; dashed line is real. Separate time scales; no compounding across gaps. 1949–1970: nominal $174.75, real $107.16; 2009–2020: nominal $100.97, real $83.69; 2021–2025: nominal $101.40, real $85.34. Sources: Hunt Commission; FDIC and BLS CPI-U via FRED (DS01/DS02). Illustrative, before taxes/fees; 2025 CPI: 11 months.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">What happened to $100 in savings?</text>
+  <text x="90" y="154" font-size="36" font-family="Arial, sans-serif" fill="#172b3a">Each period starts at $100</text>
+  <line x1="620" x2="695" y1="142" y2="142" stroke="#21618c" stroke-width="7" />
+  <text x="715" y="154" font-size="36" font-family="Arial, sans-serif" fill="#172b3a">Nominal: bank account balance</text>
+  <line x1="1300" x2="1375" y1="142" y2="142" stroke="#9b431d" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="1395" y="154" font-size="36" font-family="Arial, sans-serif" fill="#172b3a">Real: purchasing power</text>
+  <text x="507" y="211" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">1950–1970 savings</text>
+  <line x1="175" x2="840" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="155" y="814.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$0</text>
+  <line x1="175" x2="840" y1="661.0" y2="661.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="155" y="673.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$50</text>
+  <line x1="175" x2="840" y1="520.0" y2="520.0" stroke="#718493" stroke-width="3" />
+  <text x="155" y="532.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$100</text>
+  <line x1="175" x2="840" y1="379.0" y2="379.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="155" y="391.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$150</text>
+  <line x1="175" x2="840" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="155" y="250.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$200</text>
+  <line x1="175" x2="175" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="175" x2="840" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="175.0" x2="175.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="175.0" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1949</text>
+  <line x1="523.3333333333334" x2="523.3333333333334" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="523.3333333333334" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="840.0" x2="840.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="840.0" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1970</text>
+  <polyline id="C04-1-nominal" points="175.000,520.000 206.667,517.349 238.333,514.417 270.000,511.110 301.667,507.503 333.333,503.616 365.000,499.498 396.667,494.718 428.333,488.327 460.000,481.395 491.667,473.829 523.333,465.427 555.000,456.306 586.667,445.313 618.333,433.507 650.000,420.904 681.667,406.842 713.333,390.878 745.000,373.446 776.667,354.247 808.333,332.441 840.000,309.198" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="507" y="899" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Nominal: $174.75</text>
+  <polyline id="C04-1-real" points="175.000,520.000 206.667,520.405 238.333,538.236 270.000,541.149 301.667,540.052 333.333,537.418 365.000,533.015 396.667,532.870 428.333,536.155 460.000,537.498 491.667,533.965 523.333,531.054 555.000,526.659 586.667,521.269 618.333,515.528 650.000,509.472 681.667,503.411 713.333,500.440 745.000,496.135 776.667,495.524 808.333,497.245 840.000,499.803" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <text x="507" y="942" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Real: $107.16</text>
+  <circle cx="175.0" cy="520.0" r="6" fill="#21618c" />
+  <circle cx="175.0" cy="520.0" r="6" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="840.0" cy="309.19801992785966" r="6" fill="#21618c" />
+  <circle cx="840.0" cy="499.8031214711086" r="6" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <text x="1162" y="211" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">2010–2020 savings</text>
+  <line x1="950" x2="1375" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="950" x2="1375" y1="661.0" y2="661.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="950" x2="1375" y1="520.0" y2="520.0" stroke="#718493" stroke-width="3" />
+  <line x1="950" x2="1375" y1="379.0" y2="379.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="950" x2="1375" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="950" x2="950" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="950" x2="1375" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="950.0" x2="950.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="950.0" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2009</text>
+  <line x1="1181.8181818181818" x2="1181.8181818181818" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1181.8181818181818" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2015</text>
+  <line x1="1375.0" x2="1375.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1375.0" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <polyline id="C04-2-nominal" points="950.000,520.000 988.636,519.457 1027.273,519.062 1065.909,518.804 1104.545,518.625 1143.182,518.455 1181.818,518.285 1220.455,518.115 1259.091,517.944 1297.727,517.725 1336.364,517.458 1375.000,517.275" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="1162" y="899" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Nominal: $100.97</text>
+  <polyline id="C04-2-real" points="950.000,520.000 988.636,524.016 1027.273,532.146 1065.909,537.376 1104.545,541.032 1143.182,545.044 1181.818,545.194 1220.455,548.241 1259.091,553.385 1297.727,559.125 1336.364,563.225 1375.000,565.982" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <text x="1162" y="942" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Real: $83.69</text>
+  <circle cx="950.0" cy="520.0" r="6" fill="#21618c" />
+  <circle cx="950.0" cy="520.0" r="6" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1375.0" cy="517.275101801982" r="6" fill="#21618c" />
+  <circle cx="1375.0" cy="565.9822644770935" r="6" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <text x="1660" y="211" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">2022–2025 savings</text>
+  <line x1="1490" x2="1830" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1490" x2="1830" y1="661.0" y2="661.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1490" x2="1830" y1="520.0" y2="520.0" stroke="#718493" stroke-width="3" />
+  <line x1="1490" x2="1830" y1="379.0" y2="379.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1490" x2="1830" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <line x1="1490" x2="1490" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="1490" x2="1830" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="1490.0" x2="1490.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1490.0" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2021</text>
+  <line x1="1830.0" x2="1830.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1830.0" y="852" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C04-3-nominal" points="1490.000,520.000 1575.000,519.638 1660.000,518.476 1745.000,517.193 1830.000,516.054" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="1660" y="899" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Nominal: $101.40</text>
+  <polyline id="C04-3-real" points="1490.000,520.000 1575.000,540.561 1660.000,549.863 1745.000,555.979 1830.000,561.327" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <text x="1660" y="942" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle" font-weight="bold">Real: $85.34</text>
+  <circle cx="1490.0" cy="520.0" r="6" fill="#21618c" />
+  <circle cx="1490.0" cy="520.0" r="6" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <circle cx="1830.0" cy="516.0535338179578" r="6" fill="#21618c" />
+  <circle cx="1830.0" cy="561.3274509626505" r="6" fill="#ffffff" stroke="#9b431d" stroke-width="3" />
+  <text x="90" y="985" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Sources: Hunt Commission; FDIC and BLS CPI-U via FRED (DS01/DS02).</text>
+  <text x="90" y="1031" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Real: starting-year dollars. Illustrative, before taxes/fees; 2025 CPI: 11 months. No compounding across gaps.</text>
+</svg>
