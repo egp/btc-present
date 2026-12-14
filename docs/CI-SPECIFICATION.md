@@ -54,3 +54,7 @@ The existing unittest discovery command checks DS02 source schemas, coverage, ex
 ## DS03 dataset regression tests
 
 Unittest discovery checks source schemas and fingerprints, chronological coverage, explicit missing years and month, exact price and purchasing-power transformations, and deterministic regeneration of the retained annual CSV. Use `python3 scripts/transform_bread.py --check` for the focused offline check. Stage the raw and derived files before the final gate.
+
+## DS04 dataset regression tests
+
+Unittest discovery checks gold source schema, complete 1975–2024 coverage, exact unit conversion, overlap tolerances, bread joins and missing-year preservation, raw and derived checksums, and deterministic regeneration including the DS03 dependency. No network access or third-party packages are needed.

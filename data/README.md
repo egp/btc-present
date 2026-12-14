@@ -49,3 +49,16 @@ python3 scripts/transform_bread.py --check
 ```
 
 DS03 tests verify source fingerprints, coverage, exact transformations, and retained output bytes offline.
+
+## DS04 — Gold prices
+
+Sources: USGS [Data Series 140](https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140), Gold worksheet column G (1975–2022), and [Mineral Commodity Summaries 2026, Gold](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf) (2023–2024). The USGS government-produced numerical estimates are attributed to USGS; the source CSV preserves the original units and source identifiers. DS140 nominal unit values are market-price-based estimates using Engelhard quotations, not retail bullion prices. Overlap checks for 2021 and 2022 agree within 0.1%. Original workbook fingerprint is in the manifest. World Bank data are excluded because unrestricted third-party redistribution rights were not established.
+
+The 50 annual observations run from 1975 (approved starting year) through 2024. The preliminary 2025 estimate based on January–November is excluded. Convert USD per metric ton to USD per troy ounce using exactly 31.1034768 grams per troy ounce and one million grams per metric ton. Original source precision remains limited. Join the verified DS03 annual price by year to calculate pounds of bread per troy ounce and normalize to 1975 = 100. Gold prices remain present in 1978–1979, but bread-based values are blank. Do not interpolate or connect across these gaps. When comparing USD and gold indices, rebase USD to 1975; the DS03 standalone index remains 1947 = 100. All derived numerical fields are rational strings.
+
+```sh
+python3 scripts/transform_gold.py
+python3 scripts/transform_gold.py --check
+```
+
+DS04 checks verify the raw and derived fingerprints and the retained DS03 dependency, including regeneration from its original inputs.

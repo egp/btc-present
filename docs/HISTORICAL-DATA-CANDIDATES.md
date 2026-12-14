@@ -1,6 +1,6 @@
 # Historical data candidates — M04 research notes
 
-Candidate sources identified 2026-12-13. DS01 and DS02 are frozen; DS03 accepted sources are retained with documented gaps; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
+Candidate sources identified 2026-12-13. DS01–DS03 are frozen; DS04 accepted sources are retained; see [dataset documentation](../data/README.md). Other candidates are not accepted datasets. Validate definitions, coverage, data provenance, reuse terms and transformation methodology before retaining or publishing data.
 
 | Series | Candidate source | Coverage and caveat |
 |---|---|---|
@@ -11,7 +11,7 @@ Candidate sources identified 2026-12-13. DS01 and DS02 are frozen; DS03 accepted
 | FDIC savings | [SAVNRNJ](https://fred.stlouisfed.org/series/SAVNRNJ), [SNDR](https://fred.stlouisfed.org/series/SNDR) | Retained weekly and monthly snapshots; analytical years 2010–2020 and 2022–2025; partial 2009 and transition 2021 excluded |
 | White bread per pound (DS03) | [Census Historical Statistics, E188](https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html), [Census Statistical Abstract 1978, Table 801](https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf#page=62), [APU0000702111](https://fred.stlouisfed.org/series/APU0000702111) | Retained 1947–1977 and 1980–2025; 1978–1979 not accepted; historical and modern sampling definitions may differ; 2025 uses 11 months |
 | Gasoline | [EIA historical prices](https://www.eia.gov/totalenergy/data/annual/showtext.php?t=ptb0524) | 1949–2011; earlier and later comparable sources needed |
-| Gold | [MeasuringWorth historical gold prices](https://www.measuringworth.com/datasets/gold/result.php), [World Gold Council](https://www.gold.org/goldhub/data/gold-prices) | Distinguish official from market prices, historical US ownership restrictions, unit (troy ounce), and market/aggregation definitions |
+| Gold (DS04) | [USGS DS140](https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140), [MCS 2026 Gold](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf) | 1975–2024; market-price-based estimates; 2025 preliminary estimate excluded; World Bank series excluded under licensing policy |
 | Bitcoin USD price | Archived early quotations and exchange histories | No pre-2009 observations; early quoted rates not necessarily representative traded prices; select and verify dataset at M04 |
 | M1/M2 (DS07) | [M1SL](https://fred.stlouisfed.org/series/M1SL), [M2SL](https://fred.stlouisfed.org/series/M2SL) | Candidate; document May 2020 M1 redefinition |
 | Federal debt (DS08) | [Treasury historical debt](https://fiscaldata.treasury.gov/datasets/historical-debt-outstanding/), [GFDEGDQ188S](https://fred.stlouisfed.org/series/GFDEGDQ188S) | Candidate; align fiscal-year dates and GDP definitions |
@@ -20,6 +20,6 @@ Only public-domain or openly licensed data permitting redistribution are eligibl
 
 ## Proposed transformations
 
-For a reference good with USD price P(t), and an asset with USD price A(t) per standard unit, the number of units of the good purchasable per asset unit is A(t)/P(t). Use USD per dollar = 1, gold per troy ounce, BTC per bitcoin. Compare normalized indices on common valid observation dates, with a 1947 baseline for USD/gold and a separately identified common baseline for all three when possible. Show missing observations as missing rather than zero. Retain original units and consider logarithmic axes for large ranges. A single good is not equivalent to CPI; price observations may reflect changes in quality, regional coverage and product definitions.
+For a reference good with USD price P(t), and an asset with USD price A(t) per standard unit, the number of units of the good purchasable per asset unit is A(t)/P(t). Use USD per dollar = 1, gold per troy ounce, BTC per bitcoin. Compare normalized indices on common valid observation dates, with a 1975 baseline for USD/gold (USD-only bread comparison retains 1947) and a separately identified common baseline for all three when possible. Show missing observations as missing rather than zero. Retain original units and consider logarithmic axes for large ranges. A single good is not equivalent to CPI; price observations may reflect changes in quality, regional coverage and product definitions.
 
 For a nominal savings return r(t) and CPI inflation i(t), real return is (1+r(t))/(1+i(t))-1. Compound aligned period factors to compare cumulative balances. Do not assert that sampled quoted APY equals the realized return of an actual account. Document whether annual rates and CPI are aligned to calendar-year or annual-average conventions; use latest complete periods consistently. Present exclusions of taxes, fees and withdrawals explicitly.

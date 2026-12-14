@@ -1,4 +1,4 @@
-# Project Plan — v0.7 (Working plan)
+# Project Plan — v0.8 (Working plan)
 
 ## Purpose
 
@@ -46,7 +46,7 @@ Develop two independent, accessible, technically accurate educational presentati
 4. Satoshis per US dollar from the earliest defensible 2009 quotation, with logarithmic scale and early thin-market data clearly distinguished. Do not imply that a Bitcoin exchange rate measures general consumer purchasing power.
 5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections.
 6. Historical annual savings-account interest versus CPI inflation, and cumulative nominal and real savings balances with interest reinvested. Retain illustrative examples if useful. Research comparable deposit rates; document breaks, gaps, timing and account definitions; never substitute policy rates, Treasury yields or CD rates without identifying a different instrument.
-7. Common-good purchasing power of USD, gold and BTC beginning in 1947, with BTC beginning at the earliest defensible quotation. Candidate anchor: one pound of white bread, with milk or gasoline alternatives. Keep CPI as the broad purchasing-power metric. Compare physical quantities per unit of each asset and normalized indices over a shared observation period; do not fabricate pre-Bitcoin observations or equate historical official gold prices with freely accessible retail prices. Use consistent time aggregation, units, and logarithmic scales where needed. See [candidate historical sources](HISTORICAL-DATA-CANDIDATES.md).
+7. Common-good purchasing power: USD from 1947, gold from 1975, and BTC from the earliest defensible quotation. Normalize USD/gold comparisons to 1975 and three-asset comparisons to a common observation year. Candidate anchor: one pound of white bread, with milk or gasoline alternatives. Keep CPI as the broad purchasing-power metric. Compare physical quantities per unit of each asset and normalized indices over a shared observation period; do not fabricate pre-Bitcoin observations or equate historical official gold prices with freely accessible retail prices. Use consistent time aggregation, units, and logarithmic scales where needed. See [candidate historical sources](HISTORICAL-DATA-CANDIDATES.md).
 
 8. M1/M2 money supply (DS07), including the May 2020 M1 definition break; consider M2/CPI normalized comparison and annual growth rates.
 9. US federal debt (DS08), nominal, real and relative to GDP where compatible coverage exists; distinguish debt from money creation.

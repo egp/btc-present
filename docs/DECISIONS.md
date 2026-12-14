@@ -33,6 +33,7 @@
 | D37 | Preserve documented gaps and methodology changes; no incompatible proxies or fabricated continuity | Historical integrity |
 | D38 | Begin DS02 analytical coverage in 1950; retain DS01 baseline and original Hunt transcription | Exclude the early postwar period and printed-year defect from analysis |
 | D39 | Add DS07 monetary aggregates and DS08 federal debt candidate charts | Distinguish money supply, borrowing and price inflation |
+| D40 | Gold analysis begins in 1975 | First full calendar year following removal of US private gold ownership restrictions; USD-only bread baseline remains 1947 |
 
 ## Proposed implementation decisions — pending review
 

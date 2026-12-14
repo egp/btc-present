@@ -161,5 +161,42 @@
     ],
     "baseline_year": 1947,
     "method": "Convert historical cents to USD per pound; exact arithmetic means of available monthly prices (11 months in 2025); pounds per USD = reciprocal of price; index = 100 times 1947 price divided by annual price. Missing rows have no price or index. Source boundaries are retained; no assumed equivalence of sampling methods."
+  },
+  "DS04": {
+    "source": "USGS Data Series 140 and Mineral Commodity Summaries 2026 (Gold)",
+    "sources": [
+      {
+        "id": "USGS_DS140",
+        "url": "https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140",
+        "first_year": 1975,
+        "last_year": 2022,
+        "units": "USD per metric ton",
+        "original_workbook_sha256": "025f3eb98adb606cc214b82caa70646b80cf9debdf6544dbafce361283c1c480"
+      },
+      {
+        "id": "USGS_MCS2026",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf",
+        "first_year": 2023,
+        "last_year": 2024,
+        "units": "USD per troy ounce"
+      }
+    ],
+    "acquired": "2026-12-14",
+    "frequency": "annual",
+    "first_year": 1975,
+    "last_year": 2024,
+    "annual_observations": 50,
+    "baseline_year": 1975,
+    "missing_bread_years": [
+      1978,
+      1979
+    ],
+    "raw_path": "data/raw/ds04-gold-annual-source.csv",
+    "raw_sha256": "4e788be834b32bac4452a112ab1d0deba9a62312aad5650c48ca91e73db9f4be",
+    "bread_sha256": "d50f096a1f3b750bb31075ee75a166eb9026c55cf78ac36aa48979c88d4145ff",
+    "derived_path": "data/derived/ds04-gold-annual.csv",
+    "derived_sha256": "8044438caf864bbe2532014d940276b22fd5a7e1bc039140bd4bb934f18eee47",
+    "rights": "USGS government-produced numerical estimates; attribute USGS. World Bank series excluded.",
+    "method": "Exact conversion using 31.1034768 grams per troy ounce; join DS03 annual bread prices by year; normalize gold bread purchasing power to 1975 = 100. Preserve missing bread years. 2025 preliminary partial-year estimate excluded."
   }
 }
