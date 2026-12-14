@@ -53,7 +53,8 @@
 | D13 | Explain UTXO concept using banknote/change analogy; acronym optional | Accuracy without unnecessary jargon |
 | D14 | Describe multisignature as a safe with multiple keys, e.g. 2-of-3 | Accessible model of shared signing authority |
 | D15 | Optional GitHub Pages landing page and one shared QR code | Stable single entry point; proposed URL https://egp.github.io/btc-present/ |
-| D16 | Python chart generation with retained data and tests | Reproducibility |
+| D16 | Standard-library Python SVG chart generation with retained data and tests; separate PNG export | Reproducibility without additional CI dependencies |
+| D47 | Retain broad CPI purchasing power and add reciprocal bread purchasing power (C05B) | Familiar commodity example complements, rather than replaces, the general CPI measure |
 | D18 | Extra technical topics in Part II supplementary slides and Q&A | Keep 40-minute presentation accessible |
 | D32 | One indexed supplementary slide per FAQ, optional separate FAQ handout | Presenter favors prepared visual answers; keep main handout legible and timed presentation unchanged |
 | D33 | Use a pound of white bread as common-good anchor if comparable data are available | Familiar standardized quantity; alternatives milk or gasoline; final selection at M04 |

@@ -78,3 +78,7 @@ Unittest discovery verifies the original OMB workbook and DS01 fingerprints, wor
 ## DS09 dataset regression tests
 
 Unittest discovery verifies source fingerprints, schemas, exact satoshi quantities, sample scope, latest-date fund reconciliation, same-date conflict rejection, stale and lower-bound disclosures, deterministic chart and speaker-note outputs, corruption rejection and transactional local snapshot selection. `python3 scripts/refresh_holdings.py --check` validates retained fixtures and, if present, the local selected snapshot without network access. CI03 retains one exact path-and-SHA-256 exception for the original Godric JSON missing its final newline; UTF-8, remaining whitespace and confidentiality checks still apply. CI10 rejects tracked local holdings snapshot files. Mocked acquisition tests do not verify live HTTP availability. The manually invoked refresh and review procedure is separate from CI.
+
+## M05/C01 chart regression tests
+
+Unittest discovery validates the frozen DS01 input, complete annual coverage, exact purchasing-power relationships, axis limits, SVG dimensions and accessibility metadata, visible endpoints and caveats, synchronized interpretation notes, deterministic regeneration and corruption rejection. Use `python3 scripts/generate_charts.py --check` for the focused offline chart check. SVG generation requires only the standard library; visual inspection and PNG export remain separate from CI.

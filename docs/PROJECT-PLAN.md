@@ -1,4 +1,4 @@
-# Project Plan — v0.11 (Working plan)
+# Project Plan — v0.12 (Working plan)
 
 ## Purpose
 
@@ -42,7 +42,7 @@ Develop two independent, accessible, technically accurate educational presentati
 
 1. Dollar purchasing power since 1945 using annual CPI-U, normalized to 1945.
 2. Cost of a CPI-indexed basket originally costing $100 in 1945 (inverse of chart 1).
-3. Prices of familiar goods where comparable historical series exist. Do not splice incompatible price series without documenting limitations.
+3. Prices of familiar goods where comparable historical series exist. C05 is the price of a pound of white bread; C05B is its reciprocal (pounds per dollar). Consider introducing this familiar example before the broader CPI charts C01/C02 in I.4, preserving the approved timing and 1945 CPI baseline. Do not splice incompatible price series without documenting limitations.
 4. Satoshis per US dollar from the earliest defensible 2009 quotation, with logarithmic scale and early thin-market data clearly distinguished. Do not imply that a Bitcoin exchange rate measures general consumer purchasing power.
 5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections.
 6. Historical annual savings-account interest versus CPI inflation, and cumulative nominal and real savings balances with interest reinvested. Retain illustrative examples if useful. Research comparable deposit rates; document breaks, gaps, timing and account definitions; never substitute policy rates, Treasury yields or CD rates without identifying a different instrument.
@@ -62,7 +62,7 @@ Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a d
 
 ## Workflow
 
-Maintain Markdown as the canonical written source; generate charts and tests in Python; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (decision log, project plan and traceability), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders. The root README is an audience-facing landing page with six links: slides, handouts/notes and FAQ for each presentation. Mark unpublished materials as forthcoming; activate links only when their approved targets exist. Exclude development metadata and dataset documentation from the root README.
+Maintain Markdown as the canonical written source; generate deterministic standalone SVG charts and tests using the Python standard library; render PNG separately for presentation use; author decks in Google Slides and export approved snapshots as PDFs for distribution through GitHub. Public Google Slides or Google Docs sharing is not required. Work in discrete review checkpoints. Before every push, review and update CURRENT-STATUS.md and other affected metadata (decision log, project plan and traceability), stage them with the substantive changes, and confirm that milestone state and evidence are accurate. Record pending remote validation honestly; update its verified outcome at the next checkpoint. Run the local staged-snapshot gate before public pushes; see [CI specification](CI-SPECIFICATION.md). Add directories and files as needed, rather than creating empty placeholders. The root README is an audience-facing landing page with six links: slides, handouts/notes and FAQ for each presentation. Mark unpublished materials as forthcoming; activate links only when their approved targets exist. Exclude development metadata and dataset documentation from the root README.
 
 Each slide has a stable identifier shared with its canonical Markdown notes. Draft and review slide content and notes together, including teaching objective, talking points, delivery time, transition, chart interpretation, sources and caveats as applicable. Mark optional elaboration to omit when time is short. Keep timed main notes within the approved 40-minute budget for each session; supplementary Q&A notes belong outside that budget. Carry the notes into Google Slides and check synchronization at M11. Notes are not automatically approved for public release.
 
