@@ -1,0 +1,25 @@
+# Licensing and third-party notices
+
+This repository contains material under different rights and licenses. Public access does not itself grant a general reuse license.
+
+## Coin Metrics Community Data (DS05)
+
+Coin Metrics, Inc. — Bitcoin daily PriceUSD observations from the Coin Metrics Community API. Source: https://community-api.coinmetrics.io/v4/timeseries/asset-metrics (asset btc, metric PriceUSD, frequency 1d).
+
+Licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
+
+Full license: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Provider license notice: https://github.com/coinmetrics/data/blob/master/LICENSE
+
+Provider API documentation: https://github.com/coinmetrics/product-docs/blob/master/docs/access-our-data/api/README.md
+
+This notice applies to Coin Metrics source observations when added to the repository and to portions of derived tables, charts and presentations subject to that license. Preserve attribution, the license link and applicable notices; indicate modifications, including annual aggregation, reciprocal exchange-rate conversion and purchasing-power calculations. Do not use licensed material for commercial purposes or imply provider endorsement. No additional restrictions are imposed on the rights granted by that license. The data and derived outputs are not yet committed at the time this notice is introduced.
+
+## Government data and other third-party material
+
+Public-domain observations remain public domain; no noncommercial restriction is imposed on them by this notice. See data/MANIFEST.json and data/README.md for source-specific rights and attribution. Other third-party materials retain their applicable rights and licenses. Bibliographic links do not grant rights to reproduce linked works.
+
+## Original project material
+
+No general reuse license for original project prose, presentation material or software has yet been selected. All applicable rights are reserved, subject to statutory exceptions and applicable platform terms. This notice does not claim ownership of third-party material or restrict rights independently granted by its licensors.

@@ -62,3 +62,7 @@ python3 scripts/transform_gold.py --check
 ```
 
 DS04 checks verify the raw and derived fingerprints and the retained DS03 dependency, including regeneration from its original inputs.
+
+## Licensing notices
+
+See the root [LICENSE](../LICENSE) for source-specific rights. Planned DS05 Coin Metrics Community API data is subject to CC BY-NC 4.0; applicable transformations and published charts must preserve attribution and identify changes. DS01–DS04 public-domain source data are not subject to this noncommercial restriction.

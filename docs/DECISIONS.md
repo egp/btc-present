@@ -34,6 +34,8 @@
 | D38 | Begin DS02 analytical coverage in 1950; retain DS01 baseline and original Hunt transcription | Exclude the early postwar period and printed-year defect from analysis |
 | D39 | Add DS07 monetary aggregates and DS08 federal debt candidate charts | Distinguish money supply, borrowing and price inflation |
 | D40 | Gold analysis begins in 1975 | First full calendar year following removal of US private gold ownership restrictions; USD-only bread baseline remains 1947 |
+| D41 | Add Rosenbaum, Grokking Bitcoin, to advanced bibliography | Presenter requested technical reading |
+| D42 | Record source-specific licensing in root LICENSE | Preserve Coin Metrics noncommercial restrictions without restricting public-domain data; original project license remains open |
 
 ## Proposed implementation decisions — pending review
 
@@ -52,4 +54,4 @@
 
 ## Open decisions
 
-License and third-party asset permissions; presentation dates and interval; exact chart sources and date granularity; final slide count; physical device configuration; GitHub release layout and landing-page implementation; exact public reporting email address and final FAQ shortlist. No public release license is selected yet.
+Original project license and other third-party asset permissions; presentation dates and interval; exact chart sources and date granularity; final slide count; physical device configuration; GitHub release layout and landing-page implementation; exact public reporting email address and final FAQ shortlist. No public release license is selected yet.
