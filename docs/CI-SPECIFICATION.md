@@ -100,3 +100,7 @@ The separate Publish audience website workflow (main only) runs automatically on
 ## M05/C04 chart regression tests
 
 Unittest discovery checks independent $100 starting balances, exact rational compounding and inflation adjustment, all 36 annual observations plus three synthetic baseline points, fixed dollar-axis geometry, separate panels, plain-language nominal and real explanations, synchronized notes, source integrity and retained chart bytes. C03 inventory checks preserve its approved outputs while allowing additional chart IDs.
+
+## M05/C05A and C05B chart regression tests
+
+Unittest discovery verifies the DS03 fingerprint, 79 calendar rows, 77 valid annual observations, explicit missing 1978–1979 rows, source-specific counts, exact reciprocal values and index, fixed zero-based axes, separate SVG line segments with correct calendar spacing, visible endpoints and caveats, synchronized notes, corruption rejection and retained chart bytes. C04 inventory checks preserve its approved outputs while allowing additional chart IDs. C01 notes change only to reference C05A/C05B; all four previously approved SVGs remain unchanged.

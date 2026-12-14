@@ -132,7 +132,8 @@ class BalanceChartTests(unittest.TestCase):
         self.assertEqual(outputs['charts/C04.svg'], charts.render_c04_svg(model()))
         self.assertEqual(outputs['charts/C04-notes.md'], charts.render_c04_notes(model()))
         prior = charts.c01_outputs(ROOT) | charts.c02_outputs(ROOT) | charts.c03_outputs(ROOT)
-        self.assertEqual(charts.chart_outputs(ROOT), prior | outputs)
+        all_outputs = charts.chart_outputs(ROOT)
+        self.assertEqual({name: all_outputs[name] for name in prior | outputs}, prior | outputs)
         charts.check_outputs(ROOT, prior | outputs)
 
     def test_BB_C04_008_reject_corrupt_source(self):

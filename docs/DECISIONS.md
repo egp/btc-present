@@ -45,6 +45,7 @@
 | D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; deployment and public HTTPS content verification (see D49) |
 | D48 | Keep repository public on GitHub Free; publish approved PDFs within site/; retain supplied assets/QRcode.png | No paid GitHub plan; attendees remain on Pages without repository navigation; preserve original QR bytes and destination |
 | D49 | Six replaceable placeholder PDFs with stable relative URLs; automatic Pages deployment on relevant main pushes, retaining manual trigger | Presenter requests link validation before final content; verify each deployed file by HTTP status, media type and SHA-256; publish only reviewed site files |
+| D47 | Retain broad CPI purchasing power and pair bread price (C05A) with its reciprocal (C05B) | Presenter requested reciprocal charts and C05A identifier; familiar commodity complements broad CPI measure |
 
 ## Proposed implementation decisions — pending review
 
@@ -56,7 +57,6 @@
 | D13 | Explain UTXO concept using banknote/change analogy; acronym optional | Accuracy without unnecessary jargon |
 | D14 | Describe multisignature as a safe with multiple keys, e.g. 2-of-3 | Accessible model of shared signing authority |
 | D16 | Standard-library Python SVG chart generation with retained data and tests; separate PNG export | Reproducibility without additional CI dependencies |
-| D47 | Retain broad CPI purchasing power and add reciprocal bread purchasing power (C05B) | Familiar commodity example complements, rather than replaces, the general CPI measure |
 | D18 | Extra technical topics in Part II supplementary slides and Q&A | Keep 40-minute presentation accessible |
 | D32 | One indexed supplementary slide per FAQ, optional separate FAQ handout | Presenter favors prepared visual answers; keep main handout legible and timed presentation unchanged |
 | D33 | Use a pound of white bread as common-good anchor if comparable data are available | Familiar standardized quantity; alternatives milk or gasoline; final selection at M04 |

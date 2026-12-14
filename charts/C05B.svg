@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">How much white bread can one dollar buy?</title>
+  <desc id="chart-description">Pounds per dollar: 8.00 lb in 1947; 0.535 lb in 2025. 93.3% less bread per dollar. 77 annual observations, two separate line segments. Sources: BLS via Census Bureau (1947–1977) and FRED (1980–2025), DS03. No data for 1978–1979; sampling differs across sources; 2025 uses 11 months.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">How much white bread can one dollar buy?</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Pounds per dollar</text>
+  <rect x="820.4487179487179" y="238" width="38.717948717948715" height="564" fill="#edf0f2" />
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">0</text>
+  <line x1="230" x2="1740" y1="689.2" y2="689.2" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="701.2" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">2</text>
+  <line x1="230" x2="1740" y1="576.4" y2="576.4" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="588.4" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">4</text>
+  <line x1="230" x2="1740" y1="463.6" y2="463.6" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="475.6" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">6</text>
+  <line x1="230" x2="1740" y1="350.8" y2="350.8" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="362.8" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">8</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1947</text>
+  <line x1="481.6666666666667" x2="481.6666666666667" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="481.6666666666667" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="868.8461538461538" x2="868.8461538461538" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="868.8461538461538" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1980</text>
+  <line x1="1256.025641025641" x2="1256.025641025641" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1256.025641025641" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2000</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C05B-1-series" points="230.000,350.800 249.359,396.245 268.718,399.143 288.077,407.594 307.436,442.764 326.795,449.500 346.154,458.098 365.513,474.093 384.872,483.356 404.231,486.916 423.590,502.000 442.949,509.772 462.308,515.706 481.667,524.167 501.026,532.144 520.385,535.962 539.744,540.889 559.103,529.536 578.462,532.144 597.821,547.946 617.179,547.946 636.538,550.214 655.897,556.783 675.256,569.901 694.615,576.400 713.974,573.660 733.333,597.652 752.692,638.522 772.051,645.333 791.410,642.227 810.769,643.127" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="C05B-2-series" points="868.846,691.140 888.205,694.606 907.564,696.018 926.923,697.861 946.282,697.797 965.641,700.057 985.000,702.118 1004.359,698.971 1023.718,709.968 1043.077,717.262 1062.436,720.800 1081.795,722.545 1101.154,726.783 1120.513,727.008 1139.872,727.855 1159.231,730.720 1178.590,737.592 1197.949,737.340 1217.308,736.431 1236.667,738.421 1256.026,741.366 1275.385,745.548 1294.744,746.465 1314.103,745.642 1333.462,743.821 1352.821,747.787 1372.179,749.802 1391.538,755.285 1410.897,760.724 1430.256,761.349 1449.615,760.932 1468.974,762.960 1488.333,762.216 1507.692,761.905 1527.051,761.750 1546.410,762.861 1565.769,760.870 1585.128,759.676 1604.487,758.143 1623.846,758.537 1643.205,763.148 1662.564,764.982 1681.923,768.828 1701.282,773.226 1720.641,773.377 1740.000,771.832" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="230.0" cy="350.8" r="9" fill="#21618c" />
+  <circle cx="1740.0" cy="771.8322392414296" r="9" fill="#21618c" />
+  <text x="248" y="320.8" font-size="46" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">8.00 lb</text>
+  <text x="1722" y="743.8322392414296" font-size="46" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold" text-anchor="end">0.535 lb</text>
+  <text x="950" y="348" font-size="52" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">93.3% less bread per dollar</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">White bread is one familiar good, not the general CPI basket.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Sources: BLS via Census Bureau (1947–1977) and FRED (1980–2025), DS03.</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">No data for 1978–1979; sampling differs across sources; 2025 uses 11 months.</text>
+</svg>

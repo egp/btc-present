@@ -145,7 +145,7 @@ def render_notes(chart: LineChart) -> bytes:
             '- The line shows all annual observations on a linear scale with a zero baseline.\n'
             '- CPI is a broad price index, not a particular household budget or a single product.\n'
             '- A decline in purchasing power does not by itself establish the cause of inflation.\n'
-            '- Contrast the reciprocal bread-price and bread-per-dollar charts (C05/C05B), '
+            '- Contrast the reciprocal bread-price and bread-per-dollar charts (C05A/C05B), '
             'which measure a single familiar commodity from 1947.\n'
             f'- {chart.caveat}\n\n{chart.source}\n'
             'https://fred.stlouisfed.org/series/CPIAUCNS\n').encode('utf-8')
@@ -647,9 +647,213 @@ def c04_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C04.svg': render_c04_svg(chart), 'charts/C04-notes.md': render_c04_notes(chart)}
 
 
+@dataclass(frozen=True)
+class BreadPoint:
+    year: int
+    source: str
+    observations: int
+    price_usd_per_pound: Fraction | None
+    pounds_per_usd: Fraction | None
+    purchasing_power_index: Fraction | None
+
+
+@dataclass(frozen=True)
+class BreadChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    y_label: str
+    segments: tuple[tuple[ValuePoint, ...], ...]
+    source: str
+    caveat: str
+
+
+def _validate_bread(points: tuple[BreadPoint, ...]) -> None:
+    if tuple(p.year for p in points) != tuple(range(1947, 2026)):
+        raise ValueError('Unexpected DS03 coverage')
+    for p in points:
+        if p.year in (1978, 1979):
+            expected = ('', 0, None, None, None)
+            actual = (p.source, p.observations, p.price_usd_per_pound,
+                      p.pounds_per_usd, p.purchasing_power_index)
+            if actual != expected:
+                raise ValueError(f'Invalid missing DS03 observation: {p.year}')
+            continue
+        source, count = (('CENSUS_1975_E188', 1) if p.year <= 1970 else
+                         ('CENSUS_1978_801', 1) if p.year <= 1977 else
+                         ('APU0000702111', 11 if p.year == 2025 else 12))
+        values = (p.price_usd_per_pound, p.pounds_per_usd, p.purchasing_power_index)
+        if ((p.source, p.observations) != (source, count)
+                or not all(isinstance(v, Fraction) and v > 0 for v in values)):
+            raise ValueError(f'Invalid DS03 observation: {p.year}')
+        price, power, index = values
+        if price * power != 1 or index != Fraction(25, 2) * power:
+            raise ValueError(f'Inconsistent DS03 reciprocals: {p.year}')
+    if points[0].price_usd_per_pound != Fraction(1, 8):
+        raise ValueError('Unexpected DS03 baseline')
+
+
+def load_bread(raw: bytes) -> tuple[BreadPoint, ...]:
+    """Load all 79 years and retain the two explicit missing observations."""
+    header = ['year', 'source', 'observations', 'price_usd_per_pound',
+              'pounds_per_usd', 'purchasing_power_index']
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 80 or rows[0] != header:
+            raise ValueError('Unexpected DS03 annual CSV schema or count')
+        points = []
+        for year, row in zip(range(1947, 2026), rows[1:]):
+            if len(row) != 6 or row[0] != str(year):
+                raise ValueError(f'Invalid DS03 coverage: {year}')
+            if year in (1978, 1979):
+                if row[1:] != ['', '0', '', '', '']:
+                    raise ValueError(f'Invalid missing DS03 row: {year}')
+                points.append(BreadPoint(year, '', 0, None, None, None))
+                continue
+            if (not re.fullmatch(r'[0-9]+', row[2])
+                    or not all(re.fullmatch(r'[0-9]+(?:/[0-9]+)?', v) for v in row[3:])):
+                raise ValueError(f'Invalid DS03 rational: {year}')
+            points.append(BreadPoint(year, row[1], int(row[2]), *map(Fraction, row[3:])))
+        result = tuple(points)
+        _validate_bread(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS03 annual CSV') from exc
+
+
+def _bread_model(points: tuple[BreadPoint, ...], price: bool) -> BreadChart:
+    _validate_bread(points)
+    field = 'price_usd_per_pound' if price else 'pounds_per_usd'
+    hi = Fraction(5, 2) if price else Fraction(10)
+    segments = tuple(tuple(ValuePoint(p.year, p.observations, getattr(p, field))
+                           for p in points if start <= p.year <= end)
+                     for start, end in ((1947, 1977), (1980, 2025)))
+    if any(not 0 < p.value <= hi for segment in segments for p in segment):
+        raise ValueError('Bread values exceed fixed axis')
+    return BreadChart('C05A' if price else 'C05B',
+                      'How much does a pound of white bread cost?' if price else
+                      'How much white bread can one dollar buy?',
+                      1947, 2025, Fraction(0), hi,
+                      'USD per pound' if price else 'Pounds per dollar', segments,
+                      'Sources: BLS via Census Bureau (1947–1977) and FRED (1980–2025), DS03.',
+                      'No data for 1978–1979; sampling differs across sources; 2025 uses 11 months.')
+
+
+def c05a_model(points: tuple[BreadPoint, ...]) -> BreadChart:
+    return _bread_model(points, True)
+
+
+def c05b_model(points: tuple[BreadPoint, ...]) -> BreadChart:
+    return _bread_model(points, False)
+
+
+def render_bread_svg(chart: BreadChart) -> bytes:
+    price = chart.chart_id == 'C05A'
+    first, last = chart.segments[0][0], chart.segments[-1][-1]
+    first_label = f'${float(first.value):.3f}' if price else f'{float(first.value):.2f} lb'
+    last_label = f'${float(last.value):.3f}' if price else f'{float(last.value):.3f} lb'
+    change = (f'{float(last.value / first.value):.1f} times the price' if price else
+              f'{float(100 * (1 - last.value / first.value)):.1f}% less bread per dollar')
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        f'{chart.y_label}: {first_label} in 1947; {last_label} in 2025. {change}. '
+        f'77 annual observations, two separate line segments. {chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, chart.y_label, 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return Fraction(bottom) - (value-chart.y_min)/(chart.y_max-chart.y_min)*(bottom-top)
+
+    shape('rect', x=float(x(Fraction(3955, 2))), y=top,
+          width=float(x(Fraction(3959, 2))-x(Fraction(3955, 2))),
+          height=bottom-top, fill='#edf0f2')
+    for i in range(6):
+        value = chart.y_max * Fraction(i, 5)
+        yy = float(y(value))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy, stroke='#d5dfe5', stroke_width=2)
+        label = f'${float(value):.2f}' if price else str(int(value))
+        text(left-24, yy+12, label, 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1947, 1960, 1980, 2000, 2025):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 36, text_anchor='middle')
+    for i, segment in enumerate(chart.segments, 1):
+        coords = ' '.join(f'{float(x(p.year)):.3f},{float(y(p.value)):.3f}' for p in segment)
+        shape('polyline', id=f'{chart.chart_id}-{i}-series', points=coords, fill='none',
+              stroke='#21618c', stroke_width=7, stroke_linejoin='round', stroke_linecap='round')
+    for p in (first, last):
+        shape('circle', cx=float(x(p.year)), cy=float(y(p.value)), r=9, fill='#21618c')
+    text(left+18, float(y(first.value))-30, first_label, 46, font_weight='bold')
+    text(right-18, float(y(last.value))-28, last_label, 46, font_weight='bold', text_anchor='end')
+    text(300 if price else 950, 348, change, 52, font_weight='bold')
+    text(90, 912, 'White bread is one familiar good, not the general CPI basket.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_bread_notes(chart: BreadChart) -> bytes:
+    return (f'# {chart.chart_id} — {chart.title}\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: relate prices and purchasing power using a familiar physical quantity.\n'
+            '- In 1947, a pound of white bread cost $0.125 and one dollar bought 8.00 pounds. '
+            'In 2025, a pound cost $1.870 and one dollar bought about 0.535 pounds. '
+            'The price was about 15.0 times the 1947 price; bread purchasing power fell about 93.3%.\n'
+            '- C05A (USD per pound) and C05B (pounds per USD) are exact reciprocal measures. '
+            'Use rational arithmetic before rounding for display; the reciprocal is of the annual mean price.\n'
+            '- Both charts use a linear calendar axis and show 77 annual observations. '
+            'There are no accepted prices for 1978 and 1979; never interpolate across the gap.\n'
+            '- Historical BLS observations are from Census Bureau Historical Statistics 1975, '
+            'series E188, p. 213 (1947–1970), and Statistical Abstract 1978, table 801, p. 497 '
+            '(1971–1977). Modern monthly BLS APU0000702111 (1980–2025) is averaged by calendar year; '
+            '2025 uses 11 months because October is missing. Historical sampling and product definitions '
+            'limit comparability. The series is not a homogeneous index.\n'
+            '- Bread is one good; prices also reflect production costs, supply and demand. '
+            'CPI is the broader price measure (C01/C02); do not attribute the full change to a single cause.\n\n'
+            f'{chart.source}\n'
+            'https://www.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970.html\n'
+            'https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf#page=62\n'
+            'https://fred.stlouisfed.org/series/APU0000702111\n').encode('utf-8')
+
+
+def c05_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS03']
+    raw = (root / 'data/derived/ds03-bread-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS03 chart input SHA-256 mismatch')
+    points = load_bread(raw)
+    outputs = {}
+    for chart in (c05a_model(points), c05b_model(points)):
+        outputs[f'charts/{chart.chart_id}.svg'] = render_bread_svg(chart)
+        outputs[f'charts/{chart.chart_id}-notes.md'] = render_bread_notes(chart)
+    return outputs
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root)
 
 
 def main() -> None:
@@ -663,6 +867,8 @@ def main() -> None:
         print('C02: PASS')
         print('C03: PASS')
         print('C04: PASS')
+        print('C05A: PASS')
+        print('C05B: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name
