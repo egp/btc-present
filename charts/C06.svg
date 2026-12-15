@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Gold price since 1975</title>
+  <desc id="chart-description">50 annual nominal gold prices from $161.43 in 1975 to $2,388.00 in 2024. Logarithmic vertical scale: equal distances represent equal price ratios. Sources: USGS Data Series 140 (1975–2022); MCS 2026 (2023–2024), DS04. Annual estimates, not retail prices; preliminary 2025 data excluded.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Gold price since 1975</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Nominal USD per troy ounce (logarithmic scale)</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$100</text>
+  <line x1="230" x2="1740" y1="687.0595934409546" y2="687.0595934409546" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="699.0595934409546" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$200</text>
+  <line x1="230" x2="1740" y1="535.1166407727767" y2="535.1166407727767" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="547.1166407727767" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$500</text>
+  <line x1="230" x2="1740" y1="420.1762342137311" y2="420.1762342137311" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="432.1762342137311" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$1,000</text>
+  <line x1="230" x2="1740" y1="305.2358276546857" y2="305.2358276546857" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="317.2358276546857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$2,000</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$3,000</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1975</text>
+  <line x1="538.1632653061224" x2="538.1632653061224" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="538.1632653061224" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1985</text>
+  <line x1="846.3265306122449" x2="846.3265306122449" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="846.3265306122449" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1995</text>
+  <line x1="1154.4897959183672" x2="1154.4897959183672" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1154.4897959183672" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2005</text>
+  <line x1="1462.6530612244899" x2="1462.6530612244899" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1462.6530612244899" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2015</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2024</text>
+  <polyline id="C06-series" points="230.000,722.590 260.816,764.538 291.633,736.583 322.449,692.570 353.265,615.668 384.082,501.400 414.898,548.824 445.714,582.224 476.531,562.846 507.347,589.222 538.163,610.550 568.980,586.388 599.796,542.234 630.612,556.858 661.429,579.506 692.245,578.163 723.061,587.799 753.878,596.528 784.694,589.222 815.510,578.163 846.327,578.163 877.143,576.831 907.959,602.614 938.776,622.514 969.592,631.305 1000.408,631.121 1031.224,635.977 1062.041,613.834 1092.857,587.799 1123.673,567.796 1154.490,554.523 1185.306,503.092 1216.122,479.362 1246.939,442.507 1277.755,424.623 1308.571,386.039 1339.388,344.972 1370.204,334.804 1401.020,362.589 1431.837,380.669 1462.653,395.098 1493.469,382.714 1524.286,381.893 1555.102,380.263 1585.918,364.791 1616.735,325.223 1647.551,322.625 1678.367,322.625 1709.184,309.860 1740.000,275.834" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="230.0" cy="722.5897075544079" r="9" fill="#21618c" />
+  <circle cx="1740.0" cy="275.8337456166122" r="9" fill="#21618c" />
+  <text x="230" y="211" font-size="38" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">1975: $161.43</text>
+  <text x="1740" y="211" font-size="38" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold" text-anchor="end">2024: $2,388.00</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Equal vertical distances represent equal price ratios (for example, doubling).</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Sources: USGS Data Series 140 (1975–2022); MCS 2026 (2023–2024), DS04.</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Annual estimates, not retail prices; preliminary 2025 data excluded.</text>
+</svg>

@@ -4,6 +4,7 @@ import csv
 import hashlib
 import io
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
@@ -851,9 +852,173 @@ def c05_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return outputs
 
 
+@dataclass(frozen=True)
+class GoldPoint:
+    year: int
+    source: str
+    usd_per_troy_ounce: Fraction
+    pounds_per_troy_ounce: Fraction | None
+    purchasing_power_index: Fraction | None
+
+
+def _validate_gold(points: tuple[GoldPoint, ...]) -> None:
+    if tuple(p.year for p in points) != tuple(range(1975, 2025)):
+        raise ValueError('Unexpected DS04 coverage')
+    baseline = points[0].pounds_per_troy_ounce
+    if not isinstance(baseline, Fraction) or baseline <= 0:
+        raise ValueError('Invalid DS04 bread baseline')
+    for p in points:
+        source = 'USGS_DS140' if p.year <= 2022 else 'USGS_MCS2026'
+        if (p.source != source or not isinstance(p.usd_per_troy_ounce, Fraction)
+                or p.usd_per_troy_ounce <= 0):
+            raise ValueError(f'Invalid DS04 price or source: {p.year}')
+        if p.year in (1978, 1979):
+            if p.pounds_per_troy_ounce is not None or p.purchasing_power_index is not None:
+                raise ValueError(f'Unexpected DS04 bread observation: {p.year}')
+        elif (not isinstance(p.pounds_per_troy_ounce, Fraction)
+                or p.pounds_per_troy_ounce <= 0
+                or not isinstance(p.purchasing_power_index, Fraction)
+                or p.purchasing_power_index != 100 * p.pounds_per_troy_ounce / baseline):
+            raise ValueError(f'Invalid DS04 bread index: {p.year}')
+
+
+def load_gold(raw: bytes) -> tuple[GoldPoint, ...]:
+    """Load exact DS04 annual prices; retain missing bread comparisons only."""
+    header = ['year', 'source', 'usd_per_troy_ounce', 'pounds_per_troy_ounce',
+              'purchasing_power_index']
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 51 or rows[0] != header:
+            raise ValueError('Unexpected DS04 annual CSV schema or count')
+        points = []
+        for year, row in zip(range(1975, 2025), rows[1:]):
+            if len(row) != 5 or row[0] != str(year):
+                raise ValueError(f'Invalid DS04 coverage: {year}')
+            values = row[2:]
+            if year in (1978, 1979):
+                if values[1:] != ['', '']:
+                    raise ValueError(f'Invalid DS04 bread gap: {year}')
+                values = values[:1]
+            if not all(re.fullmatch(r'[0-9]+(?:/[0-9]+)?', v) for v in values):
+                raise ValueError(f'Invalid DS04 rational: {year}')
+            exact = list(map(Fraction, values))
+            if len(exact) == 1:
+                exact += [None, None]
+            points.append(GoldPoint(year, row[1], *exact))
+        result = tuple(points)
+        _validate_gold(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS04 annual CSV') from exc
+
+
+def c06_model(points: tuple[GoldPoint, ...]) -> BasketChart:
+    """Build the complete nominal price series; no bread-gap filtering."""
+    _validate_gold(points)
+    lo, hi = Fraction(100), Fraction(3000)
+    if any(not lo <= p.usd_per_troy_ounce <= hi for p in points):
+        raise ValueError('Gold prices exceed fixed logarithmic axis')
+    return BasketChart('C06', 'Gold price since 1975', 1975, 2024, lo, hi,
+                       'Nominal USD per troy ounce (logarithmic scale)',
+                       tuple(ValuePoint(p.year, 1, p.usd_per_troy_ounce) for p in points),
+                       'Sources: USGS Data Series 140 (1975–2022); MCS 2026 (2023–2024), DS04.',
+                       'Annual estimates, not retail prices; preliminary 2025 data excluded.')
+
+
+def render_c06_svg(chart: BasketChart) -> bytes:
+    """Map positive exact prices to logarithmic display geometry."""
+    first, last = chart.points[0], chart.points[-1]
+    first_label, last_label = (f'${float(p.value):,.2f}' for p in (first, last))
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        f'50 annual nominal gold prices from {first_label} in 1975 to {last_label} in 2024. '
+        'Logarithmic vertical scale: equal distances represent equal price ratios. '
+        f'{chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, chart.y_label, 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return bottom - math.log(float(value / chart.y_min)) / math.log(float(chart.y_max / chart.y_min)) * (bottom-top)
+
+    for value in (100, 200, 500, 1000, 2000, 3000):
+        yy = y(Fraction(value))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy, stroke='#d5dfe5', stroke_width=2)
+        text(left-24, yy+12, f'${value:,}', 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1975, 1985, 1995, 2005, 2015, 2024):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 36, text_anchor='middle')
+    coords = ' '.join(f'{float(x(p.year)):.3f},{y(p.value):.3f}' for p in chart.points)
+    shape('polyline', id='C06-series', points=coords, fill='none', stroke='#21618c',
+          stroke_width=7, stroke_linejoin='round', stroke_linecap='round')
+    for p in (first, last):
+        shape('circle', cx=float(x(p.year)), cy=y(p.value), r=9, fill='#21618c')
+    text(left, 211, f'{first.year}: {first_label}', 38, font_weight='bold')
+    text(right, 211, f'{last.year}: {last_label}', 38, font_weight='bold', text_anchor='end')
+    text(90, 912, 'Equal vertical distances represent equal price ratios (for example, doubling).', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c06_notes(chart: BasketChart) -> bytes:
+    first, last = chart.points[0], chart.points[-1]
+    return (f'# {chart.chart_id} — Gold price since 1975\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: distinguish the nominal dollar price of gold from its purchasing power.\n'
+            f'- Annual price estimates range from ${float(first.value):,.2f} in 1975 '
+            f'to ${float(last.value):,.2f} in 2024 at the endpoints (about '
+            f'{float(last.value / first.value):.1f} times the starting price). '
+            'The intervening series includes substantial declines; it is not a promise of returns.\n'
+            '- The logarithmic axis shows equal price ratios as equal vertical distances. '
+            'For example, $100 to $200 occupies the same distance as $1,000 to $2,000. '
+            'Zero cannot be shown on a logarithmic scale.\n'
+            '- The series begins in 1975, the first full calendar year after the removal of '
+            'US restrictions on private gold ownership. All 50 annual prices are retained, '
+            'including 1978 and 1979; only the bread comparison is missing those years.\n'
+            '- USGS Data Series 140 covers 1975–2022: nominal unit-value estimates '
+            'converted from USD per metric ton to USD per troy ounce with exact rational arithmetic. '
+            'Mineral Commodity Summaries 2026 supplies the 2023 and 2024 annual prices. '
+            'Preliminary 2025 data are excluded. One troy ounce is 31.1034768 grams.\n'
+            '- These are annual estimates, not retail transaction prices; premiums, spreads, '
+            'storage costs and taxes are not included. Gold prices are not a consumer price index. '
+            'C07 compares purchasing power in bread over the common observation period.\n\n'
+            f'{chart.source}\n'
+            'https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140\n'
+            'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf\n').encode('utf-8')
+
+
+def c06_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS04']
+    raw = (root / 'data/derived/ds04-gold-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS04 chart input SHA-256 mismatch')
+    chart = c06_model(load_gold(raw))
+    return {'charts/C06.svg': render_c06_svg(chart), 'charts/C06-notes.md': render_c06_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root)
 
 
 def main() -> None:
@@ -869,6 +1034,7 @@ def main() -> None:
         print('C04: PASS')
         print('C05A: PASS')
         print('C05B: PASS')
+        print('C06: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

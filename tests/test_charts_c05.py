@@ -157,7 +157,9 @@ class BreadChartTests(unittest.TestCase):
             self.assertEqual(outputs[f'charts/{chart.chart_id}.svg'], charts.render_bread_svg(chart))
             self.assertEqual(outputs[f'charts/{chart.chart_id}-notes.md'], charts.render_bread_notes(chart))
         prior = charts.c01_outputs(ROOT) | charts.c02_outputs(ROOT) | charts.c03_outputs(ROOT) | charts.c04_outputs(ROOT)
-        self.assertEqual(charts.chart_outputs(ROOT), prior | outputs)
+        all_outputs = charts.chart_outputs(ROOT)
+        for name, content in (prior | outputs).items():
+            self.assertEqual(all_outputs[name], content)
         charts.check_outputs(ROOT, prior | outputs)
 
     def test_BB_C05_009_reject_corrupt_source(self):
