@@ -1383,9 +1383,210 @@ def c08_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C08.svg': render_c08_svg(chart), 'charts/C08-notes.md': render_c08_notes(chart)}
 
 
+@dataclass(frozen=True)
+class ThreeAssetPoint:
+    year: int
+    usd_index: Fraction
+    gold_index: Fraction
+    btc_index: Fraction
+
+
+@dataclass(frozen=True)
+class ThreeAssetChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    points: tuple[ThreeAssetPoint, ...]
+    source: str
+    caveat: str
+
+
+def _validate_common(points: tuple[ThreeAssetPoint, ...]) -> None:
+    if tuple(p.year for p in points) != tuple(range(2011, 2025)):
+        raise ValueError('Unexpected DS05 common comparison coverage')
+    for p in points:
+        values = (p.usd_index, p.gold_index, p.btc_index)
+        if not all(isinstance(v, Fraction) and v > 0 for v in values):
+            raise ValueError(f'Invalid comparison index: {p.year}')
+        if p.year == 2011 and values != (Fraction(100),) * 3:
+            raise ValueError('Invalid 2011 comparison baseline')
+
+
+def load_common_comparison(raw: bytes) -> tuple[ThreeAssetPoint, ...]:
+    """Load the frozen exact common-period indices."""
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 15 or rows[0] != ['year', 'usd_index', 'gold_index', 'btc_index']:
+            raise ValueError('Unexpected DS05 common comparison schema or count')
+        points = []
+        for year, row in zip(range(2011, 2025), rows[1:]):
+            if len(row) != 4 or row[0] != str(year):
+                raise ValueError(f'Invalid comparison year: {year}')
+            if not all(re.fullmatch(r'[0-9]+(?:/[0-9]+)?', v) for v in row[1:]):
+                raise ValueError(f'Invalid comparison rational: {year}')
+            points.append(ThreeAssetPoint(year, *map(Fraction, row[1:])))
+        result = tuple(points)
+        _validate_common(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS05 common comparison CSV') from exc
+
+
+def c09_model(bread: tuple[BreadPoint, ...], gold: tuple[GoldPoint, ...],
+              btc: tuple[BitcoinPoint, ...], common: tuple[ThreeAssetPoint, ...]) -> ThreeAssetChart:
+    """Recalculate every common index from the exact annual source prices."""
+    _validate_bread(bread)
+    _validate_gold(gold)
+    _validate_bitcoin(btc)
+    _validate_common(common)
+    b = {p.year: p for p in bread}
+    g = {p.year: p for p in gold}
+    t = {p.year: p for p in btc}
+    lo, hi = Fraction(10), Fraction(10**6)
+    for p in common:
+        year = p.year
+        price = b[year].price_usd_per_pound
+        gold_price = g[year].usd_per_troy_ounce
+        btc_price = t[year].usd_per_btc
+        if (g[year].pounds_per_troy_ounce != gold_price / price
+                or t[year].pounds_per_btc != btc_price / price):
+            raise ValueError(f'Inconsistent bread purchasing power: {year}')
+        usd = 100 * b[2011].price_usd_per_pound / price
+        expected = (usd, usd * gold_price / g[2011].usd_per_troy_ounce,
+                    usd * btc_price / t[2011].usd_per_btc)
+        if (p.usd_index, p.gold_index, p.btc_index) != expected:
+            raise ValueError(f'Inconsistent common comparison index: {year}')
+        if not all(lo <= value <= hi for value in expected):
+            raise ValueError(f'C09 values exceed fixed logarithmic axis: {year}')
+    return ThreeAssetChart('C09', 'Bread purchasing power: dollar, gold and Bitcoin',
+                           2011, 2024, lo, hi, common,
+                           'Sources: BLS, USGS, Coin Metrics (DS03–05); Coin Metrics CC BY-NC 4.0.',
+                           'Annual price ratios; one commodity, not CPI. Preliminary 2025 gold excluded.')
+
+
+def render_c09_svg(chart: ThreeAssetChart) -> bytes:
+    last = chart.points[-1]
+    labels = (f'{float(last.usd_index):.1f}', f'{float(last.gold_index):.1f}',
+              f'{float(last.btc_index):,.0f}')
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Fourteen annual observations per asset, 2011–2024, each normalized to 100 in 2011. '
+        'Shared logarithmic scale. Dollar solid, gold dashed, Bitcoin dot-dash. '
+        f'2024 indices: dollar {labels[0]}, gold {labels[1]}, Bitcoin {labels[2]}. '
+        f'{chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, 'Purchasing-power index (2011 = 100; logarithmic scale)', 38)
+    styles = (('usd', 'Dollar', '#21618c', ''), ('gold', 'Gold', '#94651a', '20 12'),
+              ('btc', 'Bitcoin', '#9b431d', '24 10 5 10'))
+    text(90, 211, '2024:', 36, font_weight='bold')
+    for (field, name, color, dash), label, start in zip(styles, labels, (250, 750, 1220)):
+        attrs = {'stroke_dasharray': dash} if dash else {}
+        shape('line', x1=start, x2=start+85, y1=198, y2=198, stroke=color, stroke_width=7, **attrs)
+        text(start+105, 211, f'{name}: {label}', 36, font_weight='bold')
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return bottom - math.log(float(value / chart.y_min)) / math.log(float(chart.y_max / chart.y_min)) * (bottom-top)
+
+    for value in (10, 100, 1000, 10000, 100000, 1000000):
+        yy = y(Fraction(value))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy,
+              stroke='#718493' if value == 100 else '#d5dfe5', stroke_width=3 if value == 100 else 2)
+        text(left-24, yy+12, f'{value:,}', 32, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (2011, 2014, 2017, 2020, 2024):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 36, text_anchor='middle')
+    for field, _, color, dash in styles:
+        coords = ' '.join(f'{float(x(p.year)):.3f},{y(getattr(p, field+"_index")):.3f}' for p in chart.points)
+        attrs = {'stroke_dasharray': dash} if dash else {}
+        shape('polyline', id=f'C09-{field}', points=coords, fill='none', stroke=color,
+              stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+        shape('circle', cx=float(x(last.year)), cy=y(getattr(last, field+'_index')), r=8, fill=color)
+    text(90, 912, '100 = starting purchasing power; equal vertical distances mean equal ratios.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c09_notes(chart: ThreeAssetChart) -> bytes:
+    last = chart.points[-1]
+    return (f'# {chart.chart_id} — Bread purchasing power: dollar, gold and Bitcoin\n\n'
+            'Placement: Part I, I.7. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: compare changes in the amount of white bread purchasable with one dollar, '
+            'one troy ounce of gold and one bitcoin. Set each asset’s own 2011 purchasing power '
+            'to 100; equal baseline indices do not mean equal starting amounts of bread.\n'
+            f'- In 2024 the dollar index is {float(last.usd_index):.2f}, gold '
+            f'{float(last.gold_index):.2f}, and Bitcoin {float(last.btc_index):,.2f}. '
+            f'The dollar buys {float(last.usd_index):.1f}% as much bread as at the baseline; '
+            f'gold buys {float(last.gold_index / 100):.2f} times as much and Bitcoin '
+            f'{float(last.btc_index / 100):,.0f} times as much. These are historical endpoint '
+            'comparisons, not a forecast. Bitcoin also experienced large declines and early thin markets.\n'
+            '- The common logarithmic axis uses equal vertical distances for equal ratios. '
+            'The dollar and gold lines are compressed by Bitcoin’s much larger range; use C07 '
+            'for more detail about those two assets (different 1975 baseline and period).\n'
+            '- USD index = 100 × 2011 bread price / annual bread price. Gold and BTC indices '
+            'multiply that index by the corresponding annual asset price / its 2011 price. '
+            'Join by year, independently verify retained common indices, and use exact rational arithmetic '
+            'until display. Ratios of annual mean prices are not averages of daily purchasing power.\n'
+            '- 14 matched annual observations from 2011 through 2024. Exclude 2010 partial Bitcoin '
+            'coverage and the separate 2009 cost quotation. Exclude 2025 because preliminary gold '
+            'data are not accepted into DS04.\n'
+            '- White bread is one commodity, not a general CPI basket. Outcomes depend on the '
+            'selected period, baseline and commodity; annual averages obscure within-year volatility. '
+            'USGS unit-value estimates are not retail prices. Trading fees, spreads, storage costs '
+            'and taxes are not included.\n\n'
+            'Sources and rights:\n\n'
+            '- BLS white bread prices via FRED, DS03: https://fred.stlouisfed.org/series/APU0000702111\n'
+            '- USGS DS04 Data Series 140: https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140\n'
+            '- USGS Mineral Commodity Summaries 2026: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf\n'
+            '- Coin Metrics Community API, PriceUSD, DS05: https://coinmetrics.io/\n'
+            '- Coin Metrics data licensed CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/\n'
+            '- Modifications: annual means of daily Bitcoin prices, annual bread price ratios, '
+            'common-period normalization to 2011 = 100 and chart visualization.\n').encode('utf-8')
+
+
+def c09_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    manifest = json.loads((root / 'data/MANIFEST.json').read_text())
+    ds = manifest['DS05']
+    names = tuple('data/derived/' + name for name in (
+        'ds03-bread-annual.csv', 'ds04-gold-annual.csv',
+        'ds05-bitcoin-annual.csv', 'ds05-common-comparison.csv'))
+    bread, gold, btc, common = ((root / name).read_bytes() for name in names)
+    hashes = [hashlib.sha256(raw).hexdigest() for raw in (bread, gold, btc, common)]
+    if (hashes[:2] != [manifest['DS03']['derived_sha256'], manifest['DS04']['derived_sha256']]
+            or hashes[:2] != [ds['bread_sha256'], ds['gold_sha256']]
+            or hashes[2:] != [next(o['sha256'] for o in ds['outputs'] if o['path'] == name)
+                              for name in names[2:]]):
+        raise ValueError('C09 chart input SHA-256 mismatch')
+    chart = c09_model(load_bread(bread), load_gold(gold), load_bitcoin(btc), load_common_comparison(common))
+    return {'charts/C09.svg': render_c09_svg(chart), 'charts/C09-notes.md': render_c09_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root)
 
 
 def main() -> None:
@@ -1404,6 +1605,7 @@ def main() -> None:
         print('C06: PASS')
         print('C07: PASS')
         print('C08: PASS')
+        print('C09: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

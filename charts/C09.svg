@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Bread purchasing power: dollar, gold and Bitcoin</title>
+  <desc id="chart-description">Fourteen annual observations per asset, 2011–2024, each normalized to 100 in 2011. Shared logarithmic scale. Dollar solid, gold dashed, Bitcoin dot-dash. 2024 indices: dollar 73.3, gold 111.2, Bitcoin 857,413. Sources: BLS, USGS, Coin Metrics (DS03–05); Coin Metrics CC BY-NC 4.0. Annual price ratios; one commodity, not CPI. Preliminary 2025 gold excluded.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Bread purchasing power: dollar, gold and Bitcoin</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Purchasing-power index (2011 = 100; logarithmic scale)</text>
+  <text x="90" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">2024:</text>
+  <line x1="250" x2="335" y1="198" y2="198" stroke="#21618c" stroke-width="7" />
+  <text x="355" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Dollar: 73.3</text>
+  <line x1="750" x2="835" y1="198" y2="198" stroke="#94651a" stroke-width="7" stroke-dasharray="20 12" />
+  <text x="855" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Gold: 111.2</text>
+  <line x1="1220" x2="1305" y1="198" y2="198" stroke="#9b431d" stroke-width="7" stroke-dasharray="24 10 5 10" />
+  <text x="1325" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Bitcoin: 857,413</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10</text>
+  <line x1="230" x2="1740" y1="689.2" y2="689.2" stroke="#718493" stroke-width="3" />
+  <text x="206" y="701.2" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">100</text>
+  <line x1="230" x2="1740" y1="576.4" y2="576.4" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="588.4" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">1,000</text>
+  <line x1="230" x2="1740" y1="463.6" y2="463.6" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="475.6" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10,000</text>
+  <line x1="230" x2="1740" y1="350.79999999999995" y2="350.79999999999995" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="362.79999999999995" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">100,000</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">1,000,000</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2011</text>
+  <line x1="578.4615384615385" x2="578.4615384615385" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="578.4615384615385" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2014</text>
+  <line x1="926.9230769230769" x2="926.9230769230769" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="926.9230769230769" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2017</text>
+  <line x1="1275.3846153846155" x2="1275.3846153846155" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1275.3846153846155" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2024</text>
+  <polyline id="C09-usd" points="230.000,689.200 346.154,688.276 462.308,687.894 578.462,687.705 694.615,689.076 810.769,686.645 926.923,685.244 1043.077,683.501 1159.231,683.943 1275.385,689.437 1391.538,691.806 1507.692,697.180 1623.846,704.147 1740.000,704.404" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="1740.0" cy="704.4043593804763" r="8" fill="#21618c" />
+  <polyline id="C09-gold" points="230.000,689.200 346.154,685.272 462.308,693.099 578.462,698.251 694.615,703.884 810.769,697.795 926.923,696.151 1043.077,693.926 1159.231,689.798 1275.385,683.602 1391.538,685.204 1507.692,690.578 1623.846,693.774 1740.000,683.979" fill="none" stroke="#94651a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="20 12" />
+  <circle cx="1740.0" cy="683.9791143044903" r="8" fill="#94651a" />
+  <polyline id="C09-btc" points="230.000,689.200 346.154,669.411 462.308,515.902 578.462,465.611 694.615,499.054 810.769,460.693 926.923,363.755 1043.077,331.024 1159.231,332.480 1275.385,317.796 1391.538,249.094 1507.692,279.962 1623.846,285.783 1740.000,245.536" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="24 10 5 10" />
+  <circle cx="1740.0" cy="245.5361643196212" r="8" fill="#9b431d" />
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">100 = starting purchasing power; equal vertical distances mean equal ratios.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Sources: BLS, USGS, Coin Metrics (DS03–05); Coin Metrics CC BY-NC 4.0.</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Annual price ratios; one commodity, not CPI. Preliminary 2025 gold excluded.</text>
+</svg>
