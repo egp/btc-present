@@ -39,7 +39,7 @@
 
 | D43 | Develop speaker notes concurrently with each main and supplementary slide | Presenter-directed paired deliverables; keep notes synchronized and preserve timed budgets |
 | D44 | Add U.S. Debt Clock to supplementary resources | Independent changing estimates; official OMB data remain DS08 source |
-| D45 | Implement a pre-presentation DS09 refresh script | Dated institutional holdings become stale; retain provenance and review before publication |
+| D45 | Implement a pre-presentation DS09 refresh script (superseded by D54) | Dated institutional holdings become stale; retain provenance and review before publication |
 
 | D46 | Audience-facing root README with six presentation resource links | Keep development documentation separate; publish only approved audience materials |
 | D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; deployment and public HTTPS content verification (see D49) |
@@ -49,6 +49,8 @@
 | D47 | Retain broad CPI purchasing power and pair bread price (C05A) with its reciprocal (C05B) | Presenter requested reciprocal charts and C05A identifier; familiar commodity complements broad CPI measure |
 
 | D51 | Use logarithmic vertical axis for C14 nominal federal debt | Presenter approved; percentage growth rates are more apparent over the full historical period |
+
+| D54 | Withdraw DS09 and C17 from the presentation | Presenter excludes material with unresolved provenance or redistribution concerns. Supersedes D45. D52 and D53 development retained only in the local archive. |
 
 ## Proposed implementation decisions — pending review
 

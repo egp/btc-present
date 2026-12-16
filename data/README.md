@@ -119,27 +119,6 @@ python3 scripts/transform_debt.py --check
 
 The independent [U.S. Debt Clock](https://www.usdebtclock.org/) is a supplementary link, not a source for DS08.
 
-## DS09 — Identified institutional Bitcoin holdings
+## DS09 — Withdrawn
 
-Source snapshots dated 2026-12-14: [Godric Bitcoin treasuries](https://godric.io/bitcoin-treasuries) and [CoinBucha spot ETF holdings](https://coinbucha.com/data). Source files, output files and SHA-256 fingerprints are recorded in the manifest. Godric original JSON has no final LF; CI03 permits only its exact audited digest so the raw bytes are not rewritten. Godric permits reuse of its published data with credit and links, including the source citation and original sources (see [terms](https://godric.io/terms) and [reuse guidance](https://godric.io/data#reuse)); its price fields credit Kraken and are not used in the ranking. CoinBucha permits reuse of its own work with attribution, observation dates and original-source links; third-party terms continue to apply (see [data rights](https://coinbucha.com/data) and [terms](https://coinbucha.com/methodology)). Recheck rights before publication of each new snapshot; omit ineligible material rather than seek permission.
-
-The initial candidate covers 38 distinct tracked institutions, not global ownership. Keep counted companies, funds and governments; omit custody-only balances and unverified third-party address attributions. Reconcile fund tickers by latest provider-reported observation date; matching-date conflicting amounts are rejected. Exact satoshis and rational percentages use the DS06 theoretical maximum of 2,099,999,997,690,000 satoshis. Do not infer beneficial ownership or voting power. The provider's exclusions, mixed reporting dates, lower bounds and observations older than 30 days are disclosed. Some excluded names may be covered by the other source. Parent/subsidiary or cross-entity overlap cannot be completely ruled out. Do not infer an audited aggregate or comprehensive ranking. Generated chart and speaker notes share one snapshot.
-
-### Controlled pre-presentation refresh
-
-Run within 24 hours before Part I, from the repository root:
-
-```sh
-python3 scripts/refresh_holdings.py --refresh
-```
-
-The command downloads both approved endpoints without credentials, validates data, and creates a content-addressed local candidate directory in `data/holdings-local/`. Inspect its `manifest.json`, `report.json`, `chart.csv` and `speaker-notes.md`. The manifest records UTC acquisition time and hashes; observation dates can be substantially earlier. Check terms, omissions, stale observations and overlaps, and confirm that the chart and notes convey the limitations. A failed download or invalid source leaves the selected snapshot unchanged. The refresh requires the Strategy, IBIT, GBTC and FBTC reference keys to detect major source regressions. If coverage changes legitimately, review the adapter and its tests rather than bypass the gate.
-
-Select the reviewed candidate using its printed SHA-256 identifier:
-
-```sh
-python3 scripts/refresh_holdings.py --accept SNAPSHOT_SHA256
-python3 scripts/refresh_holdings.py --check
-```
-
-Replace `SNAPSHOT_SHA256` with the actual printed identifier. Acceptance atomically updates a local selection pointer and preserves prior directories. It does not update Google Slides, commit or publish data. Use the selected chart and notes together when updating Part I and supplementary materials, retaining attribution and the date. Local refresh directories are Git-ignored; any publication requires separate reviewed changes. The original regression fixtures remain unchanged and `--check` needs no network. Live refresh verified on Zephyr on 2026-12-14.
+Excluded from the presentation under D54 because source eligibility remains unresolved.

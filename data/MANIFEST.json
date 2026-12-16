@@ -313,43 +313,5 @@
     "derived_sha256": "700391f57a4345e680b8d86ec2fe1fd6593f83ba8730dbf21374af4bb7bf3611",
     "rights": "US government public-domain data; attribute OMB and BLS/FRED.",
     "method": "Extract original workbook via standard-library ZIP/XML; retain independently rounded amounts (component tolerance $1 million) and GDP ratios at published one-decimal precision. Join fiscal-year-end monthly CPI; retain TQ; no annual growth for 1945, TQ or 1977 (15 months from previous fiscal year). Exact rational arithmetic."
-  },
-  "DS09": {
-    "as_of": "2026-12-14",
-    "status": "candidate; scoped ranking; presenter review before publication",
-    "sources": {
-      "Godric": {
-        "path": "data/raw/ds09-godric.json",
-        "sha256": "ca0bec65403fc7e8d4add3459793ffbf1bcfdf4ab4eb005b1fd831c71a61bf15",
-        "download_url": "https://godric.io/bitcoin-treasuries.json",
-        "source_url": "https://godric.io/bitcoin-treasuries",
-        "rights_url": "https://godric.io/terms"
-      },
-      "CoinBucha": {
-        "path": "data/raw/ds09-coinbucha-etf.json",
-        "sha256": "1545ae82f99c6cbc5048391435804fba04c37604c4471a4d8ada880b2ded287d",
-        "download_url": "https://coinbucha.com/etf-history.json",
-        "source_url": "https://coinbucha.com/data",
-        "rights_url": "https://coinbucha.com/methodology"
-      }
-    },
-    "outputs": {
-      "report.json": {
-        "path": "data/derived/ds09-report.json",
-        "sha256": "f39e7e86a329ae6bf635da2dd15184293bbc59e1899ac470270dd3e82d1327d0"
-      },
-      "chart.csv": {
-        "path": "data/derived/ds09-chart.csv",
-        "sha256": "8ee31abf88bdf8421434c1d5aa35c1449f59407ce2d5f91423a5a797e5a4f011"
-      },
-      "speaker-notes.md": {
-        "path": "data/derived/ds09-speaker-notes.md",
-        "sha256": "7f11baae67aeceb782748e465db61392601b2d150e1fc5db043f59ae046417b9"
-      }
-    },
-    "population_count": 38,
-    "max_satoshis": 2099999997690000,
-    "rights": "Godric public data file reuse with page citation and original-source credit; CoinBucha own work with attribution, dates and underlying source links. Original source terms remain applicable. Godric price fields credit Kraken and are not used. Recheck terms before refresh publication.",
-    "method": "Exact satoshis; deduplicate fund tickers by latest reported date; reject conflicting same-date holdings; exclude uncounted/custody balances; rank sample only; flag observations older than 30 days; retain raw input, reporting dates and source links. Local refresh snapshots are separate from frozen regression fixtures."
   }
 }

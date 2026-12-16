@@ -16,12 +16,6 @@ Provider API documentation: https://github.com/coinmetrics/product-docs/blob/mas
 
 This notice applies to Coin Metrics source observations retained in data/raw/ds05-bitcoin-daily.csv and to portions of derived tables, charts and presentations subject to that license. Preserve attribution, the license link and applicable notices; indicate modifications, including annual aggregation, reciprocal exchange-rate conversion and purchasing-power calculations. Do not use licensed material for commercial purposes or imply provider endorsement. No additional restrictions are imposed on the rights granted by that license. Derived files: data/derived/ds05-bitcoin-annual.csv and data/derived/ds05-common-comparison.csv.
 
-## DS09 — Institutional Bitcoin holdings
-
-Godric: https://godric.io/bitcoin-treasuries (source data and dated citation retained in data/raw/ds09-godric.json). Public unsold files may be reused with attribution, the page link and original-source credit under https://godric.io/terms and https://godric.io/data#reuse. Credit SEC filings, Godric's Bitcoin node, fund issuers and Kraken (price fields; not used in the ranking) as applicable. Godric figures are retained unchanged; our ranking, exclusions and percentages are separately calculated, not Godric's published ranking.
-
-CoinBucha (coinbucha.com): https://coinbucha.com/data and https://coinbucha.com/methodology. Its own work is reusable with attribution, the observation date and original-source links. Source-specific rights remain with their owners. The retained ETF history contains original source URLs and dates. Recheck applicable terms before republishing refreshed material; do not infer permission for unrelated datasets.
-
 ## Government data and other third-party material
 
 Public-domain observations remain public domain; no noncommercial restriction is imposed on them by this notice. See data/MANIFEST.json and data/README.md for source-specific rights and attribution. Other third-party materials retain their applicable rights and licenses. Bibliographic links do not grant rights to reproduce linked works.
