@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">US money supply: M1 and M2</title>
+  <desc id="chart-description">Annual nominal M1 and M2 in trillions of US dollars, 1959–2025. M1 has two disconnected segments because of its May 2020 definition change. M2 is continuous. In 2025 M1 is 18.75 trillion and M2 is 21.94 trillion. Source: Federal Reserve via FRED (M1SL, M2SL), DS07. May 2020 M1 definition change; annual M1 omitted for 2020.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">US money supply: M1 and M2</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Trillions of US dollars (nominal)</text>
+  <rect x="1614.1666666666667" y="238" width="22.87878787878788" height="564" fill="#edf0f2" />
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$0</text>
+  <line x1="230" x2="1740" y1="689.2" y2="689.2" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="701.2" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$5</text>
+  <line x1="230" x2="1740" y1="576.4" y2="576.4" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="588.4" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$10</text>
+  <line x1="230" x2="1740" y1="463.6" y2="463.6" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="475.6" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$15</text>
+  <line x1="230" x2="1740" y1="350.8" y2="350.8" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="362.8" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$20</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$25</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1959</text>
+  <line x1="481.6666666666667" x2="481.6666666666667" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="481.6666666666667" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1970</text>
+  <line x1="710.4545454545455" x2="710.4545454545455" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="710.4545454545455" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1980</text>
+  <line x1="939.2424242424242" x2="939.2424242424242" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="939.2424242424242" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1990</text>
+  <line x1="1168.030303030303" x2="1168.030303030303" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1168.030303030303" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2000</text>
+  <line x1="1396.8181818181818" x2="1396.8181818181818" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1396.8181818181818" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2010</text>
+  <line x1="1625.6060606060605" x2="1625.6060606060605" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1625.6060606060605" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C12-m1-old" points="230.000,798.832 252.879,798.835 275.758,798.773 298.636,798.695 321.515,798.594 344.394,798.464 367.273,798.313 390.152,798.143 413.030,797.991 435.909,797.712 458.788,797.457 481.667,797.283 504.545,796.966 527.424,796.608 550.303,796.218 573.182,795.928 596.061,795.653 618.939,795.295 641.818,794.783 664.697,794.191 687.576,793.595 710.455,793.073 733.333,792.413 756.212,791.781 779.091,790.649 801.970,789.848 824.848,788.758 847.727,786.969 870.606,785.225 893.485,784.521 916.364,784.355 939.242,783.714 962.121,782.621 985.000,780.210 1007.879,777.671 1030.758,776.164 1053.636,776.214 1076.515,777.030 1099.394,777.856 1122.273,777.621 1145.152,777.132 1168.030,777.101 1190.909,776.276 1213.788,775.003 1236.667,773.257 1259.545,771.666 1282.424,771.044 1305.303,770.976 1328.182,771.024 1351.061,769.632 1373.939,765.044 1396.818,762.685 1419.697,756.522 1442.576,749.566 1465.455,744.207 1488.333,738.144 1511.212,733.401 1534.091,728.215 1556.970,721.925 1579.848,718.370 1602.727,714.636" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <polyline id="C12-m1-new" points="1648.485,364.580 1671.364,341.385 1694.242,383.924 1717.121,393.661 1740.000,379.077" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <polyline id="C12-m2" points="230.000,795.383 252.879,795.135 275.758,794.672 298.636,794.102 321.515,793.436 344.394,792.765 367.273,792.018 390.152,791.366 413.030,790.638 435.909,789.698 458.788,788.944 481.667,788.431 504.545,786.785 527.424,784.896 550.303,783.236 573.182,782.135 596.061,780.263 618.939,777.487 641.818,774.450 664.697,772.170 687.576,769.837 710.455,767.254 733.333,764.115 756.212,760.695 779.091,755.651 801.970,751.940 824.848,747.483 847.727,743.055 870.606,739.231 893.485,735.873 916.364,733.100 939.242,729.306 962.121,726.602 985.000,725.193 1007.879,724.399 1030.758,723.415 1053.636,721.785 1076.515,717.875 1099.394,713.435 1122.273,707.100 1145.152,700.070 1168.030,693.891 1190.909,684.487 1213.788,675.706 1236.667,666.910 1259.545,660.462 1282.424,654.432 1305.303,646.677 1328.182,637.128 1351.061,625.938 1373.939,611.745 1396.818,606.955 1419.697,592.585 1442.576,574.732 1465.455,559.426 1488.333,544.490 1511.212,529.601 1534.091,511.151 1556.970,494.699 1579.848,482.966 1602.727,466.674 1625.606,402.764 1648.485,338.479 1671.364,314.964 1694.242,331.609 1717.121,325.784 1740.000,307.111" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="230" x2="315" y1="198" y2="198" stroke="#9b431d" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="335" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">M1 (2025): $18.75T</text>
+  <line x1="870" x2="955" y1="198" y2="198" stroke="#21618c" stroke-width="7" />
+  <text x="975" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">M2 (2025): $21.94T</text>
+  <text x="290" y="328" font-size="44" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">May 2020: M1 definition changed</text>
+  <text x="290" y="388" font-size="36" font-family="Arial, sans-serif" fill="#172b3a">Savings deposits moved into M1;</text>
+  <text x="290" y="438" font-size="36" font-family="Arial, sans-serif" fill="#172b3a">already included in M2.</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Annual averages of seasonally adjusted monthly values; 2025 uses 12 months.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Source: Federal Reserve via FRED (M1SL, M2SL), DS07.</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">May 2020 M1 definition change; annual M1 omitted for 2020.</text>
+</svg>

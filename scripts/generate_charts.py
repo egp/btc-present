@@ -1992,9 +1992,199 @@ def c11_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C11.svg': render_c11_svg(chart), 'charts/C11-notes.md': render_c11_notes(chart)}
 
 
+@dataclass(frozen=True)
+class MoneyPoint:
+    year: int
+    m1_definition: str
+    m1_billions: Fraction | None
+    m2_billions: Fraction
+
+
+@dataclass(frozen=True)
+class MoneyChartPoint:
+    year: int
+    m1_trillions: Fraction | None
+    m2_trillions: Fraction
+
+
+@dataclass(frozen=True)
+class MoneyChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    points: tuple[MoneyChartPoint, ...]
+    source: str
+    caveat: str
+
+
+def _validate_money(points: tuple[MoneyPoint, ...]) -> None:
+    if tuple(p.year for p in points) != tuple(range(1959, 2026)):
+        raise ValueError('Unexpected DS07 annual coverage')
+    for p in points:
+        definition = 'old' if p.year < 2020 else 'new' if p.year > 2020 else 'transition'
+        if (p.m1_definition != definition or not isinstance(p.m2_billions, Fraction)
+                or p.m2_billions <= 0):
+            raise ValueError(f'Invalid DS07 monetary aggregate: {p.year}')
+        if p.year == 2020:
+            if p.m1_billions is not None:
+                raise ValueError('M1 transition year must be missing')
+        elif (not isinstance(p.m1_billions, Fraction)
+                or not 0 < p.m1_billions <= p.m2_billions):
+            raise ValueError(f'Invalid DS07 M1 observation: {p.year}')
+
+
+def load_money(raw: bytes) -> tuple[MoneyPoint, ...]:
+    """Read the nominal aggregate fields of the frozen DS07 annual CSV."""
+    header = ['year', 'm1_definition', 'm1_billions', 'm1_index', 'm1_growth_pct',
+              'm2_billions', 'm2_index', 'm2_growth_pct', 'matched_months',
+              'matched_m2_billions', 'matched_m2_index', 'cpi', 'cpi_index',
+              'real_m2_billions_1959', 'real_m2_index', 'matched_m2_growth_pct',
+              'cpi_growth_pct']
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 68 or rows[0] != header:
+            raise ValueError('Unexpected DS07 CSV schema or count')
+        points = []
+        for year, row in zip(range(1959, 2026), rows[1:]):
+            if len(row) != len(header) or row[0] != str(year):
+                raise ValueError(f'Invalid DS07 coverage: {year}')
+            if (year == 2020 and row[2:5] != ['', '', '']):
+                raise ValueError('M1 transition fields must be missing')
+            values = (row[5],) if year == 2020 else (row[2], row[5])
+            if not all(re.fullmatch(r'[0-9]+(?:/[0-9]+)?', v) for v in values):
+                raise ValueError(f'Invalid DS07 nominal rational: {year}')
+            points.append(MoneyPoint(year, row[1], Fraction(row[2]) if row[2] else None,
+                                     Fraction(row[5])))
+        result = tuple(points)
+        _validate_money(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS07 annual CSV') from exc
+
+
+def c12_model(points: tuple[MoneyPoint, ...]) -> MoneyChart:
+    _validate_money(points)
+    if any(p.m2_billions > 25_000 for p in points):
+        raise ValueError('Monetary aggregates exceed fixed axis')
+    return MoneyChart('C12', 'US money supply: M1 and M2', 1959, 2025,
+                      Fraction(0), Fraction(25),
+                      tuple(MoneyChartPoint(p.year, None if p.m1_billions is None else
+                                            p.m1_billions / 1000, p.m2_billions / 1000)
+                            for p in points),
+                      'Source: Federal Reserve via FRED (M1SL, M2SL), DS07.',
+                      'May 2020 M1 definition change; annual M1 omitted for 2020.')
+
+
+def render_c12_svg(chart: MoneyChart) -> bytes:
+    last = chart.points[-1]
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Annual nominal M1 and M2 in trillions of US dollars, 1959–2025. '
+        'M1 has two disconnected segments because of its May 2020 definition change. '
+        'M2 is continuous. In 2025 M1 is 18.75 trillion and M2 is 21.94 trillion. '
+        f'{chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, 'Trillions of US dollars (nominal)', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return Fraction(bottom) - (value-chart.y_min)/(chart.y_max-chart.y_min)*(bottom-top)
+
+    # Shade only the omitted annual observation; M2 remains continuous.
+    shape('rect', x=float(x(Fraction(4039, 2))), y=top,
+          width=float(x(Fraction(4041, 2))-x(Fraction(4039, 2))),
+          height=bottom-top, fill='#edf0f2')
+    for value in range(0, 26, 5):
+        yy = float(y(Fraction(value)))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy, stroke='#d5dfe5', stroke_width=2)
+        text(left-24, yy+12, f'${value}', 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1959, 1970, 1980, 1990, 2000, 2010, 2020, 2025):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 34, text_anchor='middle')
+    for ident, points, field, color in (
+            ('C12-m1-old', chart.points[:61], 'm1_trillions', '#9b431d'),
+            ('C12-m1-new', chart.points[62:], 'm1_trillions', '#9b431d'),
+            ('C12-m2', chart.points, 'm2_trillions', '#21618c')):
+        coords = ' '.join(f'{float(x(p.year)):.3f},{float(y(getattr(p, field))):.3f}'
+                          for p in points)
+        attrs = {'stroke_dasharray': '18 12'} if field == 'm1_trillions' else {}
+        shape('polyline', id=ident, points=coords, fill='none', stroke=color,
+              stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+    for field, name, color, xpos in (('m1_trillions', 'M1', '#9b431d', 230),
+                                      ('m2_trillions', 'M2', '#21618c', 870)):
+        attrs = {'stroke_dasharray': '18 12'} if name == 'M1' else {}
+        shape('line', x1=xpos, x2=xpos+85, y1=198, y2=198, stroke=color, stroke_width=7, **attrs)
+        text(xpos+105, 211, f'{name} (2025): ${float(getattr(last, field)):.2f}T', 36, font_weight='bold')
+    text(290, 328, 'May 2020: M1 definition changed', 44, font_weight='bold')
+    text(290, 388, 'Savings deposits moved into M1;', 36)
+    text(290, 438, 'already included in M2.', 36)
+    text(90, 912, 'Annual averages of seasonally adjusted monthly values; 2025 uses 12 months.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c12_notes(chart: MoneyChart) -> bytes:
+    last = chart.points[-1]
+    return (f'# {chart.chart_id} — US money supply: M1 and M2\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: illustrate changes in the measured quantity of US money. '
+            'M1 is a narrower measure of money available for transactions; M2 includes M1 '
+            'and additional deposit and retail money-market balances. The two measures overlap; '
+            'do not add them together.\n'
+            '- In May 2020 the Federal Reserve changed the definition of M1 to include savings '
+            'deposits, which were already included in M2. The reclassification is not itself '
+            'new money creation. M1 uses two separate segments (1959–2019 and 2021–2025); '
+            'the transition year 2020 is omitted from the M1 annual series. M2 retains all 67 years.\n'
+            '- Each annual mean uses 12 months of seasonally adjusted M1SL or M2SL observations '
+            'where the definition is consistent. Convert billions to trillions by dividing by '
+            '1,000 using exact rational arithmetic until rendering. Both 2025 monetary aggregates '
+            'use all 12 months; the CPI-matched series is a different measure for C13.\n'
+            f'- In 2025 M1 averaged ${float(last.m1_trillions):.2f} trillion and M2 '
+            f'${float(last.m2_trillions):.2f} trillion. The dashed M1 segments and solid M2 line '
+            'share a zero-based linear scale.\n'
+            '- These are nominal aggregates, not inflation-adjusted purchasing power, '
+            'physical currency alone or federal debt. Changes in M2 and consumer prices '
+            'need not be proportional; do not infer causation from this chart.\n\n'
+            f'{chart.source}\n'
+            'https://fred.stlouisfed.org/series/M1SL\n'
+            'https://fred.stlouisfed.org/series/M2SL\n').encode('utf-8')
+
+
+def c12_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS07']
+    raw = (root / 'data/derived/ds07-money-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS07 chart input SHA-256 mismatch')
+    chart = c12_model(load_money(raw))
+    return {'charts/C12.svg': render_c12_svg(chart), 'charts/C12-notes.md': render_c12_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root)
 
 
 def main() -> None:
@@ -2016,6 +2206,7 @@ def main() -> None:
         print('C09: PASS')
         print('C10: PASS')
         print('C11: PASS')
+        print('C12: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

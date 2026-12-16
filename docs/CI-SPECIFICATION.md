@@ -128,3 +128,7 @@ Unittest discovery verifies DS06 source integrity, all 33 positive-subsidy eras 
 ## M05/C11 chart regression tests
 
 Unittest discovery verifies DS06 source integrity, exact incremental and cumulative issuance, halving boundaries, scheduled issuance ceiling, piecewise linear cumulative geometry, independent vertical axes, shared horizontal axes, 2009–2050 display range, unlabeled nominal 2027 reference marker, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts. C11 is preferred for presentation; C10 remains supplementary (D50).
+
+## M05/C12 chart regression tests
+
+Unittest discovery verifies DS07 source integrity, exact rational conversion from billions to trillions of nominal US dollars, complete M2 annual coverage from 1959 through 2025, separate M1 definition segments covering 1959–2019 and 2021–2025, omission of the 2020 M1 transition observation, common linear vertical geometry, distinguishable series, explicit definition-break annotation, Federal Reserve and FRED attribution, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.
