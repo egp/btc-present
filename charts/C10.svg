@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Bitcoin block subsidy: the halving schedule</title>
+  <desc id="chart-description">Scheduled new bitcoin per block, starting at 50 BTC, halved every 210,000 blocks with integer satoshi truncation. There are 33 positive-subsidy eras. The last positive subsidy is 1 satoshi; zero starts at block 6,930,000 and continues indefinitely. The bottom calendar axis is approximate, anchored at 2009-01-03 with 144 blocks per day, not actual historical dates. Display ends at 2050-01-01; the full schedule remains in the model. Source: Bitcoin mainnet consensus rules; independently calculated (DS06). Tiny positive subsidies fall below linear display resolution; fees are separate.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Bitcoin block subsidy: the halving schedule</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">New bitcoin per block (BTC)</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">0</text>
+  <line x1="230" x2="1740" y1="689.2" y2="689.2" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="701.2" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10</text>
+  <line x1="230" x2="1740" y1="576.4" y2="576.4" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="588.4" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">20</text>
+  <line x1="230" x2="1740" y1="463.6" y2="463.6" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="475.6" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">30</text>
+  <line x1="230" x2="1740" y1="350.8" y2="350.8" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="362.8" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">40</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">50</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <text x="1740" y="154" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">Block height (millions)</text>
+  <line x1="230" x2="1740" y1="238" y2="238" stroke="#172b3a" stroke-width="3" />
+  <g id="C10-height-axis">
+    <line x1="230.000" x2="230.000" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="230.000" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">0</text>
+    <line x1="405.084" x2="405.084" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="405.084" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">0.25</text>
+    <line x1="580.167" x2="580.167" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="580.167" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">0.5</text>
+    <line x1="755.251" x2="755.251" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="755.251" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">0.75</text>
+    <line x1="930.335" x2="930.335" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="930.335" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1</text>
+    <line x1="1105.418" x2="1105.418" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="1105.418" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1.25</text>
+    <line x1="1280.502" x2="1280.502" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="1280.502" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1.5</text>
+    <line x1="1455.586" x2="1455.586" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="1455.586" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1.75</text>
+    <line x1="1630.669" x2="1630.669" y1="226" y2="238" stroke="#172b3a" stroke-width="3" />
+    <text x="1630.669" y="214" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2</text>
+  </g>
+  <g id="C10-calendar-axis">
+    <title>Approximate calendar year (10 min/block)</title>
+    <line x1="230.000" x2="230.000" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="230.000" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2009</text>
+    <line x1="450.757" x2="450.757" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="450.757" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2015</text>
+    <line x1="634.905" x2="634.905" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="634.905" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+    <line x1="819.155" x2="819.155" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="819.155" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+    <line x1="1003.304" x2="1003.304" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="1003.304" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2030</text>
+    <line x1="1187.453" x2="1187.453" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="1187.453" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2035</text>
+    <line x1="1371.602" x2="1371.602" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="1371.602" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2040</text>
+    <line x1="1555.851" x2="1555.851" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="1555.851" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2045</text>
+    <line x1="1740.000" x2="1740.000" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+    <text x="1740.000" y="856" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2050</text>
+  </g>
+  <polyline id="C10-series" points="230.000,238.000 377.070,238.000 377.070,520.000 524.141,520.000 524.141,661.000 671.211,661.000 671.211,731.500 818.281,731.500 818.281,766.750 965.351,766.750 965.351,784.375 1112.422,784.375 1112.422,793.188 1259.492,793.188 1259.492,797.594 1406.562,797.594 1406.562,799.797 1553.633,799.797 1553.633,800.898 1700.703,800.898 1700.703,801.449 1740.000,801.449" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="985" y="900" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">Approximate calendar year (10 min/block)</text>
+  <rect x="645" y="270" width="1080" height="270" fill="#ffffff" />
+  <text x="665" y="325" font-size="46" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Halves every 210,000 blocks</text>
+  <text x="665" y="385" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">50 → 25 → 12.5 → 6.25 → 3.125 BTC</text>
+  <text x="665" y="470" font-size="35" font-family="Arial, sans-serif" fill="#172b3a">Final 1 satoshi; zero from block 6,930,000</text>
+  <text x="665" y="522" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">(around 2140; outside the displayed range)</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Source: Bitcoin mainnet consensus rules; independently calculated (DS06).</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Tiny positive subsidies fall below linear display resolution; fees are separate.</text>
+</svg>

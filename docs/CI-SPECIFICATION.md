@@ -120,3 +120,7 @@ Unittest discovery verifies the DS05 fingerprint, exact rational conversion to s
 ## M05/C09 chart regression tests
 
 Unittest discovery verifies DS03, DS04 and DS05 source integrity, exact rational purchasing-power calculations, common 2011 baseline, 14 matched annual observations per asset through 2024, cross-source consistency, shared logarithmic geometry, distinguishable line styles, Coin Metrics attribution and licensing disclosures, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.
+
+## M05/C10 chart regression tests
+
+Unittest discovery verifies DS06 source integrity, all 33 positive-subsidy eras and the permanent zero-subsidy era, exact integer satoshi arithmetic, halving boundaries, step-function geometry, the approved 2009–2050 display range, upper block-height axis, lower approximate calendar-year axis, removal of the overlapping 2010 label, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts. The complete subsidy model remains intact independently of the displayed range.

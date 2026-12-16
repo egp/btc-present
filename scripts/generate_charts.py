@@ -9,6 +9,7 @@ import math
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import date
 from fractions import Fraction
 from pathlib import Path
 
@@ -1584,9 +1585,225 @@ def c09_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C09.svg': render_c09_svg(chart), 'charts/C09-notes.md': render_c09_notes(chart)}
 
 
+@dataclass(frozen=True)
+class IssuanceEra:
+    era: int
+    start_height: int
+    end_height: int | None
+    subsidy_sats: int
+    era_subsidy_sats: int
+    cumulative_subsidy_sats: int
+    cumulative_excluding_genesis_sats: int
+    nominal_elapsed_days_at_start: Fraction
+
+
+@dataclass(frozen=True)
+class SubsidyStepPoint:
+    height: int
+    subsidy_btc: Fraction
+
+
+@dataclass(frozen=True)
+class SubsidyChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    eras: tuple[IssuanceEra, ...]
+    points: tuple[SubsidyStepPoint, ...]
+    source: str
+    caveat: str
+
+
+ISSUANCE_INTERVAL = 210_000
+ISSUANCE_INITIAL = 5_000_000_000
+
+
+def _validate_issuance(eras: tuple[IssuanceEra, ...]) -> None:
+    if len(eras) != 34:
+        raise ValueError('Unexpected DS06 era count')
+    total = 0
+    for i, era in enumerate(eras):
+        start = i * ISSUANCE_INTERVAL
+        subsidy = ISSUANCE_INITIAL >> i
+        era_total = subsidy * ISSUANCE_INTERVAL
+        total += era_total
+        expected = IssuanceEra(i, start, start + ISSUANCE_INTERVAL - 1 if i < 33 else None,
+                               subsidy, era_total, total, total - ISSUANCE_INITIAL,
+                               Fraction(start, 144))
+        integers = (era.era, era.start_height, era.subsidy_sats, era.era_subsidy_sats,
+                    era.cumulative_subsidy_sats, era.cumulative_excluding_genesis_sats)
+        if (any(type(v) is not int for v in integers)
+                or (era.end_height is not None and type(era.end_height) is not int)
+                or not isinstance(era.nominal_elapsed_days_at_start, Fraction)
+                or era != expected):
+            raise ValueError(f'Inconsistent DS06 era: {i}')
+
+
+def load_issuance(raw: bytes) -> tuple[IssuanceEra, ...]:
+    """Load and independently validate the complete frozen issuance schedule."""
+    header = ['era', 'start_height', 'end_height', 'subsidy_sats', 'era_subsidy_sats',
+              'cumulative_subsidy_sats', 'cumulative_excluding_genesis_sats',
+              'nominal_elapsed_days_at_start']
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 35 or rows[0] != header:
+            raise ValueError('Unexpected DS06 CSV schema or count')
+        eras = []
+        for i, row in enumerate(rows[1:]):
+            if len(row) != 8 or (row[2] == '') != (i == 33):
+                raise ValueError(f'Invalid DS06 coverage: {i}')
+            fields = row[:2] + (row[2:3] if i < 33 else []) + row[3:7]
+            if (not all(re.fullmatch(r'[0-9]+', v) for v in fields)
+                    or not re.fullmatch(r'[0-9]+(?:/[0-9]+)?', row[7])):
+                raise ValueError(f'Invalid DS06 integer or rational: {i}')
+            eras.append(IssuanceEra(int(row[0]), int(row[1]), int(row[2]) if row[2] else None,
+                                    *map(int, row[3:7]), Fraction(row[7])))
+        result = tuple(eras)
+        _validate_issuance(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS06 CSV') from exc
+
+
+def c10_model(eras: tuple[IssuanceEra, ...]) -> SubsidyChart:
+    """Exact horizontal steps with vertical transitions at halving boundaries."""
+    _validate_issuance(eras)
+    points = tuple(SubsidyStepPoint(height, Fraction(era.subsidy_sats, 100_000_000))
+                   for era in eras
+                   for height in (era.start_height, era.start_height + ISSUANCE_INTERVAL))
+    return SubsidyChart('C10', 'Bitcoin block subsidy: the halving schedule',
+                        0, 7_140_000, Fraction(0), Fraction(50), eras, points,
+                        'Source: Bitcoin mainnet consensus rules; independently calculated (DS06).',
+                        'Tiny positive subsidies fall below linear display resolution; fees are separate.')
+
+
+def render_c10_svg(chart: SubsidyChart) -> bytes:
+    """Render the 2009–2050 window of the complete exact-height subsidy schedule."""
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Scheduled new bitcoin per block, starting at 50 BTC, halved every 210,000 blocks '
+        'with integer satoshi truncation. There are 33 positive-subsidy eras. '
+        'The last positive subsidy is 1 satoshi; zero starts at block 6,930,000 and continues '
+        f'indefinitely. The bottom calendar axis is approximate, anchored at 2009-01-03 '
+        f'with 144 blocks per day, not actual historical dates. Display ends at 2050-01-01; the full schedule remains in the model. {chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, 'New bitcoin per block (BTC)', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    origin = date(2009, 1, 3)
+    display_end = (date(2050, 1, 1) - origin).days * 144
+
+    def x(height):
+        return Fraction(left) + Fraction(height, display_end)*(right-left)
+
+    def y(value):
+        return Fraction(bottom) - (value-chart.y_min)/(chart.y_max-chart.y_min)*(bottom-top)
+
+    for value in range(0, 51, 10):
+        yy = float(y(Fraction(value)))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy, stroke='#d5dfe5', stroke_width=2)
+        text(left-24, yy+12, str(value), 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    # Exact heights on top; nominal dates below. Both axes use the same map.
+    text(right, 154, 'Block height (millions)', 34, text_anchor='end')
+    shape('line', x1=left, x2=right, y1=top, y2=top, stroke='#172b3a', stroke_width=3)
+    heights = ET.SubElement(root, 'g', id='C10-height-axis')
+    for height in range(0, display_end + 1, 250_000):
+        xx = f'{float(x(height)):.3f}'
+        ET.SubElement(heights, 'line', {'x1': xx, 'x2': xx, 'y1': str(top-12),
+                                        'y2': str(top), 'stroke': '#172b3a', 'stroke-width': '3'})
+        ET.SubElement(heights, 'text', {'x': xx, 'y': str(top-24), 'font-size': '34',
+                                        'font-family': 'Arial, sans-serif', 'fill': '#172b3a',
+                                        'text-anchor': 'middle'}).text = f'{height / 1_000_000:g}'
+    calendar_label = 'Approximate calendar year (10 min/block)'
+    axis = ET.SubElement(root, 'g', id='C10-calendar-axis')
+    ET.SubElement(axis, 'title').text = calendar_label
+    for year in (2009, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050):
+        height = 0 if year == 2009 else (date(year, 1, 1) - origin).days * 144
+        xx = f'{float(x(height)):.3f}'
+        ET.SubElement(axis, 'line', {'x1': xx, 'x2': xx, 'y1': str(bottom),
+                                     'y2': str(bottom+12), 'stroke': '#172b3a', 'stroke-width': '3'})
+        ET.SubElement(axis, 'text', {'x': xx, 'y': str(bottom+54), 'font-size': '34',
+                                     'font-family': 'Arial, sans-serif', 'fill': '#172b3a',
+                                     'text-anchor': 'middle'}).text = str(year)
+    # Clip the displayed data at the requested endpoint, not the exact model.
+    visible = tuple(p for p in chart.points if p.height <= display_end)
+    if visible[-1].height != display_end:
+        visible += (SubsidyStepPoint(display_end, visible[-1].subsidy_btc),)
+    coords = ' '.join(f'{float(x(p.height)):.3f},{float(y(p.subsidy_btc)):.3f}' for p in visible)
+    shape('polyline', id='C10-series', points=coords, fill='none', stroke='#21618c',
+          stroke_width=7, stroke_linejoin='round', stroke_linecap='round')
+    text(985, 900, calendar_label, 36, text_anchor='middle')
+    shape('rect', x=645, y=270, width=1080, height=270, fill='#ffffff')
+    text(665, 325, 'Halves every 210,000 blocks', 46, font_weight='bold')
+    text(665, 385, '50 → 25 → 12.5 → 6.25 → 3.125 BTC', 38)
+    text(665, 470, 'Final 1 satoshi; zero from block 6,930,000', 35)
+    text(665, 522, '(around 2140; outside the displayed range)', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c10_notes(chart: SubsidyChart) -> bytes:
+    return (f'# {chart.chart_id} — Bitcoin block subsidy\n\n'
+            'Placement: Part II, II.3. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: explain the difference between newly issued bitcoin (block subsidy) '
+            'and transaction fees paid from existing bitcoin. A miner may claim up to the '
+            'scheduled subsidy plus transaction fees. Fees do not create new bitcoin.\n'
+            '- Starting subsidy: 50 BTC per block. The subsidy is halved every 210,000 blocks '
+            'with integer satoshi truncation. The first reductions are to 25, 12.5, 6.25 and '
+            '3.125 BTC. Use integer satoshis and exact rational arithmetic until rendering.\n'
+            '- There are 33 positive-subsidy eras. At block 6,929,999 the scheduled subsidy '
+            'is still 1 satoshi; from block 6,930,000 it is zero indefinitely under current '
+            'consensus rules. The display ends at the nominal start of 2050, well before the open-ended '
+            'zero-subsidy era; the model retains all 34 eras. Zero subsidy does not end block production.\n'
+            '- The linear scale emphasizes the early halvings. Very small positive subsidies '
+            'appear indistinguishable from zero at chart resolution; the exact values are retained '
+            'in DS06 and the model. The first zero subsidy is outside the plotted range. '
+            'The step changes at the starting height of each new era, not gradually.\n'
+            '- Block height is authoritative. At the target ten-minute average block interval, '
+            '210,000 blocks take approximately 4 years. The lower axis uses the genesis date '
+            '2009-01-03 and a nominal 144 blocks per day. These are not actual historical dates '
+            'or predictions of future halving dates. The first zero subsidy falls around 2140 '
+            'on this nominal calendar scale. Actual calendar dates vary. The upper axis retains exact block heights. The first labeled year is 2009, followed by five-year ticks from 2015.\n'
+            '- This is the maximum scheduled subsidy, not circulating supply, actual claimed '
+            'rewards or spendable balances. The genesis block subsidy is unspendable. '
+            'C11 illustrates cumulative scheduled issuance and its limit.\n\n'
+            f'{chart.source}\n'
+            'https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp\n'
+            'https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp\n'
+            'https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki (BIP 42)\n').encode('utf-8')
+
+
+def c10_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS06']
+    raw = (root / 'data/derived/ds06-issuance-eras.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS06 chart input SHA-256 mismatch')
+    chart = c10_model(load_issuance(raw))
+    return {'charts/C10.svg': render_c10_svg(chart), 'charts/C10-notes.md': render_c10_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root)
 
 
 def main() -> None:
@@ -1606,6 +1823,7 @@ def main() -> None:
         print('C07: PASS')
         print('C08: PASS')
         print('C09: PASS')
+        print('C10: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name
