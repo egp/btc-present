@@ -1801,9 +1801,200 @@ def c10_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C10.svg': render_c10_svg(chart), 'charts/C10-notes.md': render_c10_notes(chart)}
 
 
+@dataclass(frozen=True)
+class CumulativePoint:
+    height: int
+    cumulative_sats: int
+
+
+@dataclass(frozen=True)
+class CumulativeChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    display_end: int
+    eras: tuple[IssuanceEra, ...]
+    points: tuple[CumulativePoint, ...]
+    source: str
+    caveat: str
+
+
+def c11_cumulative_sats(eras: tuple[IssuanceEra, ...], height: int) -> int:
+    """Maximum scheduled subsidy of blocks strictly before height (includes genesis)."""
+    _validate_issuance(eras)
+    if type(height) is not int or height < 0:
+        raise ValueError('Block height must be a nonnegative integer')
+    return sum(era.subsidy_sats * max(0, min(ISSUANCE_INTERVAL, height-era.start_height))
+               for era in eras)
+
+
+def c11_model(eras: tuple[IssuanceEra, ...]) -> CumulativeChart:
+    _validate_issuance(eras)
+    points = tuple(CumulativePoint(height, c11_cumulative_sats(eras, height))
+                   for height in range(0, 7_140_001, ISSUANCE_INTERVAL))
+    return CumulativeChart('C11', 'Bitcoin issuance: new coins and total issued',
+                           0, 7_140_000, Fraction(0), Fraction(22_000_000),
+                           (date(2050, 1, 1)-date(2009, 1, 3)).days * 144, eras, points,
+                           'Source: Bitcoin mainnet consensus rules (DS06). Scheduled maximum issuance, including genesis.',
+                           'Not circulating supply; fees excluded. Calendar dates are nominal estimates, not actual halving dates.')
+
+
+def render_c11_svg(chart: CumulativeChart) -> bytes:
+    """Shared height axis; independent linear subsidy and cumulative scales."""
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Solid blue steps show the scheduled new BTC per block (left scale). Dashed brown '
+        'line shows cumulative maximum scheduled issuance, in millions of BTC (right scale). '
+        'Each halving decreases the slope of cumulative issuance. Cumulative values count '
+        'subsidies of blocks strictly before the indicated height. The connecting lines '
+        'represent per-block accumulation at chart resolution. The unlabeled vertical guide marks '
+        'the nominal start of 2027, not a protocol event. Upper block height is exact; '
+        'lower years assume 144 blocks per day from 2009-01-03 through 2050-01-01. '
+        f'{chart.source} {chart.caveat}')
+    blue, brown, ink = '#21618c', '#9b431d', '#172b3a'
+    left, right, top, bottom = 230, 1690, 238, 802
+    end = chart.display_end
+
+    def shape(tag, parent=root, **attrs):
+        return ET.SubElement(parent, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, color=ink, parent=root, **attrs):
+        shape('text', parent, x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill=color, **attrs).text = value
+
+    def x(height):
+        return Fraction(left) + Fraction(height, end)*(right-left)
+
+    def y(value, maximum):
+        return Fraction(bottom)-Fraction(value)/maximum*(bottom-top)
+
+    def cumulative_y(sats):
+        return y(Fraction(sats, 100_000_000), chart.y_max)
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 88, chart.title, 58, font_weight='bold')
+    shape('line', x1=90, x2=165, y1=143, y2=143, stroke=blue, stroke_width=7)
+    text(185, 155, 'New BTC per block (left)', 36, blue, font_weight='bold')
+    shape('line', x1=950, x2=1025, y1=143, y2=143, stroke=brown, stroke_width=7,
+          stroke_dasharray='18 12')
+    text(1045, 155, 'Cumulative BTC (right, millions)', 36, brown, font_weight='bold')
+    text((left+right)//2, 191, 'Block height (millions)', 30, text_anchor='middle')
+    subsidy_axis = ET.SubElement(root, 'g', id='C11-subsidy-axis')
+    for value in range(0, 51, 10):
+        yy = float(y(value, 50))
+        shape('line', subsidy_axis, x1=left, x2=right, y1=yy, y2=yy,
+              stroke='#d5dfe5', stroke_width=2)
+        text(left-24, yy+12, str(value), 36, blue, subsidy_axis, text_anchor='end')
+    cumulative_axis = ET.SubElement(root, 'g', id='C11-cumulative-axis')
+    for value in (0, 5, 10, 15, 20):
+        yy = float(cumulative_y(value*1_000_000*100_000_000))
+        shape('line', cumulative_axis, x1=right, x2=right+12, y1=yy, y2=yy,
+              stroke=brown, stroke_width=3)
+        text(right+24, yy+12, str(value), 36, brown, cumulative_axis)
+    for a, b, c, d, color in ((left, top, left, bottom, blue), (right, top, right, bottom, brown),
+                               (left, bottom, right, bottom, ink), (left, top, right, top, ink)):
+        shape('line', x1=a, y1=b, x2=c, y2=d, stroke=color, stroke_width=3)
+    heights = ET.SubElement(root, 'g', id='C11-height-axis')
+    for height in range(0, end+1, 250_000):
+        xx = f'{float(x(height)):.3f}'
+        shape('line', heights, x1=xx, x2=xx, y1=top-10, y2=top, stroke=ink, stroke_width=3)
+        text(xx, top-15, f'{height/1_000_000:g}', 30, parent=heights, text_anchor='middle')
+    years = ET.SubElement(root, 'g', id='C11-calendar-axis')
+    calendar_label = 'Approximate calendar year (10 min/block)'
+    ET.SubElement(years, 'title').text = calendar_label
+    for year in (2009, 2015, 2020, 2025, 2030, 2035, 2040, 2045, 2050):
+        height = 0 if year == 2009 else (date(year, 1, 1)-date(2009, 1, 3)).days*144
+        xx = f'{float(x(height)):.3f}'
+        shape('line', years, x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke=ink, stroke_width=3)
+        text(xx, bottom+54, str(year), 34, parent=years, text_anchor='middle')
+    steps = tuple(SubsidyStepPoint(h, Fraction(era.subsidy_sats, 100_000_000))
+                  for era in chart.eras if era.start_height < end
+                  for h in (era.start_height, min(end, era.start_height+ISSUANCE_INTERVAL)))
+    visible = tuple(p for p in chart.points if p.height <= end)
+    if visible[-1].height != end:
+        visible += (CumulativePoint(end, c11_cumulative_sats(chart.eras, end)),)
+    reference_height = (date(2027, 1, 1)-date(2009, 1, 3)).days*144
+    reference_x = f'{float(x(reference_height)):.3f}'
+    shape('line', id='C11-reference-2027', x1=reference_x, x2=reference_x,
+          y1=top, y2=bottom, stroke='#64748b', stroke_width=3, stroke_dasharray='8 8')
+    cap_y = float(cumulative_y(chart.points[-1].cumulative_sats))
+    shape('line', id='C11-cap', x1=left, x2=right, y1=cap_y, y2=cap_y, stroke=brown,
+          stroke_width=2, stroke_dasharray='5 9', stroke_opacity='.65')
+    shape('polyline', id='C10-series',
+          points=' '.join(f'{float(x(p.height)):.3f},{float(y(p.subsidy_btc, 50)):.3f}' for p in steps),
+          fill='none', stroke=blue, stroke_width=7, stroke_linejoin='round')
+    shape('polyline', id='C11-series',
+          points=' '.join(f'{float(x(p.height)):.3f},{float(cumulative_y(p.cumulative_sats)):.3f}'
+                          for p in visible),
+          fill='none', stroke=brown, stroke_width=7, stroke_dasharray='18 12', stroke_linejoin='round')
+    total = visible[-1].cumulative_sats
+    text(right-15, float(cumulative_y(total))+55,
+         f'2050: {float(Fraction(total, 100_000_000*1_000_000)):.2f} million BTC',
+         34, brown, text_anchor='end', font_weight='bold')
+    text(420, cap_y+38, '21 million limit (rounded)', 30, brown)
+    text((left+right)//2, 910, calendar_label, 36, text_anchor='middle')
+    text(90, 961, chart.source, 31)
+    text(90, 1010, chart.caveat, 31)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c11_notes(chart: CumulativeChart) -> bytes:
+    total = c11_cumulative_sats(chart.eras, chart.display_end)
+    return (f'# {chart.chart_id} — Bitcoin issuance: new coins and total issued\n\n'
+            'Placement: Part II, II.3. Chart interpretation draft, not a timed slide.\n\n'
+            '- Preferred presentation view: combined incremental and cumulative issuance. '
+            'C10 remains available as the separately approved subsidy-only chart.\n'
+            '- Solid blue steps use the left axis, new BTC per block. Dashed brown line uses '
+            'the right axis, total scheduled issuance in millions of BTC. Each halving reduces '
+            'the slope of the cumulative curve: fewer new bitcoin are added per block. '
+            'The crossing of the curves has no physical meaning because the scales differ.\n'
+            '- The cumulative amount at height h counts the maximum scheduled subsidy for '
+            'blocks strictly before h, including the genesis block for h greater than zero. '
+            'Thus height zero has zero accumulated subsidy; at height one it is 50 BTC. '
+            'Each era contributes its integer satoshi subsidy times the number of completed '
+            'blocks in that era. Use exact integer and rational arithmetic until rendering. '
+            'The piecewise linear line represents discrete per-block increments at chart resolution.\n'
+            f'- The nominal start of 2050 corresponds to height {chart.display_end:,} '
+            f'and approximately {float(Fraction(total, 100_000_000)):,.0f} BTC of scheduled issuance. '
+            'The exact cap under current consensus rules is 20,999,999.9769 BTC, including '
+            'the unspendable 50 BTC genesis subsidy, or 20,999,949.9769 BTC excluding genesis. '
+            'The guide marks the exact scheduled cap; 21 million is its rounded description. '
+            'The full model retains all 33 paying eras and the open-ended zero-subsidy era '
+            'starting at height 6,930,000 (around 2140).\n'
+            '- Block height is authoritative. Calendar labels assume 144 blocks per day '
+            'from 2009-01-03, not actual historical dates or precise future predictions. '
+            'The chart ends at the nominal start of 2050; omission of later eras is only a display choice.\n'
+            '- The unlabeled vertical line at 2027-01-01 is a nominal calendar reference, '
+            'not a protocol event or a measured chain height.\n'
+            '- This is maximum scheduled issuance, not circulating supply or actual spendable '
+            'bitcoin. Miners may claim less than the maximum; lost coins do not change the '
+            'scheduled limit. Transaction fees are transfers of existing bitcoin and do not '
+            'create additional issuance.\n\n'
+            f'{chart.source}\n'
+            'https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp\n'
+            'https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp\n'
+            'https://github.com/bitcoin/bips/blob/master/bip-0042.mediawiki (BIP 42)\n').encode('utf-8')
+
+
+def c11_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS06']
+    raw = (root / 'data/derived/ds06-issuance-eras.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS06 chart input SHA-256 mismatch')
+    chart = c11_model(load_issuance(raw))
+    return {'charts/C11.svg': render_c11_svg(chart), 'charts/C11-notes.md': render_c11_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root)
 
 
 def main() -> None:
@@ -1824,6 +2015,7 @@ def main() -> None:
         print('C08: PASS')
         print('C09: PASS')
         print('C10: PASS')
+        print('C11: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

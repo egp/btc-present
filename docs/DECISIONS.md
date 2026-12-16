@@ -45,6 +45,7 @@
 | D15 | GitHub Pages audience landing page and one shared QR code | Stable high-SNR destination https://egp.github.io/btc-present/; initial setup during M05, final resource links at M17; deployment and public HTTPS content verification (see D49) |
 | D48 | Keep repository public on GitHub Free; publish approved PDFs within site/; retain supplied assets/QRcode.png | No paid GitHub plan; attendees remain on Pages without repository navigation; preserve original QR bytes and destination |
 | D49 | Six replaceable placeholder PDFs with stable relative URLs; automatic Pages deployment on relevant main pushes, retaining manual trigger | Presenter requests link validation before final content; verify each deployed file by HTTP status, media type and SHA-256; publish only reviewed site files |
+| D50 | Prefer combined incremental and cumulative issuance chart C11; retain frozen C10 as supplementary | Presenter visual approval; piecewise linear cumulative curve, independent vertical axes, shared block-height and approximate calendar axes, unlabeled 2027 reference marker |
 | D47 | Retain broad CPI purchasing power and pair bread price (C05A) with its reciprocal (C05B) | Presenter requested reciprocal charts and C05A identifier; familiar commodity complements broad CPI measure |
 
 ## Proposed implementation decisions — pending review

@@ -1,4 +1,4 @@
-# Project Plan — v0.16 (Working plan)
+# Project Plan — v0.17 (Working plan)
 
 ## Purpose
 
@@ -44,7 +44,7 @@ Develop two independent, accessible, technically accurate educational presentati
 2. Cost of a CPI-indexed basket originally costing $100 in 1945 (inverse of chart 1).
 3. Prices of familiar goods where comparable historical series exist. C05A is the price of a pound of white bread; C05B is its reciprocal (pounds per dollar). Consider introducing this familiar example before the broader CPI charts C01/C02 in I.4, preserving the approved timing and 1945 CPI baseline. Do not splice incompatible price series without documenting limitations.
 4. Satoshis per US dollar from the earliest defensible 2009 quotation, with logarithmic scale and early thin-market data clearly distinguished. Do not imply that a Bitcoin exchange rate measures general consumer purchasing power.
-5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections.
+5. Bitcoin's theoretical monetary issuance schedule, distinguishing block-height rules from approximate calendar projections. Prefer combined incremental and cumulative issuance chart C11; retain C10 as supplementary. Display 2009–2050 with an unlabeled nominal 2027 reference line (D50).
 6. Historical annual savings-account interest versus CPI inflation, and cumulative nominal and real savings balances with interest reinvested. Retain illustrative examples if useful. Research comparable deposit rates; document breaks, gaps, timing and account definitions; never substitute policy rates, Treasury yields or CD rates without identifying a different instrument.
 7. Common-good purchasing power: USD from 1947, gold from 1975, and BTC from the earliest defensible quotation. Normalize USD/gold comparisons to 1975 and three-asset comparisons to a common observation year. Candidate anchor: one pound of white bread, with milk or gasoline alternatives. Keep CPI as the broad purchasing-power metric. Compare physical quantities per unit of each asset and normalized indices over a shared observation period; do not fabricate pre-Bitcoin observations or equate historical official gold prices with freely accessible retail prices. Use consistent time aggregation, units, and logarithmic scales where needed. See [candidate historical sources](HISTORICAL-DATA-CANDIDATES.md).
 
