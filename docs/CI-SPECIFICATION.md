@@ -112,3 +112,7 @@ Unittest discovery verifies the DS04 fingerprint, 50 consecutive annual gold pri
 ## M05/C07 chart regression tests
 
 Unittest discovery verifies both DS03 and DS04 fingerprints, exact rational purchasing-power calculations, common 1975 baseline, 48 matched annual observations per series, preserved 1978–1979 gaps, cross-source consistency, shared logarithmic geometry, synchronized interpretation notes, source corruption rejection and preservation of prior chart artifacts.
+
+## M05/C08 chart regression tests
+
+Unittest discovery verifies the DS05 fingerprint, exact rational conversion to satoshis per dollar, complete annual coverage from 2011 through 2025, independent markers for the 2009 historical quotation and partial 2010 observation, logarithmic geometry, source attribution, CC BY-NC 4.0 licensing disclosures, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.

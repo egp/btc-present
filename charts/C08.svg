@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">How many satoshis can one dollar buy?</title>
+  <desc id="chart-description">Satoshis per US dollar on a logarithmic scale. An isolated 2009 New Liberty Standard electricity-cost quotation, an isolated 2010 partial-year observation, then 15 complete annual observations from 2011 through 2025. The last value is 984 satoshis per dollar. Data: Coin Metrics PriceUSD (DS05), CC BY-NC 4.0; annual means, reciprocals. 2009 New Liberty Standard cost quote; 2010 partial (167 days); early markets thin.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">How many satoshis can one dollar buy?</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Satoshis per US dollar (logarithmic scale)</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">100</text>
+  <line x1="230" x2="1740" y1="689.2" y2="689.2" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="701.2" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10 thousand</text>
+  <line x1="230" x2="1740" y1="576.4" y2="576.4" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="588.4" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">1 million</text>
+  <line x1="230" x2="1740" y1="463.6" y2="463.6" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="475.6" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">100 million</text>
+  <line x1="230" x2="1740" y1="350.79999999999995" y2="350.79999999999995" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="362.79999999999995" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10 billion</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="32" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">1 trillion</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2009</text>
+  <line x1="418.75" x2="418.75" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="418.75" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2011</text>
+  <line x1="796.25" x2="796.25" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="796.25" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2015</text>
+  <line x1="1268.125" x2="1268.125" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1268.125" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C08-series" points="418.750,505.978 513.125,515.410 607.500,591.974 701.875,617.025 796.250,600.989 890.625,618.954 985.000,666.722 1079.375,682.216 1173.750,681.709 1268.125,691.798 1362.500,727.334 1456.875,714.587 1551.250,715.160 1645.625,735.412 1740.000,745.998" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle id="C08-quote" cx="230.0" cy="287.8040425763685" r="11" fill="#9b431d" />
+  <circle id="C08-partial" cx="324.375" cy="415.59076381441486" r="11" fill="#ffffff" stroke="#21618c" stroke-width="5" />
+  <text x="260.0" y="272.8040425763685" font-size="38" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">2009 quote: 130.9 billion</text>
+  <text x="354.375" y="400.59076381441486" font-size="34" font-family="Arial, sans-serif" fill="#172b3a">2010 partial: 709.9 million</text>
+  <circle cx="1740.0" cy="745.9980254949567" r="9" fill="#21618c" />
+  <text x="1724" y="680.9980254949567" font-size="42" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end" font-weight="bold">2025: 984</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">2011–2025 line: complete annual observations; equal distances mean equal ratios.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Data: Coin Metrics PriceUSD (DS05), CC BY-NC 4.0; annual means, reciprocals.</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">2009 New Liberty Standard cost quote; 2010 partial (167 days); early markets thin.</text>
+</svg>

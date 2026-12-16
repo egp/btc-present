@@ -1,5 +1,6 @@
 """Offline chart generation; exact source values until display geometry."""
 import argparse
+import calendar
 import csv
 import hashlib
 import io
@@ -1188,9 +1189,203 @@ def c07_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C07.svg': render_c07_svg(chart), 'charts/C07-notes.md': render_c07_notes(chart)}
 
 
+@dataclass(frozen=True)
+class BitcoinPoint:
+    year: int
+    observations: int
+    complete: bool
+    usd_per_btc: Fraction
+    sats_per_usd: Fraction
+    pounds_per_btc: Fraction | None
+
+
+@dataclass(frozen=True)
+class BitcoinRateChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    quote_date: str
+    quote_sats_per_usd: Fraction
+    partial: BitcoinPoint
+    points: tuple[BitcoinPoint, ...]
+    source: str
+    caveat: str
+
+
+def _validate_bitcoin(points: tuple[BitcoinPoint, ...]) -> None:
+    if tuple(p.year for p in points) != tuple(range(2010, 2026)):
+        raise ValueError('Unexpected DS05 annual coverage')
+    for p in points:
+        complete = p.year != 2010
+        count = 365 + calendar.isleap(p.year) if complete else 167
+        if p.complete is not complete or p.observations != count:
+            raise ValueError(f'Invalid DS05 coverage: {p.year}')
+        if (not isinstance(p.usd_per_btc, Fraction) or p.usd_per_btc <= 0
+                or not isinstance(p.sats_per_usd, Fraction) or p.sats_per_usd <= 0
+                or p.usd_per_btc * p.sats_per_usd != 100_000_000):
+            raise ValueError(f'Invalid DS05 reciprocal: {p.year}')
+        if complete:
+            if not isinstance(p.pounds_per_btc, Fraction) or p.pounds_per_btc <= 0:
+                raise ValueError(f'Invalid DS05 bread comparison: {p.year}')
+        elif p.pounds_per_btc is not None:
+            raise ValueError('Unexpected partial-year bread comparison')
+
+
+def load_bitcoin(raw: bytes) -> tuple[BitcoinPoint, ...]:
+    """Validate the frozen annual exchange rates without inventing a 2009 observation."""
+    header = ['year', 'observations', 'complete', 'usd_per_btc', 'sats_per_usd', 'pounds_per_btc']
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != 17 or rows[0] != header:
+            raise ValueError('Unexpected DS05 annual CSV schema or count')
+        points = []
+        for year, row in zip(range(2010, 2026), rows[1:]):
+            complete = year != 2010
+            count = 365 + calendar.isleap(year) if complete else 167
+            if len(row) != 6 or row[:3] != [str(year), str(count), str(complete)]:
+                raise ValueError(f'Invalid DS05 coverage: {year}')
+            values = row[3:] if complete else row[3:5]
+            if (not complete and row[5] != '') or not all(
+                    re.fullmatch(r'[0-9]+(?:/[0-9]+)?', v) for v in values):
+                raise ValueError(f'Invalid DS05 rational: {year}')
+            exact = list(map(Fraction, values))
+            if not complete:
+                exact.append(None)
+            points.append(BitcoinPoint(year, count, complete, *exact))
+        result = tuple(points)
+        _validate_bitcoin(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS05 annual CSV') from exc
+
+
+def c08_model(points: tuple[BitcoinPoint, ...]) -> BitcoinRateChart:
+    """Keep the dated quotation, partial year and full-year series distinct."""
+    _validate_bitcoin(points)
+    quote = Fraction(130903, 100) * 100_000_000
+    lo, hi = Fraction(100), Fraction(10**12)
+    if not all(lo <= v <= hi for v in (quote, *(p.sats_per_usd for p in points))):
+        raise ValueError('C08 values exceed fixed logarithmic axis')
+    return BitcoinRateChart('C08', 'How many satoshis can one dollar buy?', 2009, 2025,
+                            lo, hi, '2009-10-05', quote, points[0], points[1:],
+                            'Data: Coin Metrics PriceUSD (DS05), CC BY-NC 4.0; annual means, reciprocals.',
+                            '2009 New Liberty Standard cost quote; 2010 partial (167 days); early markets thin.')
+
+
+def render_c08_svg(chart: BitcoinRateChart) -> bytes:
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    last = chart.points[-1]
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Satoshis per US dollar on a logarithmic scale. An isolated 2009 New Liberty Standard '
+        'electricity-cost quotation, an isolated 2010 partial-year observation, then 15 complete '
+        'annual observations from 2011 through 2025. The last value is '
+        f'{float(last.sats_per_usd):,.0f} satoshis per dollar. {chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, 'Satoshis per US dollar (logarithmic scale)', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return bottom - math.log(float(value / chart.y_min)) / math.log(float(chart.y_max / chart.y_min)) * (bottom-top)
+
+    for value, label in ((100, '100'), (10**4, '10 thousand'), (10**6, '1 million'),
+                         (10**8, '100 million'), (10**10, '10 billion'), (10**12, '1 trillion')):
+        yy = y(Fraction(value))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy, stroke='#d5dfe5', stroke_width=2)
+        text(left-24, yy+12, label, 32, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (2009, 2011, 2015, 2020, 2025):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 36, text_anchor='middle')
+    coords = ' '.join(f'{float(x(p.year)):.3f},{y(p.sats_per_usd):.3f}' for p in chart.points)
+    shape('polyline', id='C08-series', points=coords, fill='none', stroke='#21618c',
+          stroke_width=7, stroke_linejoin='round', stroke_linecap='round')
+    shape('circle', id='C08-quote', cx=float(x(2009)), cy=y(chart.quote_sats_per_usd),
+          r=11, fill='#9b431d')
+    shape('circle', id='C08-partial', cx=float(x(2010)), cy=y(chart.partial.sats_per_usd),
+          r=11, fill='#ffffff', stroke='#21618c', stroke_width=5)
+    text(float(x(2009))+30, y(chart.quote_sats_per_usd)-15,
+         '2009 quote: 130.9 billion', 38, font_weight='bold')
+    text(float(x(2010))+30, y(chart.partial.sats_per_usd)-15,
+         f'2010 partial: {float(chart.partial.sats_per_usd)/1e6:.1f} million', 34)
+    shape('circle', cx=float(x(last.year)), cy=y(last.sats_per_usd), r=9, fill='#21618c')
+    text(right-16, y(last.sats_per_usd)-65, f'2025: {float(last.sats_per_usd):,.0f}', 42,
+         text_anchor='end', font_weight='bold')
+    text(90, 912, '2011–2025 line: complete annual observations; equal distances mean equal ratios.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c08_notes(chart: BitcoinRateChart) -> bytes:
+    first, last = chart.points[0], chart.points[-1]
+    return (f'# {chart.chart_id} — Satoshis per US dollar\n\n'
+            'Placement: Part I, I.7. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: show the historical bitcoin/dollar exchange rate in smaller bitcoin units. '
+            'One bitcoin equals 100,000,000 satoshis. A lower number of satoshis per dollar '
+            'means a dollar buys less bitcoin, not necessarily less of everything.\n'
+            '- On 2009-10-05 New Liberty Standard quoted 1,309.03 BTC per USD, equivalent to '
+            '130,903,000,000 satoshis per dollar, using estimated electricity costs. '
+            'The original archived page was not directly verified; the dated quotation is '
+            'corroborated by the historical sources below. This is a single published quote, '
+            'not an annual market observation or evidence of a completed trade at that rate.\n'
+            '- Coin Metrics daily UTC PriceUSD begins 2010-07-18 in DS05. The 2010 partial '
+            f'year has 167 observations ({float(chart.partial.sats_per_usd):,.0f} sats/USD); '
+            'the complete annual series starts in 2011. The early markets were thin; '
+            'the two early markers are not joined to each other or to the complete series.\n'
+            f'- The complete series runs from {float(first.sats_per_usd):,.0f} sats/USD in 2011 '
+            f'to {float(last.sats_per_usd):,.0f} in 2025. Use exact rational arithmetic: '
+            '100,000,000 divided by the annual mean USD/BTC price, not the annual mean '
+            'of daily reciprocal prices. Round only for display.\n'
+            '- The logarithmic scale uses equal vertical distances for equal price ratios; '
+            'zero is not representable. Years, not exact dates, determine horizontal positions.\n'
+            '- This is an exchange rate, not general consumer purchasing power or a forecast. '
+            'Trading fees, spreads and taxes are not included. C09 compares bread purchasing power.\n\n'
+            'Sources and rights:\n\n'
+            '- New Liberty Standard quotation, historical account: '
+            'https://atlasofmoney.org/entry/sl-bitcoin-s-first-exchange-rate-new-libert\n'
+            '- Corroboration: https://bitcoin-research.jp/en/new-liberty-standard-first-bitcoin-price/\n'
+            '- Coin Metrics Community API, PriceUSD, retained DS05: https://coinmetrics.io/\n'
+            '- Coin Metrics data licensed CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/\n'
+            '- Modifications: daily prices averaged by calendar year, reciprocal converted to '
+            'satoshis per dollar; chart visualization and isolated historical quotation added. '
+            'The quotation is not part of the Coin Metrics series.\n').encode('utf-8')
+
+
+def c08_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS05']
+    name = 'data/derived/ds05-bitcoin-annual.csv'
+    raw = (root / name).read_bytes()
+    expected = next(o['sha256'] for o in ds['outputs'] if o['path'] == name)
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError('DS05 chart input SHA-256 mismatch')
+    chart = c08_model(load_bitcoin(raw))
+    return {'charts/C08.svg': render_c08_svg(chart), 'charts/C08-notes.md': render_c08_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root)
 
 
 def main() -> None:
@@ -1208,6 +1403,7 @@ def main() -> None:
         print('C05B: PASS')
         print('C06: PASS')
         print('C07: PASS')
+        print('C08: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name
