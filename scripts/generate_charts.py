@@ -1016,9 +1016,181 @@ def c06_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C06.svg': render_c06_svg(chart), 'charts/C06-notes.md': render_c06_notes(chart)}
 
 
+@dataclass(frozen=True)
+class ComparisonPoint:
+    year: int
+    usd_index: Fraction
+    gold_index: Fraction
+
+
+@dataclass(frozen=True)
+class ComparisonChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    segments: tuple[tuple[ComparisonPoint, ...], ...]
+    source: str
+    caveat: str
+
+
+def c07_model(bread: tuple[BreadPoint, ...], gold: tuple[GoldPoint, ...]) -> ComparisonChart:
+    """Join the two frozen series and compare relative bread purchasing power."""
+    _validate_bread(bread)
+    _validate_gold(gold)
+    by_year = {p.year: p for p in bread}
+    baseline = by_year[1975].price_usd_per_pound
+    gold_baseline = gold[0].usd_per_troy_ounce
+    lo, hi = Fraction(10), Fraction(500)
+    segments = []
+    current = []
+    for g in gold:
+        b = by_year[g.year].price_usd_per_pound
+        if b is None:
+            if current:
+                segments.append(tuple(current))
+                current = []
+            continue
+        usd = 100 * baseline / b
+        gold_index = usd * g.usd_per_troy_ounce / gold_baseline
+        if (g.pounds_per_troy_ounce != g.usd_per_troy_ounce / b
+                or g.purchasing_power_index != gold_index):
+            raise ValueError(f'Inconsistent DS03/DS04 join: {g.year}')
+        if not (lo <= usd <= hi and lo <= gold_index <= hi):
+            raise ValueError(f'C07 index exceeds fixed logarithmic axis: {g.year}')
+        current.append(ComparisonPoint(g.year, usd, gold_index))
+    if current:
+        segments.append(tuple(current))
+    return ComparisonChart('C07', 'Bread purchasing power: dollar versus gold',
+                           1975, 2024, lo, hi, tuple(segments),
+                           'Sources: BLS via Census Bureau and FRED; USGS DS140 and MCS 2026 (DS03/DS04).',
+                           'No bread data for 1978–1979; sampling differs; gold estimates are not retail prices.')
+
+
+def render_c07_svg(chart: ComparisonChart) -> bytes:
+    """Render two indexed series on one log axis, breaking both at the bread gap."""
+    last = chart.segments[-1][-1]
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Bread purchasable with one dollar or one troy ounce of gold, each indexed to its own '
+        '1975 value of 100. Solid line is dollar; dashed line is gold. Shared logarithmic axis; '
+        '48 annual observations per series, with neither line crossing 1978–1979. '
+        f'In 2024, dollar index {float(last.usd_index):.1f}, gold index {float(last.gold_index):.1f}. '
+        f'{chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 58, font_weight='bold')
+    text(90, 154, '1975 = 100 (logarithmic scale)', 38)
+    colors = {'usd': '#21618c', 'gold': '#9b6415'}
+    shape('line', x1=900, x2=985, y1=142, y2=142, stroke=colors['usd'], stroke_width=7)
+    text(1005, 154, 'US dollar', 38)
+    shape('line', x1=1330, x2=1415, y1=142, y2=142, stroke=colors['gold'],
+          stroke_width=7, stroke_dasharray='18 12')
+    text(1435, 154, 'Gold', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return bottom - math.log(float(value / chart.y_min)) / math.log(float(chart.y_max / chart.y_min)) * (bottom-top)
+
+    shape('rect', x=float(x(Fraction(3955, 2))), y=top,
+          width=float(x(Fraction(3959, 2))-x(Fraction(3955, 2))),
+          height=bottom-top, fill='#edf0f2')
+    for value in (10, 20, 50, 100, 200, 500):
+        yy = y(Fraction(value))
+        shape('line', x1=left, x2=right, y1=yy, y2=yy,
+              stroke='#718493' if value == 100 else '#d5dfe5', stroke_width=3 if value == 100 else 2)
+        text(left-24, yy+12, str(value), 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1975, 1985, 1995, 2005, 2015, 2024):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 36, text_anchor='middle')
+    for i, segment in enumerate(chart.segments, 1):
+        for field, color in colors.items():
+            coords = ' '.join(f'{float(x(p.year)):.3f},{y(getattr(p, field+"_index")):.3f}' for p in segment)
+            attrs = {'stroke_dasharray': '18 12'} if field == 'gold' else {}
+            shape('polyline', id=f'C07-{i}-{field}', points=coords, fill='none', stroke=color,
+                  stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+    for field, color in colors.items():
+        value = getattr(last, field+'_index')
+        shape('circle', cx=float(x(last.year)), cy=y(value), r=9, fill=color)
+        text(right+22, y(value)+12, f'{float(value):.1f}', 38, font_weight='bold')
+    text(90, 912, '100 = starting purchasing power; equal vertical distances mean equal ratios.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c07_notes(chart: ComparisonChart) -> bytes:
+    last = chart.segments[-1][-1]
+    return (f'# {chart.chart_id} — Bread purchasing power: dollar versus gold\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: compare changes in what a dollar and a troy ounce of gold can buy, '
+            'using one familiar good: white bread.\n'
+            '- Set each asset’s own 1975 bread purchasing power to 100. This does not mean '
+            'a dollar and a troy ounce bought equal amounts of bread in 1975.\n'
+            f'- In 2024 the US dollar index is {float(last.usd_index):.1f} and the gold index is '
+            f'{float(last.gold_index):.1f}: the dollar buys about 18% as much bread as in 1975, '
+            'while a troy ounce of gold buys about 2.7 times as much. Gold’s purchasing power '
+            'also fluctuates substantially between the endpoints.\n'
+            '- USD index = 100 × 1975 bread price / annual bread price. Gold index = USD index '
+            '× annual gold price / 1975 gold price. Join annual observations by year and use '
+            'exact rational arithmetic until display. These are ratios of annual prices, not '
+            'averages of daily purchasing power.\n'
+            '- The solid dollar line and dashed gold line share a logarithmic axis: '
+            'equal vertical distances represent equal proportional changes, not equal index-point changes.\n'
+            '- 48 observations for each asset, 1975–2024. Both lines break at 1978–1979 '
+            'because bread prices are missing even though gold prices exist. 1975 is the first '
+            'full calendar year after removal of US restrictions on private gold ownership; '
+            'preliminary 2025 gold data are excluded.\n'
+            '- Bread sources: historical Census Bureau compilations of BLS prices (1975–1977); '
+            'BLS APU0000702111 via FRED (1980–2024). Historical sampling comparability is limited. '
+            'Gold sources: USGS Data Series 140 annual nominal unit-value estimates (1975–2022), '
+            'and Mineral Commodity Summaries 2026 (2023–2024). Not retail transaction prices; '
+            'premiums, spreads, storage costs and taxes are not included.\n'
+            '- Bread is one commodity, not the CPI basket. Relative outcomes are sensitive to '
+            'the chosen commodity and baseline; this historical comparison is not a forecast '
+            'or investment recommendation.\n\n'
+            f'{chart.source}\n'
+            'https://www2.census.gov/library/publications/1978/compendia/statab/99ed/1978-06.pdf#page=62\n'
+            'https://fred.stlouisfed.org/series/APU0000702111\n'
+            'https://www.usgs.gov/media/files/gold-historical-statistics-data-series-140\n'
+            'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf\n').encode('utf-8')
+
+
+def c07_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    manifest = json.loads((root / 'data/MANIFEST.json').read_text())
+    bread = (root / 'data/derived/ds03-bread-annual.csv').read_bytes()
+    gold = (root / 'data/derived/ds04-gold-annual.csv').read_bytes()
+    bread_digest = hashlib.sha256(bread).hexdigest()
+    if (bread_digest != manifest['DS03']['derived_sha256']
+            or bread_digest != manifest['DS04']['bread_sha256']
+            or hashlib.sha256(gold).hexdigest() != manifest['DS04']['derived_sha256']):
+        raise ValueError('C07 chart input SHA-256 mismatch')
+    chart = c07_model(load_bread(bread), load_gold(gold))
+    return {'charts/C07.svg': render_c07_svg(chart), 'charts/C07-notes.md': render_c07_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root)
 
 
 def main() -> None:
@@ -1035,6 +1207,7 @@ def main() -> None:
         print('C05A: PASS')
         print('C05B: PASS')
         print('C06: PASS')
+        print('C07: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

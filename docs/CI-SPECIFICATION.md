@@ -108,3 +108,7 @@ Unittest discovery verifies the DS03 fingerprint, 79 calendar rows, 77 valid ann
 ## M05/C06 chart regression tests
 
 Unittest discovery verifies the DS04 fingerprint, 50 consecutive annual gold price observations, source-specific coverage, exact rational prices, positive logarithmic axis, complete SVG geometry, visible endpoints and caveats, synchronized interpretation notes, corruption rejection and retained output bytes. C05A/C05B inventory checks preserve earlier outputs while allowing additional charts. No prior chart SVG or notes change.
+
+## M05/C07 chart regression tests
+
+Unittest discovery verifies both DS03 and DS04 fingerprints, exact rational purchasing-power calculations, common 1975 baseline, 48 matched annual observations per series, preserved 1978–1979 gaps, cross-source consistency, shared logarithmic geometry, synchronized interpretation notes, source corruption rejection and preservation of prior chart artifacts.

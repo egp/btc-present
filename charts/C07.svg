@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Bread purchasing power: dollar versus gold</title>
+  <desc id="chart-description">Bread purchasable with one dollar or one troy ounce of gold, each indexed to its own 1975 value of 100. Solid line is dollar; dashed line is gold. Shared logarithmic axis; 48 annual observations per series, with neither line crossing 1978–1979. In 2024, dollar index 18.3, gold index 270.3. Sources: BLS via Census Bureau and FRED; USGS DS140 and MCS 2026 (DS03/DS04). No bread data for 1978–1979; sampling differs; gold estimates are not retail prices.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="58" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Bread purchasing power: dollar versus gold</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">1975 = 100 (logarithmic scale)</text>
+  <line x1="900" x2="985" y1="142" y2="142" stroke="#21618c" stroke-width="7" />
+  <text x="1005" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">US dollar</text>
+  <line x1="1330" x2="1415" y1="142" y2="142" stroke="#9b6415" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="1435" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Gold</text>
+  <rect x="307.0408163265306" y="238" width="61.63265306122449" height="564" fill="#edf0f2" />
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10</text>
+  <line x1="230" x2="1740" y1="702.0683254435453" y2="702.0683254435453" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="714.0683254435453" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">20</text>
+  <line x1="230" x2="1740" y1="569.9658372782274" y2="569.9658372782274" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="581.9658372782274" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">50</text>
+  <line x1="230" x2="1740" y1="470.03416272177265" y2="470.03416272177265" stroke="#718493" stroke-width="3" />
+  <text x="206" y="482.03416272177265" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">100</text>
+  <line x1="230" x2="1740" y1="370.102488165318" y2="370.102488165318" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="382.102488165318" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">200</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">500</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1975</text>
+  <line x1="538.1632653061224" x2="538.1632653061224" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="538.1632653061224" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1985</text>
+  <line x1="846.3265306122449" x2="846.3265306122449" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="846.3265306122449" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1995</text>
+  <line x1="1154.4897959183672" x2="1154.4897959183672" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1154.4897959183672" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2005</text>
+  <line x1="1462.6530612244899" x2="1462.6530612244899" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1462.6530612244899" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2015</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2024</text>
+  <polyline id="C07-1-usd" points="230.000,470.034 260.816,467.203 291.633,468.018" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="C07-1-gold" points="230.000,470.034 260.816,503.674 291.633,480.184" fill="none" stroke="#9b6415" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <polyline id="C07-2-usd" points="384.082,519.896 414.898,524.475 445.714,526.384 476.531,528.913 507.347,528.824 538.163,531.985 568.980,534.930 599.796,530.457 630.612,546.732 661.429,558.636 692.245,564.784 723.061,567.916 753.878,575.819 784.694,576.251 815.510,577.887 846.327,583.570 877.143,598.185 907.959,597.621 938.776,595.610 969.592,600.053 1000.408,606.890 1031.224,617.194 1062.041,619.556 1092.857,617.435 1123.673,612.849 1154.490,623.027 1185.306,628.489 1216.122,644.490 1246.939,662.336 1277.755,664.534 1308.571,663.063 1339.388,670.364 1370.204,667.644 1401.020,666.521 1431.837,665.965 1462.653,669.998 1493.469,662.845 1524.286,658.721 1555.102,653.591 1585.918,654.893 1616.735,671.061 1647.551,678.032 1678.367,693.849 1709.184,714.352 1740.000,715.110" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <polyline id="C07-2-gold" points="384.082,327.589 414.898,373.399 445.714,404.347 476.531,390.027 507.347,412.871 538.163,434.576 568.980,416.513 599.796,373.652 630.612,402.641 661.429,434.236 692.245,439.217 723.061,450.725 753.878,466.219 784.694,460.299 815.510,452.320 846.327,458.003 877.143,471.460 907.959,493.312 938.776,508.602 969.592,520.688 1000.408,527.365 1031.224,541.891 1062.041,525.001 1092.857,500.245 1123.673,478.267 1154.490,476.906 1185.306,437.653 1216.122,433.023 1246.939,418.826 1277.755,405.476 1308.571,370.459 1339.388,342.055 1370.204,330.495 1401.020,353.529 1431.837,368.692 1462.653,385.269 1493.469,367.349 1524.286,362.512 1555.102,355.965 1585.918,343.815 1616.735,325.582 1647.551,330.294 1678.367,346.111 1709.184,355.515 1740.000,326.690" fill="none" stroke="#9b6415" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <circle cx="1740.0" cy="715.1097916522141" r="9" fill="#21618c" />
+  <text x="1762" y="727.1097916522141" font-size="38" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">18.3</text>
+  <circle cx="1740.0" cy="326.69049915920164" r="9" fill="#9b6415" />
+  <text x="1762" y="338.69049915920164" font-size="38" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">270.3</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">100 = starting purchasing power; equal vertical distances mean equal ratios.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Sources: BLS via Census Bureau and FRED; USGS DS140 and MCS 2026 (DS03/DS04).</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">No bread data for 1978–1979; sampling differs; gold estimates are not retail prices.</text>
+</svg>

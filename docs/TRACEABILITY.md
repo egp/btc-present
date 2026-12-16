@@ -18,7 +18,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R12 | I.9, II.10; shared GitHub Pages QR destination (D15/D48); approved assets/QRcode.png decoded and digest-tested; M12/M17 printed and projected QR and URL verification |
 | R13 | M04–M14 source register and claim review |
 | R14 | Repository and Markdown sources; ongoing Git workflow |
-| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01/C02 exact models and deterministic SVG tests; C03 exact segmented savings model and deterministic SVG tests; presenter visual approval; C04 exact rational compounding and deterministic SVG tests; presenter visual approval; C05A/C05B exact reciprocal models and deterministic SVG tests; presenter visual approval; C06 exact gold price model and logarithmic SVG tests; presenter visual approval; remaining charts pending |
+| R15 | M04 DS01/DS02/DS03/DS04/DS05/DS06/DS07/DS08/DS09 manifest, retained data and transformation tests; DS09 live refresh verified; M05 C01/C02 exact models and deterministic SVG tests; C03 exact segmented savings model and deterministic SVG tests; presenter visual approval; C04 exact rational compounding and deterministic SVG tests; presenter visual approval; C05A/C05B exact reciprocal models and deterministic SVG tests; presenter visual approval; C06 exact gold price model and logarithmic SVG tests; presenter visual approval; C07 exact common-baseline USD/gold purchasing-power comparison and logarithmic SVG tests; presenter visual approval; remaining charts pending |
 | R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
 | R17 | I.1, II.1; editorial review of slides, handouts and links |
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |
@@ -30,7 +30,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R24 | I.9, II.10; BIBLIOGRAPHY.md; M13 numbered FAQ slides |
 | R25 | Both outlines, learning-objective tables; M14 comprehension review |
 | R26 | I.3, I.7; consistent comparison criteria and trade-offs |
-| R27 | I.4, I.7; M04/M05 methodology and chart labeling review; C03 SVG and interpretation notes complete; presenter visual approval; C04 SVG and interpretation notes complete with plain-language bank balance and purchasing-power explanations; presenter visual approval; C05A/C05B SVG and interpretation notes complete; presenter visual approval; C06 SVG and interpretation notes complete; presenter visual approval; release review pending |
+| R27 | I.4, I.7; M04/M05 methodology and chart labeling review; C03 SVG and interpretation notes complete; presenter visual approval; C04 SVG and interpretation notes complete with plain-language bank balance and purchasing-power explanations; presenter visual approval; C05A/C05B SVG and interpretation notes complete; presenter visual approval; C06 SVG and interpretation notes complete; presenter visual approval; C07 SVG and interpretation notes complete; presenter visual approval; release review pending |
 | R28 | I.8, II.9; Q37 supporting explanation |
 | R29 | I.7; Q08 supplementary answer |
 | R30 | M10/M14 slide typography inspection and exception review |
