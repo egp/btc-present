@@ -2182,9 +2182,201 @@ def c12_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C12.svg': render_c12_svg(chart), 'charts/C12-notes.md': render_c12_notes(chart)}
 
 
+@dataclass(frozen=True)
+class MoneyGrowthPoint:
+    year: int
+    matched_months: int
+    m2_growth_pct: Fraction
+    cpi_growth_pct: Fraction
+
+
+@dataclass(frozen=True)
+class MoneyGrowthChart:
+    chart_id: str
+    title: str
+    x_min: int
+    x_max: int
+    y_min: Fraction
+    y_max: Fraction
+    points: tuple[MoneyGrowthPoint, ...]
+    source: str
+    caveat: str
+
+
+def _validate_money_growth(points: tuple[MoneyGrowthPoint, ...]) -> None:
+    if tuple(p.year for p in points) != tuple(range(1960, 2026)):
+        raise ValueError('Unexpected DS07 growth coverage')
+    for p in points:
+        if p.matched_months != (11 if p.year == 2025 else 12):
+            raise ValueError(f'Invalid DS07 matched month count: {p.year}')
+        if not all(isinstance(v, Fraction) and v > -100
+                   for v in (p.m2_growth_pct, p.cpi_growth_pct)):
+            raise ValueError(f'Invalid DS07 growth rate: {p.year}')
+
+
+def load_money_growth(raw: bytes) -> tuple[MoneyGrowthPoint, ...]:
+    """Read matched annual growth rates; verify full-year ratios exactly."""
+    load_money(raw)  # Reuse the frozen schema and annual coverage checks.
+    try:
+        rows = list(csv.DictReader(io.StringIO(raw.decode('ascii')), strict=True))
+        points = []
+        previous = None
+        for year, row in zip(range(1959, 2026), rows):
+            months = 11 if year == 2025 else 12
+            if row['matched_months'] != str(months):
+                raise ValueError(f'Invalid DS07 matched month count: {year}')
+            levels = []
+            for field in ('matched_m2_billions', 'cpi'):
+                value = row[field]
+                if not re.fullmatch(r'[0-9]+(?:/[0-9]+)?', value):
+                    raise ValueError(f'Invalid DS07 matched level: {year}')
+                level = Fraction(value)
+                if level <= 0:
+                    raise ValueError(f'Invalid DS07 matched level: {year}')
+                levels.append(level)
+            rate_fields = ('matched_m2_growth_pct', 'cpi_growth_pct')
+            if previous is None:
+                if any(row[field] != '' for field in rate_fields):
+                    raise ValueError('DS07 baseline growth must be missing')
+            else:
+                rates = []
+                for field in rate_fields:
+                    value = row[field]
+                    if not re.fullmatch(r'-?[0-9]+(?:/[0-9]+)?', value):
+                        raise ValueError(f'Invalid DS07 growth rational: {year}')
+                    rates.append(Fraction(value))
+                # In 2025, the preceding-year denominator excludes October too.
+                # Its matched level is not stored in the annual CSV. Do not use
+                # the full-year 2024 level; the frozen fingerprint protects rates.
+                if months == 12 and any(rate != 100 * (cur / prev - 1)
+                                        for rate, cur, prev in zip(rates, levels, previous)):
+                    raise ValueError(f'Inconsistent DS07 growth rate: {year}')
+                points.append(MoneyGrowthPoint(year, months, *rates))
+            previous = levels
+        result = tuple(points)
+        _validate_money_growth(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS07 growth CSV') from exc
+
+
+def c13_model(points: tuple[MoneyGrowthPoint, ...]) -> MoneyGrowthChart:
+    _validate_money_growth(points)
+    if any(not -5 <= rate <= 20 for p in points
+           for rate in (p.m2_growth_pct, p.cpi_growth_pct)):
+        raise ValueError('Growth rates exceed fixed axis')
+    return MoneyGrowthChart('C13', 'US money supply growth and consumer price inflation',
+                            1960, 2025, Fraction(-5), Fraction(20), points,
+                            'Source: Federal Reserve, FRED (M2SL); BLS (CPIAUCNS), DS07.',
+                            '2025: 11 months in both 2024 and 2025; October excluded.')
+
+
+def render_c13_svg(chart: MoneyGrowthChart) -> bytes:
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Annual percentage changes in seasonally adjusted M2 and CPI-U, 1960–2025, '
+        'with a shared linear axis and zero reference line. M2 growth peaks in 2020 '
+        'and is negative in 2023; CPI inflation peaks in 1980. '
+        f'{chart.source} {chart.caveat}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 56, font_weight='bold')
+    text(90, 154, 'Annual change (%)', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(year):
+        return Fraction(left) + Fraction(year-chart.x_min, chart.x_max-chart.x_min)*(right-left)
+
+    def y(value):
+        return Fraction(bottom) - (value-chart.y_min)/(chart.y_max-chart.y_min)*(bottom-top)
+
+    for value in range(-5, 21, 5):
+        yy = float(y(Fraction(value)))
+        attrs = {'id': 'C13-zero'} if value == 0 else {}
+        shape('line', x1=left, x2=right, y1=yy, y2=yy,
+              stroke='#657782' if value == 0 else '#d5dfe5',
+              stroke_width=3 if value == 0 else 2, **attrs)
+        text(left-24, yy+12, f'{value}%', 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1960, 1970, 1980, 1990, 2000, 2010, 2020, 2025):
+        xx = float(x(year))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 34, text_anchor='middle')
+    for ident, field, color, label, xpos in (
+            ('C13-m2', 'm2_growth_pct', '#21618c', 'M2 growth', 230),
+            ('C13-cpi', 'cpi_growth_pct', '#9b431d', 'CPI inflation', 870)):
+        coords = ' '.join(f'{float(x(p.year)):.3f},{float(y(getattr(p, field))):.3f}'
+                          for p in chart.points)
+        attrs = {'stroke_dasharray': '18 12'} if field == 'cpi_growth_pct' else {}
+        shape('polyline', id=ident, points=coords, fill='none', stroke=color,
+              stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+        shape('line', x1=xpos, x2=xpos+85, y1=198, y2=198, stroke=color, stroke_width=7, **attrs)
+        text(xpos+105, 211, label, 36, font_weight='bold')
+    text(90, 912, 'Percentage change in annual averages, comparing the same months.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, chart.caveat, 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c13_notes(chart: MoneyGrowthChart) -> bytes:
+    points = {p.year: p for p in chart.points}
+    return (f'# {chart.chart_id} — US money supply growth and consumer price inflation\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: compare rates of monetary expansion and consumer price inflation '
+            'on one linear percentage axis. M2 is the seasonally adjusted nominal monetary '
+            'aggregate M2SL. CPI-U is the unadjusted all-items index CPIAUCNS. '
+            'Growth in M2 is not itself CPI inflation.\n'
+            '- Each rate is 100 times (current annual mean divided by previous annual mean '
+            'minus one), using the same months in each year. The 1959 baseline has no '
+            'growth observation; 1960–2025 supplies 66 paired observations. '
+            'Keep exact rational arithmetic until rendering.\n'
+            '- October 2025 CPI is missing. For both M2 and CPI, the 2025 rates compare '
+            '11 months in 2025 against the same 11 months in 2024, excluding October '
+            'in both years. All earlier growth rates use 12 months. C12 instead '
+            'uses all 12 months of nominal M2 in 2025.\n'
+            f'- Examples: in 2020 M2 grew {float(points[2020].m2_growth_pct):.2f}% '
+            f'while CPI rose {float(points[2020].cpi_growth_pct):.2f}%; '
+            f'in 2023 M2 changed {float(points[2023].m2_growth_pct):.2f}% '
+            f'while CPI rose {float(points[2023].cpi_growth_pct):.2f}%. '
+            f'In 2025 the matched rates were {float(points[2025].m2_growth_pct):.2f}% '
+            f'and {float(points[2025].cpi_growth_pct):.2f}%, respectively.\n'
+            '- The zero reference line distinguishes growth from contraction. '
+            'Lower positive inflation still means prices rise; falling inflation is not '
+            'necessarily falling prices. The M2 line is solid and the CPI line dashed.\n'
+            '- Co-movement does not establish causation or a fixed lag. Output, money '
+            'velocity, supply constraints, demand and other factors can influence prices. '
+            'Annual-average growth is not December-to-December growth.\n\n'
+            f'{chart.source}\n'
+            'Board of Governors of the Federal Reserve System (US) via FRED: '
+            'https://fred.stlouisfed.org/series/M2SL\n'
+            'US Bureau of Labor Statistics via FRED: '
+            'https://fred.stlouisfed.org/series/CPIAUCNS\n').encode('utf-8')
+
+
+def c13_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS07']
+    raw = (root / 'data/derived/ds07-money-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS07 chart input SHA-256 mismatch')
+    chart = c13_model(load_money_growth(raw))
+    return {'charts/C13.svg': render_c13_svg(chart), 'charts/C13-notes.md': render_c13_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root) | c13_outputs(root)
 
 
 def main() -> None:
@@ -2207,6 +2399,7 @@ def main() -> None:
         print('C10: PASS')
         print('C11: PASS')
         print('C12: PASS')
+        print('C13: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

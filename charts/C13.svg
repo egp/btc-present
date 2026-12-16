@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">US money supply growth and consumer price inflation</title>
+  <desc id="chart-description">Annual percentage changes in seasonally adjusted M2 and CPI-U, 1960–2025, with a shared linear axis and zero reference line. M2 growth peaks in 2020 and is negative in 2023; CPI inflation peaks in 1980. Source: Federal Reserve, FRED (M2SL); BLS (CPIAUCNS), DS07. 2025: 11 months in both 2024 and 2025; October excluded.</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="56" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">US money supply growth and consumer price inflation</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Annual change (%)</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">-5%</text>
+  <line x1="230" x2="1740" y1="689.2" y2="689.2" stroke="#657782" stroke-width="3" id="C13-zero" />
+  <text x="206" y="701.2" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">0%</text>
+  <line x1="230" x2="1740" y1="576.4" y2="576.4" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="588.4" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">5%</text>
+  <line x1="230" x2="1740" y1="463.6" y2="463.6" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="475.6" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">10%</text>
+  <line x1="230" x2="1740" y1="350.8" y2="350.8" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="362.8" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">15%</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">20%</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="462.3076923076923" x2="462.3076923076923" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="462.3076923076923" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1970</text>
+  <line x1="694.6153846153846" x2="694.6153846153846" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="694.6153846153846" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1980</text>
+  <line x1="926.9230769230769" x2="926.9230769230769" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="926.9230769230769" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1990</text>
+  <line x1="1159.2307692307693" x2="1159.2307692307693" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1159.2307692307693" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2000</text>
+  <line x1="1391.5384615384614" x2="1391.5384615384614" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1391.5384615384614" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2010</text>
+  <line x1="1623.8461538461538" x2="1623.8461538461538" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1623.8461538461538" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C13-m2" points="230.000,604.719 253.231,536.839 276.462,513.720 299.692,499.052 322.923,512.545 346.154,506.635 369.385,541.803 392.615,534.729 415.846,502.597 439.077,550.915 462.308,600.548 485.538,415.608 508.769,409.043 532.000,470.218 555.231,556.815 578.462,476.660 601.692,401.127 624.923,409.609 648.154,502.541 671.385,512.738 694.615,508.041 717.846,485.412 741.077,485.514 764.308,413.736 787.538,508.553 810.769,488.336 834.000,505.956 857.231,542.848 880.462,568.527 903.692,594.589 926.923,564.977 950.154,605.271 973.385,647.045 996.615,665.870 1019.846,660.599 1043.077,642.402 1066.308,579.233 1089.538,570.142 1112.769,527.819 1136.000,522.088 1159.231,552.445 1182.462,492.944 1205.692,520.626 1228.923,532.074 1252.154,581.528 1275.385,593.091 1298.615,570.642 1321.846,550.492 1345.077,536.085 1368.308,507.345 1391.538,632.398 1414.769,522.982 1438.000,496.880 1461.231,537.259 1484.462,550.295 1507.692,558.756 1530.923,536.403 1554.154,561.588 1577.385,603.062 1600.615,573.992 1623.846,259.230 1647.077,325.940 1670.308,574.749 1693.538,766.299 1716.769,661.264 1740.000,601.485" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="230" x2="315" y1="198" y2="198" stroke="#21618c" stroke-width="7" />
+  <text x="335" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">M2 growth</text>
+  <polyline id="C13-cpi" points="230.000,656.308 253.231,665.044 276.462,662.156 299.692,661.233 322.923,660.348 346.154,653.439 369.385,621.180 392.615,626.646 415.846,592.828 439.077,565.969 462.308,557.489 485.538,592.355 508.769,615.377 532.000,549.830 555.231,439.804 578.462,482.931 601.692,559.597 624.923,542.522 648.154,517.045 671.385,435.299 694.615,383.530 717.846,456.049 741.077,550.875 764.308,616.727 787.538,592.180 810.769,609.210 834.000,646.380 857.231,606.527 880.462,597.206 903.692,580.303 926.923,567.422 950.154,593.659 973.385,620.870 996.615,622.611 1019.846,630.376 1043.077,625.910 1066.308,623.072 1089.538,636.462 1112.769,654.181 1136.000,639.838 1159.231,613.018 1182.462,625.442 1205.692,653.419 1228.923,637.987 1252.154,628.802 1275.385,612.660 1298.615,616.423 1321.846,624.844 1345.077,602.590 1368.308,697.221 1391.538,652.201 1414.769,617.982 1438.000,642.516 1461.231,656.153 1484.462,652.603 1507.692,686.524 1530.923,660.739 1554.154,641.145 1577.385,634.095 1600.615,648.317 1623.846,661.370 1647.077,583.216 1670.308,508.657 1693.538,596.335 1716.769,622.659 1740.000,628.511" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <line x1="870" x2="955" y1="198" y2="198" stroke="#9b431d" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="975" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">CPI inflation</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Percentage change in annual averages, comparing the same months.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Source: Federal Reserve, FRED (M2SL); BLS (CPIAUCNS), DS07.</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">2025: 11 months in both 2024 and 2025; October excluded.</text>
+</svg>
