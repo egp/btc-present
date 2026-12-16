@@ -136,3 +136,7 @@ Unittest discovery verifies DS07 source integrity, exact rational conversion fro
 ## M05/C13 chart regression tests
 
 Unittest discovery verifies DS07 source integrity, exact rational annual M2 growth and CPI inflation rates, 66 matched annual observations per series covering 1960–2025, exclusion of October from both comparison periods when calculating 2025 growth, shared linear percentage geometry, negative growth preservation, zero reference line, distinguishable series, source attribution, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.
+
+## M05/C14 chart regression tests
+
+Unittest discovery verifies DS08 source integrity, exact rational nominal federal debt values, all 82 observations including the 1976 transition quarter, chronological spacing, logarithmic vertical geometry, distinguishable series, source attribution, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.

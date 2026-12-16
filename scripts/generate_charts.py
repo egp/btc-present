@@ -2374,9 +2374,193 @@ def c13_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C13.svg': render_c13_svg(chart), 'charts/C13-notes.md': render_c13_notes(chart)}
 
 
+@dataclass(frozen=True)
+class DebtPoint:
+    period: str
+    period_end: date
+    gross_trillions: Fraction
+    public_trillions: Fraction
+
+
+@dataclass(frozen=True)
+class DebtChart:
+    chart_id: str
+    title: str
+    x_min: date
+    x_max: date
+    y_min: Fraction
+    y_max: Fraction
+    points: tuple[DebtPoint, ...]
+    source: str
+
+
+DEBT_PERIODS = tuple(map(str, range(1945, 1977))) + ('TQ',) + tuple(map(str, range(1977, 2026)))
+DEBT_HEADER = ('period,period_end,months_since_previous_fy,gross_millions,government_millions,'
+               'public_millions,fed_millions,other_millions,gross_gdp_pct,government_gdp_pct,'
+               'public_gdp_pct,fed_gdp_pct,other_gdp_pct,cpi,real_gross_millions_1945,'
+               'real_public_millions_1945,gross_growth_pct,real_gross_growth_pct').split(',')
+
+
+def _debt_period_end(period: str) -> date:
+    if period == 'TQ':
+        return date(1976, 9, 30)
+    year = int(period)
+    return date(year, 6, 30) if year <= 1976 else date(year, 9, 30)
+
+
+def _validate_debt(points: tuple[DebtPoint, ...]) -> None:
+    if tuple(p.period for p in points) != DEBT_PERIODS:
+        raise ValueError('Unexpected DS08 fiscal periods')
+    for p in points:
+        if p.period_end != _debt_period_end(p.period):
+            raise ValueError(f'Unexpected DS08 fiscal date: {p.period}')
+        if not all(isinstance(v, Fraction) and v > 0
+                   for v in (p.gross_trillions, p.public_trillions)):
+            raise ValueError(f'Invalid DS08 nominal debt: {p.period}')
+        if p.public_trillions > p.gross_trillions:
+            raise ValueError(f'DS08 public debt exceeds gross debt: {p.period}')
+
+
+def load_debt(raw: bytes) -> tuple[DebtPoint, ...]:
+    """Validate fiscal coverage and nominal components; convert millions to trillions."""
+    try:
+        rows = list(csv.reader(io.StringIO(raw.decode('ascii')), strict=True))
+        if len(rows) != len(DEBT_PERIODS) + 1 or rows[0] != DEBT_HEADER:
+            raise ValueError('Unexpected DS08 annual CSV schema or count')
+        points = []
+        for period, row in zip(DEBT_PERIODS, rows[1:]):
+            end = _debt_period_end(period)
+            months = {'1945': '', 'TQ': '3', '1977': '15'}.get(period, '12')
+            if len(row) != len(DEBT_HEADER) or row[:3] != [period, end.isoformat(), months]:
+                raise ValueError(f'Invalid DS08 fiscal coverage: {period}')
+            if not all(re.fullmatch(r'[0-9]+', v) for v in row[3:8]):
+                raise ValueError(f'Invalid DS08 nominal integer: {period}')
+            gross, government, public, fed, other = map(int, row[3:8])
+            if (min(gross, public) <= 0 or public > gross
+                    or abs(gross - government - public) > 1
+                    or abs(public - fed - other) > 1):
+                raise ValueError(f'Inconsistent DS08 nominal components: {period}')
+            points.append(DebtPoint(period, end, Fraction(gross, 1_000_000),
+                                    Fraction(public, 1_000_000)))
+        result = tuple(points)
+        _validate_debt(result)
+        return result
+    except (UnicodeError, csv.Error) as exc:
+        raise ValueError('Invalid DS08 annual CSV') from exc
+
+
+def c14_model(points: tuple[DebtPoint, ...]) -> DebtChart:
+    _validate_debt(points)
+    lower, upper = Fraction(1, 10), Fraction(100)
+    if any(not lower <= v <= upper for p in points
+           for v in (p.gross_trillions, p.public_trillions)):
+        raise ValueError('Nominal debt exceeds fixed logarithmic axis')
+    return DebtChart('C14', 'US federal debt, 1945–2025', points[0].period_end,
+                     points[-1].period_end, lower, upper, points,
+                     'Source: OMB FY 2027 Historical Tables, Table 7.1 (DS08).')
+
+
+def render_c14_svg(chart: DebtChart) -> bytes:
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Gross federal debt and debt held by the public, in nominal US dollars, '
+        'on a base-10 logarithmic axis. All 82 fiscal period observations, '
+        f'including the 1976 transition quarter. {chart.source}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 56, font_weight='bold')
+    text(90, 154, 'Nominal US dollars (trillions) · logarithmic scale', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(day):
+        return left + float(Fraction((day-chart.x_min).days,
+                                     (chart.x_max-chart.x_min).days))*(right-left)
+
+    log_min = math.log10(float(chart.y_min))
+    log_span = math.log10(float(chart.y_max)) - log_min
+
+    def y(value):
+        return bottom - (math.log10(float(value))-log_min)/log_span*(bottom-top)
+
+    for value in (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100):
+        yy = y(value)
+        major = value in (0.1, 1, 10, 100)
+        shape('line', x1=left, x2=right, y1=yy, y2=yy,
+              stroke='#b5c4cc' if major else '#e2e9ed', stroke_width=2.5 if major else 1.5)
+        text(left-24, yy+12, f'${value:g}', 36 if major else 30, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1945, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2025):
+        xx = x(_debt_period_end(str(year)))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 34, text_anchor='middle')
+    for ident, field, color, label, xpos in (
+            ('C14-gross', 'gross_trillions', '#21618c', 'Gross federal debt', 230),
+            ('C14-public', 'public_trillions', '#9b431d', 'Debt held by the public', 930)):
+        coords = ' '.join(f'{x(p.period_end):.3f},{y(getattr(p, field)):.3f}' for p in chart.points)
+        attrs = {'stroke_dasharray': '18 12'} if field == 'public_trillions' else {}
+        shape('polyline', id=ident, points=coords, fill='none', stroke=color,
+              stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+        shape('line', x1=xpos, x2=xpos+85, y1=198, y2=198, stroke=color, stroke_width=7, **attrs)
+        text(xpos+105, 211, label, 36, font_weight='bold')
+    text(90, 912, 'Fiscal-year-end observations; includes the September 1976 transition quarter.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, 'Nominal values, not adjusted for inflation. Equal vertical distances represent equal ratios.', 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c14_notes(chart: DebtChart) -> bytes:
+    first, last = chart.points[0], chart.points[-1]
+    return (f'# {chart.chart_id} — US federal debt, 1945–2025\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: distinguish gross federal debt from debt held by the public. '
+            'Gross debt includes intragovernmental holdings as well as debt held by the public; '
+            'the latter includes Federal Reserve holdings. The two lines are not additive.\n'
+            '- OMB Table 7.1 records 81 fiscal year ends and the September 1976 transition quarter. '
+            'Fiscal years ended in June through 1976 and in September from 1977 onward. '
+            'The 1976 transition quarter is retained at its actual date. Horizontal spacing '
+            'uses elapsed days, not equally spaced observations.\n'
+            '- Nominal amounts are converted exactly from millions to trillions of US dollars '
+            'and are not adjusted for inflation. The base-10 logarithmic axis spans '
+            '$0.1–$100 trillion: equal vertical distances represent equal ratios, '
+            'and a steeper upward slope corresponds to faster percentage growth. '
+            'Zero cannot be represented on this axis.\n'
+            f'- Gross debt was ${float(first.gross_trillions):.3f} trillion in 1945 and '
+            f'${float(last.gross_trillions):.2f} trillion in 2025. Debt held by the public '
+            f'was ${float(first.public_trillions):.3f} trillion and '
+            f'${float(last.public_trillions):.2f} trillion, respectively.\n'
+            '- The chart measures outstanding debt, not annual deficits, money creation, '
+            'or consumer price inflation. It does not by itself measure debt affordability '
+            'or establish causal relationships.\n'
+            '- Gross debt is solid; debt held by the public is dashed. The values are independently '
+            'rounded to millions in the source; components may differ from totals by $1 million.\n\n'
+            f'{chart.source}\n'
+            'https://www.govinfo.gov/app/details/BUDGET-2027-TAB/BUDGET-2027-TAB-8-1\n').encode('utf-8')
+
+
+def c14_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS08']
+    raw = (root / 'data/derived/ds08-debt-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS08 chart input SHA-256 mismatch')
+    chart = c14_model(load_debt(raw))
+    return {'charts/C14.svg': render_c14_svg(chart), 'charts/C14-notes.md': render_c14_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root) | c13_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root) | c13_outputs(root) | c14_outputs(root)
 
 
 def main() -> None:
@@ -2400,6 +2584,7 @@ def main() -> None:
         print('C11: PASS')
         print('C12: PASS')
         print('C13: PASS')
+        print('C14: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

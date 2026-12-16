@@ -48,6 +48,8 @@
 | D50 | Prefer combined incremental and cumulative issuance chart C11; retain frozen C10 as supplementary | Presenter visual approval; piecewise linear cumulative curve, independent vertical axes, shared block-height and approximate calendar axes, unlabeled 2027 reference marker |
 | D47 | Retain broad CPI purchasing power and pair bread price (C05A) with its reciprocal (C05B) | Presenter requested reciprocal charts and C05A identifier; familiar commodity complements broad CPI measure |
 
+| D51 | Use logarithmic vertical axis for C14 nominal federal debt | Presenter approved; percentage growth rates are more apparent over the full historical period |
+
 ## Proposed implementation decisions — pending review
 
 | ID | Proposal | Rationale |
