@@ -140,3 +140,7 @@ Unittest discovery verifies DS07 source integrity, exact rational annual M2 grow
 ## M05/C14 chart regression tests
 
 Unittest discovery verifies DS08 source integrity, exact rational nominal federal debt values, all 82 observations including the 1976 transition quarter, chronological spacing, logarithmic vertical geometry, distinguishable series, source attribution, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.
+
+## M05/C15 chart regression tests
+
+Unittest discovery verifies DS08 source integrity, exact rational inflation-adjusted federal debt values in June 1945 dollars, fiscal-year-end monthly CPI alignment, all 82 observations including the 1976 transition quarter, chronological spacing, logarithmic vertical geometry, distinguishable series, OMB and BLS attribution, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.

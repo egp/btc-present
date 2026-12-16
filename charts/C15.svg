@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">Inflation-adjusted US federal debt, 1945–2025</title>
+  <desc id="chart-description">Gross federal debt and debt held by the public, in constant June 1945 US dollars, on a base-10 logarithmic axis. All 82 fiscal period observations, including the 1976 transition quarter. Source: OMB FY 2027 Historical Tables, Table 7.1; BLS CPI-U via FRED (DS08).</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="56" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Inflation-adjusted US federal debt, 1945–2025</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">June 1945 US dollars (trillions) · logarithmic scale</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#b5c4cc" stroke-width="2.5" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$0.1</text>
+  <line x1="230" x2="1740" y1="717.1095412227573" y2="717.1095412227573" stroke="#e2e9ed" stroke-width="1.5" />
+  <text x="206" y="729.1095412227573" font-size="30" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$0.2</text>
+  <line x1="230" x2="1740" y1="604.8904587772427" y2="604.8904587772427" stroke="#e2e9ed" stroke-width="1.5" />
+  <text x="206" y="616.8904587772427" font-size="30" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$0.5</text>
+  <line x1="230" x2="1740" y1="520.0" y2="520.0" stroke="#b5c4cc" stroke-width="2.5" />
+  <text x="206" y="532.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$1</text>
+  <line x1="230" x2="1740" y1="435.1095412227573" y2="435.1095412227573" stroke="#e2e9ed" stroke-width="1.5" />
+  <text x="206" y="447.1095412227573" font-size="30" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$2</text>
+  <line x1="230" x2="1740" y1="322.8904587772427" y2="322.8904587772427" stroke="#e2e9ed" stroke-width="1.5" />
+  <text x="206" y="334.8904587772427" font-size="30" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$5</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#b5c4cc" stroke-width="2.5" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">$10</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1945</text>
+  <line x1="324.0659115720524" x2="324.0659115720524" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="324.0659115720524" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1950</text>
+  <line x1="512.2492494541484" x2="512.2492494541484" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="512.2492494541484" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="700.3810725982532" x2="700.3810725982532" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="700.3810725982532" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1970</text>
+  <line x1="893.3037663755458" x2="893.3037663755458" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="893.3037663755458" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1980</text>
+  <line x1="1081.4355895196506" x2="1081.4355895196506" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1081.4355895196506" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1990</text>
+  <line x1="1269.6189274017468" x2="1269.6189274017468" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1269.6189274017468" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2000</text>
+  <line x1="1457.7507505458516" x2="1457.7507505458516" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1457.7507505458516" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2010</text>
+  <line x1="1645.9340884279475" x2="1645.9340884279475" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1645.9340884279475" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C15-gross" points="230.000,684.920 248.803,683.901 267.606,710.226 286.460,723.853 305.263,722.552 324.066,719.998 342.869,731.103 361.723,732.094 380.526,730.269 399.329,728.512 418.132,726.002 436.986,729.023 455.789,733.208 474.592,733.355 493.395,730.832 512.249,731.621 531.052,731.554 549.855,728.959 568.658,727.616 587.512,726.964 606.315,726.910 625.118,727.646 643.921,726.627 662.775,721.911 681.578,729.412 700.381,731.590 719.184,728.680 738.038,723.896 756.841,722.782 775.644,730.871 794.447,727.988 813.301,716.847 818.041,715.751 836.844,712.166 855.646,710.334 874.449,716.346 893.304,719.661 912.107,721.345 930.910,710.977 949.712,691.485 968.567,680.489 987.370,665.933 1006.173,649.174 1024.975,642.021 1043.830,634.385 1062.633,627.634 1081.436,621.291 1100.238,611.253 1119.093,601.839 1137.896,594.841 1156.699,590.456 1175.502,586.429 1194.356,583.725 1213.159,581.977 1231.962,581.326 1250.765,581.689 1269.619,585.343 1288.422,585.510 1307.225,578.577 1326.028,570.764 1344.882,563.508 1363.685,560.275 1382.488,554.595 1401.291,550.892 1420.145,543.389 1438.948,520.578 1457.751,506.011 1476.554,499.957 1495.408,492.138 1514.211,488.583 1533.014,482.965 1551.817,480.700 1570.671,473.243 1589.474,471.842 1608.277,467.210 1627.080,462.586 1645.934,443.288 1664.737,443.145 1683.540,442.648 1702.343,438.842 1721.197,433.743 1740.000,430.143" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="230" x2="315" y1="198" y2="198" stroke="#21618c" stroke-width="7" />
+  <text x="335" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Gross federal debt</text>
+  <polyline id="C15-public" points="230.000,697.264 248.803,697.828 267.606,726.943 286.460,742.594 305.263,742.682 324.066,739.511 342.869,752.522 361.723,755.080 380.526,754.409 399.329,751.482 418.132,749.419 436.986,754.126 455.789,759.686 474.592,759.267 493.395,755.667 512.249,756.643 531.052,756.685 549.855,753.456 568.658,752.156 587.512,752.369 606.315,752.858 625.118,754.549 643.921,756.559 662.775,751.504 681.578,762.968 700.381,767.896 719.184,765.157 738.038,760.854 756.841,761.139 775.644,772.768 794.447,766.812 813.301,750.615 818.041,747.769 836.844,743.016 855.646,740.486 874.449,748.046 893.304,749.595 912.107,749.671 930.910,736.340 949.712,714.436 968.567,702.523 987.370,688.851 1006.173,673.351 1024.975,668.505 1043.830,663.448 1062.633,660.618 1081.436,656.176 1100.238,646.924 1119.093,637.137 1137.896,630.634 1156.699,627.439 1175.502,624.551 1194.356,623.845 1213.159,625.207 1231.962,628.692 1250.765,634.826 1269.619,646.728 1288.422,653.213 1307.225,647.166 1326.028,637.708 1344.882,629.368 1363.685,626.798 1382.488,623.141 1401.291,621.350 1420.145,609.867 1438.948,576.138 1457.751,555.673 1476.554,546.114 1495.408,535.325 1514.211,529.379 1533.014,523.505 1551.817,520.275 1570.671,512.615 1589.474,511.090 1608.277,505.113 1627.080,499.279 1645.934,473.526 1664.737,472.784 1683.540,472.067 1702.343,466.895 1721.197,461.032 1740.000,456.381" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <line x1="930" x2="1015" y1="198" y2="198" stroke="#9b431d" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="1035" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Debt held by the public</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Fiscal-year-end observations; includes the September 1976 transition quarter.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Source: OMB FY 2027 Historical Tables, Table 7.1; BLS CPI-U via FRED (DS08).</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Inflation-adjusted using fiscal-year-end CPI-U; equal vertical distances represent equal ratios.</text>
+</svg>
