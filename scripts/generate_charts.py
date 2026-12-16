@@ -2708,9 +2708,174 @@ def c15_outputs(root: Path = ROOT) -> dict[str, bytes]:
     return {'charts/C15.svg': render_c15_svg(chart), 'charts/C15-notes.md': render_c15_notes(chart)}
 
 
+@dataclass(frozen=True)
+class DebtGDPPoint:
+    period: str
+    period_end: date
+    gross_gdp_pct: Fraction
+    public_gdp_pct: Fraction
+
+
+@dataclass(frozen=True)
+class DebtGDPChart:
+    chart_id: str
+    title: str
+    x_min: date
+    x_max: date
+    y_min: Fraction
+    y_max: Fraction
+    points: tuple[DebtGDPPoint, ...]
+    source: str
+
+
+def _validate_debt_gdp(points: tuple[DebtGDPPoint, ...]) -> None:
+    if tuple(p.period for p in points) != DEBT_PERIODS:
+        raise ValueError('Unexpected DS08 fiscal periods')
+    for p in points:
+        if p.period_end != _debt_period_end(p.period):
+            raise ValueError(f'Unexpected DS08 fiscal date: {p.period}')
+        if not all(isinstance(v, Fraction) and v > 0 and (10*v).denominator == 1
+                   for v in (p.gross_gdp_pct, p.public_gdp_pct)):
+            raise ValueError(f'Invalid DS08 debt/GDP ratio: {p.period}')
+        if p.public_gdp_pct > p.gross_gdp_pct:
+            raise ValueError(f'DS08 public debt/GDP exceeds gross debt/GDP: {p.period}')
+
+
+def load_debt_gdp(raw: bytes) -> tuple[DebtGDPPoint, ...]:
+    """Retain published OMB ratios, including independent rounding."""
+    nominal = load_debt(raw)
+    try:
+        rows = list(csv.DictReader(io.StringIO(raw.decode('ascii')), strict=True))
+        points = []
+        for point, row in zip(nominal, rows):
+            fields = ('gross_gdp_pct', 'government_gdp_pct', 'public_gdp_pct',
+                      'fed_gdp_pct', 'other_gdp_pct')
+            values = [row[field] for field in fields]
+            if not all(re.fullmatch(r'[0-9]+(?:/[0-9]+)?', v) for v in values):
+                raise ValueError(f'Invalid DS08 ratio rational: {point.period}')
+            gross, government, public, fed, other = map(Fraction, values)
+            if any(v < 0 or (10*v).denominator != 1
+                   for v in (gross, government, public, fed, other)):
+                raise ValueError(f'Invalid DS08 ratio precision: {point.period}')
+            if (abs(gross-government-public) > Fraction(1, 10)
+                    or abs(public-fed-other) > Fraction(1, 10)):
+                raise ValueError(f'Inconsistent DS08 ratio components: {point.period}')
+            points.append(DebtGDPPoint(point.period, point.period_end, gross, public))
+        result = tuple(points)
+        _validate_debt_gdp(result)
+        return result
+    except (UnicodeError, csv.Error, ZeroDivisionError) as exc:
+        raise ValueError('Invalid DS08 debt/GDP CSV') from exc
+
+
+def c16_model(points: tuple[DebtGDPPoint, ...]) -> DebtGDPChart:
+    _validate_debt_gdp(points)
+    if any(p.gross_gdp_pct > 140 for p in points):
+        raise ValueError('Debt/GDP exceeds fixed percentage axis')
+    return DebtGDPChart('C16', 'US federal debt as a percentage of GDP, 1945–2025',
+                        points[0].period_end, points[-1].period_end,
+                        Fraction(0), Fraction(140), points,
+                        'Source: OMB FY 2027 Historical Tables, Table 7.1 (DS08).')
+
+
+def render_c16_svg(chart: DebtGDPChart) -> bytes:
+    root = ET.Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'width': '1920',
+                              'height': '1080', 'viewBox': '0 0 1920 1080', 'role': 'img',
+                              'aria-labelledby': 'chart-title chart-description'})
+    ET.SubElement(root, 'title', id='chart-title').text = chart.title
+    ET.SubElement(root, 'desc', id='chart-description').text = (
+        'Gross federal debt and debt held by the public as percentages of GDP, '
+        'on a linear axis with a 100% reference line. All 82 fiscal period observations, '
+        f'including the 1976 transition quarter. {chart.source}')
+
+    def shape(tag, **attrs):
+        return ET.SubElement(root, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
+
+    def text(x, y, value, size=36, **attrs):
+        shape('text', x=x, y=y, font_size=size, font_family='Arial, sans-serif',
+              fill='#172b3a', **attrs).text = value
+
+    shape('rect', width=1920, height=1080, fill='#ffffff')
+    text(90, 92, chart.title, 56, font_weight='bold')
+    text(90, 154, 'Percentage of gross domestic product (GDP)', 38)
+    left, right, top, bottom = 230, 1740, 238, 802
+
+    def x(day):
+        return left + float(Fraction((day-chart.x_min).days,
+                                     (chart.x_max-chart.x_min).days))*(right-left)
+
+    def y(value):
+        return bottom - float((value-chart.y_min)/(chart.y_max-chart.y_min))*(bottom-top)
+
+    for value in range(0, 141, 20):
+        yy = y(value)
+        reference = value == 100
+        attrs = {'id': 'C16-100'} if reference else {}
+        shape('line', x1=left, x2=right, y1=yy, y2=yy,
+              stroke='#657782' if reference else '#d5dfe5',
+              stroke_width=4 if reference else 2, **attrs)
+        text(left-24, yy+12, f'{value}%', 36, text_anchor='end')
+    shape('line', x1=left, x2=left, y1=top, y2=bottom, stroke='#172b3a', stroke_width=3)
+    shape('line', x1=left, x2=right, y1=bottom, y2=bottom, stroke='#172b3a', stroke_width=3)
+    for year in (1945, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020, 2025):
+        xx = x(_debt_period_end(str(year)))
+        shape('line', x1=xx, x2=xx, y1=bottom, y2=bottom+12, stroke='#172b3a', stroke_width=3)
+        text(xx, bottom+55, str(year), 34, text_anchor='middle')
+    for ident, field, color, label, xpos in (
+            ('C16-gross', 'gross_gdp_pct', '#21618c', 'Gross federal debt', 230),
+            ('C16-public', 'public_gdp_pct', '#9b431d', 'Debt held by the public', 930)):
+        coords = ' '.join(f'{x(p.period_end):.3f},{y(getattr(p, field)):.3f}' for p in chart.points)
+        attrs = {'stroke_dasharray': '18 12'} if field == 'public_gdp_pct' else {}
+        shape('polyline', id=ident, points=coords, fill='none', stroke=color,
+              stroke_width=7, stroke_linejoin='round', stroke_linecap='round', **attrs)
+        shape('line', x1=xpos, x2=xpos+85, y1=198, y2=198, stroke=color, stroke_width=7, **attrs)
+        text(xpos+105, 211, label, 36, font_weight='bold')
+    text(90, 912, 'Fiscal-year-end observations; includes the September 1976 transition quarter.', 32)
+    text(90, 961, chart.source, 32)
+    text(90, 1010, 'Published OMB ratios; 100% equals one year of economic output, not an insolvency threshold.', 32)
+    ET.indent(root, space='  ')
+    return ET.tostring(root, encoding='utf-8', xml_declaration=True) + b'\n'
+
+
+def render_c16_notes(chart: DebtGDPChart) -> bytes:
+    first, last = chart.points[0], chart.points[-1]
+    return (f'# {chart.chart_id} — US federal debt as a percentage of GDP, 1945–2025\n\n'
+            'Placement: Part I, I.4. Chart interpretation draft, not a timed slide.\n\n'
+            '- Objective: compare outstanding federal debt with annual economic output (GDP), '
+            'rather than nominal dollars (C14) or inflation-adjusted dollars (C15). Gross debt '
+            'includes intragovernmental holdings and debt held by the public, including Federal '
+            'Reserve holdings; the two series are not additive.\n'
+            '- OMB Table 7.1 provides 81 fiscal year ends and the September 1976 transition quarter. '
+            'Fiscal years ended in June through 1976 and September from 1977 onward. '
+            'Horizontal spacing uses actual elapsed days.\n'
+            '- Use published OMB debt/GDP percentages directly, at one-decimal-place precision; '
+            'do not recompute them from CPI or substitute another GDP series. Independent rounding '
+            'can cause component totals to differ by 0.1 percentage point.\n'
+            f'- Gross debt was {float(first.gross_gdp_pct):.1f}% of GDP in 1945 and '
+            f'{float(last.gross_gdp_pct):.1f}% in 2025. Debt held by the public was '
+            f'{float(first.public_gdp_pct):.1f}% and {float(last.public_gdp_pct):.1f}%, respectively.\n'
+            '- The linear axis spans 0–140%; the 100% reference line indicates debt equal '
+            'to one year of economic output, not a threshold of insolvency. GDP is an annual '
+            'flow; debt is a stock. Gross debt is solid; public debt is dashed.\n'
+            '- The ratio is not a complete measure of debt affordability, debt service costs, '
+            'annual deficits, money creation or consumer price inflation. Changes may reflect '
+            'changes in debt, GDP, or both.\n\n'
+            f'{chart.source}\n'
+            'https://www.govinfo.gov/app/details/BUDGET-2027-TAB/BUDGET-2027-TAB-8-1\n').encode('utf-8')
+
+
+def c16_outputs(root: Path = ROOT) -> dict[str, bytes]:
+    ds = json.loads((root / 'data/MANIFEST.json').read_text())['DS08']
+    raw = (root / 'data/derived/ds08-debt-annual.csv').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ds['derived_sha256']:
+        raise ValueError('DS08 chart input SHA-256 mismatch')
+    chart = c16_model(load_debt_gdp(raw))
+    return {'charts/C16.svg': render_c16_svg(chart), 'charts/C16-notes.md': render_c16_notes(chart)}
+
+
 def chart_outputs(root: Path = ROOT) -> dict[str, bytes]:
     """Return all chart artifacts for the offline generation/check gate."""
-    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root) | c13_outputs(root) | c14_outputs(root) | c15_outputs(root)
+    return c01_outputs(root) | c02_outputs(root) | c03_outputs(root) | c04_outputs(root) | c05_outputs(root) | c06_outputs(root) | c07_outputs(root) | c08_outputs(root) | c09_outputs(root) | c10_outputs(root) | c11_outputs(root) | c12_outputs(root) | c13_outputs(root) | c14_outputs(root) | c15_outputs(root) | c16_outputs(root)
 
 
 def main() -> None:
@@ -2736,6 +2901,7 @@ def main() -> None:
         print('C13: PASS')
         print('C14: PASS')
         print('C15: PASS')
+        print('C16: PASS')
     else:
         for name, content in outputs.items():
             path = ROOT / name

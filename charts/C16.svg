@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="chart-title chart-description">
+  <title id="chart-title">US federal debt as a percentage of GDP, 1945–2025</title>
+  <desc id="chart-description">Gross federal debt and debt held by the public as percentages of GDP, on a linear axis with a 100% reference line. All 82 fiscal period observations, including the 1976 transition quarter. Source: OMB FY 2027 Historical Tables, Table 7.1 (DS08).</desc>
+  <rect width="1920" height="1080" fill="#ffffff" />
+  <text x="90" y="92" font-size="56" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">US federal debt as a percentage of GDP, 1945–2025</text>
+  <text x="90" y="154" font-size="38" font-family="Arial, sans-serif" fill="#172b3a">Percentage of gross domestic product (GDP)</text>
+  <line x1="230" x2="1740" y1="802.0" y2="802.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="814.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">0%</text>
+  <line x1="230" x2="1740" y1="721.4285714285714" y2="721.4285714285714" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="733.4285714285714" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">20%</text>
+  <line x1="230" x2="1740" y1="640.8571428571429" y2="640.8571428571429" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="652.8571428571429" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">40%</text>
+  <line x1="230" x2="1740" y1="560.2857142857143" y2="560.2857142857143" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="572.2857142857143" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">60%</text>
+  <line x1="230" x2="1740" y1="479.7142857142857" y2="479.7142857142857" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="491.7142857142857" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">80%</text>
+  <line x1="230" x2="1740" y1="399.1428571428571" y2="399.1428571428571" stroke="#657782" stroke-width="4" id="C16-100" />
+  <text x="206" y="411.1428571428571" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">100%</text>
+  <line x1="230" x2="1740" y1="318.5714285714286" y2="318.5714285714286" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="330.5714285714286" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">120%</text>
+  <line x1="230" x2="1740" y1="238.0" y2="238.0" stroke="#d5dfe5" stroke-width="2" />
+  <text x="206" y="250.0" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="end">140%</text>
+  <line x1="230" x2="230" y1="238" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230" x2="1740" y1="802" y2="802" stroke="#172b3a" stroke-width="3" />
+  <line x1="230.0" x2="230.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="230.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1945</text>
+  <line x1="324.0659115720524" x2="324.0659115720524" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="324.0659115720524" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1950</text>
+  <line x1="512.2492494541484" x2="512.2492494541484" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="512.2492494541484" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1960</text>
+  <line x1="700.3810725982532" x2="700.3810725982532" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="700.3810725982532" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1970</text>
+  <line x1="893.3037663755458" x2="893.3037663755458" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="893.3037663755458" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1980</text>
+  <line x1="1081.4355895196506" x2="1081.4355895196506" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1081.4355895196506" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">1990</text>
+  <line x1="1269.6189274017468" x2="1269.6189274017468" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1269.6189274017468" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2000</text>
+  <line x1="1457.7507505458516" x2="1457.7507505458516" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1457.7507505458516" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2010</text>
+  <line x1="1645.9340884279475" x2="1645.9340884279475" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1645.9340884279475" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2020</text>
+  <line x1="1740.0" x2="1740.0" y1="802" y2="814" stroke="#172b3a" stroke-width="3" />
+  <text x="1740.0" y="857" font-size="34" font-family="Arial, sans-serif" fill="#172b3a" text-anchor="middle">2025</text>
+  <polyline id="C16-gross" points="230.000,339.117 248.803,323.003 267.606,368.526 286.460,414.451 305.263,433.789 324.066,430.566 342.869,487.369 361.723,509.526 380.526,521.611 399.329,520.000 418.132,530.071 436.986,551.423 455.789,565.120 474.592,563.911 493.395,572.371 512.249,582.846 531.052,586.471 549.855,593.723 568.658,599.766 587.512,609.434 606.315,619.103 625.118,632.397 643.921,638.037 662.775,636.426 681.578,651.734 700.381,655.360 719.184,654.554 738.038,657.777 756.841,663.014 775.644,670.669 794.447,666.237 813.301,660.194 818.041,664.626 836.844,661.403 855.646,664.223 874.449,671.877 893.304,670.669 912.107,673.891 930.910,663.820 949.712,645.691 968.567,642.469 987.370,630.383 1006.173,613.463 1024.975,603.794 1043.830,598.154 1062.633,594.126 1081.436,582.846 1100.238,563.911 1119.093,550.617 1137.896,543.366 1156.699,541.351 1175.502,539.740 1194.356,539.337 1213.159,546.186 1231.962,555.049 1250.765,563.911 1269.619,578.011 1288.422,581.234 1307.225,571.566 1326.028,560.689 1344.882,555.854 1363.685,553.840 1382.488,552.229 1401.291,549.811 1420.145,530.071 1438.948,471.254 1457.751,435.803 1476.554,417.271 1495.408,400.754 1514.211,398.337 1533.014,390.683 1551.817,399.949 1570.671,379.806 1589.474,381.820 1608.277,379.000 1627.080,372.957 1645.934,293.997 1664.737,305.680 1683.540,316.154 1702.343,316.960 1721.197,311.723 1740.000,305.277" fill="none" stroke="#21618c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="230" x2="315" y1="198" y2="198" stroke="#21618c" stroke-width="7" />
+  <text x="335" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Gross federal debt</text>
+  <polyline id="C16-public" points="230.000,383.431 248.803,374.569 267.606,423.717 286.460,469.240 305.263,489.786 324.066,485.354 342.869,538.129 361.723,559.883 380.526,571.566 399.329,568.343 418.132,577.206 436.986,597.751 455.789,611.449 474.592,609.434 493.395,614.671 512.249,623.534 531.052,626.354 549.855,631.591 568.658,636.426 587.512,645.691 606.315,653.749 625.118,665.834 643.921,673.489 662.775,671.877 681.578,687.589 700.381,692.826 719.184,692.826 738.038,695.243 756.841,700.480 775.644,708.537 794.447,702.897 813.301,694.437 818.041,696.049 836.844,692.826 855.646,694.437 874.449,701.286 893.304,699.271 912.107,700.480 930.910,689.603 949.712,672.280 968.567,668.654 987.370,659.791 1006.173,646.900 1024.975,642.469 1043.830,641.260 1062.633,643.274 1081.436,637.231 1100.238,624.340 1119.093,613.463 1137.896,609.031 1156.699,609.434 1175.502,609.837 1194.356,612.657 1213.159,622.326 1231.962,634.009 1250.765,647.706 1269.619,666.237 1288.422,675.100 1307.225,670.266 1326.028,662.209 1344.882,658.180 1363.685,657.777 1382.488,659.389 1401.291,660.194 1420.145,644.080 1438.948,591.709 1457.751,557.869 1476.554,538.129 1495.408,520.000 1514.211,512.749 1533.014,506.706 1551.817,511.137 1570.671,495.829 1589.474,497.037 1608.277,491.397 1627.080,484.146 1645.934,405.186 1664.737,412.437 1683.540,419.689 1702.343,416.063 1721.197,409.617 1740.000,401.157" fill="none" stroke="#9b431d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="18 12" />
+  <line x1="930" x2="1015" y1="198" y2="198" stroke="#9b431d" stroke-width="7" stroke-dasharray="18 12" />
+  <text x="1035" y="211" font-size="36" font-family="Arial, sans-serif" fill="#172b3a" font-weight="bold">Debt held by the public</text>
+  <text x="90" y="912" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Fiscal-year-end observations; includes the September 1976 transition quarter.</text>
+  <text x="90" y="961" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Source: OMB FY 2027 Historical Tables, Table 7.1 (DS08).</text>
+  <text x="90" y="1010" font-size="32" font-family="Arial, sans-serif" fill="#172b3a">Published OMB ratios; 100% equals one year of economic output, not an insolvency threshold.</text>
+</svg>
