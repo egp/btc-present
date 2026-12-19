@@ -172,3 +172,10 @@ Ten additional tests verify centralized and peer network topology,
 distinct shadow and backup database connections, accessibility,
 layout geometry, synchronized notes, deterministic regeneration,
 corruption rejection, standalone SVG and frozen G03 preservation.
+
+## M06/G05 conceptual diagram regression tests
+
+Ten additional tests verify distinct network responsibilities,
+directional information flows, arrow geometry, accessibility,
+synchronized notes, deterministic regeneration, corruption
+rejection, standalone SVG and frozen G04 preservation.

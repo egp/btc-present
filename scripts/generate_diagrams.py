@@ -460,6 +460,128 @@ computers or copies of the records exist.
     return text.encode("utf-8")
 
 
+def render_g05_svg() -> bytes:
+    lines = _svg_header("G05 — Bitcoin network roles")
+    lines.append(_text(960, 90, "G05 — Bitcoin network roles", size=44, weight="700"))
+    lines.append(_text(960, 145, "How transaction and block information moves between roles.",
+                       size=34, fill="#374151"))
+
+    def arrow(x1, y1, x2, y2):
+        # Explicit SVG arrowheads avoid external resources and marker references.
+        if y1 == y2 and x1 != x2:
+            direction = 1 if x2 > x1 else -1
+            base = x2 - 18 * direction
+            points = ((x2, y2), (base, y2 - 10), (base, y2 + 10))
+        elif x1 == x2 and y1 != y2:
+            direction = 1 if y2 > y1 else -1
+            base = y2 - 18 * direction
+            points = ((x2, y2), (x2 - 10, base), (x2 + 10, base))
+        else:
+            raise ValueError("G05 arrows must be horizontal or vertical")
+        lines.append(_line(x1, y1, x2, y2, stroke_width=4))
+        coords = " ".join(f"{x},{y}" for x, y in points)
+        lines.append(f'  <polygon points="{coords}" fill="#4b5563"/>')
+
+    # Information flow, not authority or custody. Full nodes are a role
+    # performed throughout a peer network, not a central server.
+    arrow(505, 450, 740, 450)    # Wallets submit signed transactions.
+    arrow(1415, 450, 1180, 450)  # Miners propose blocks to the network.
+    arrow(1180, 550, 1415, 550)  # Network relays transactions to miners.
+    arrow(960, 605, 960, 740)    # An explorer indexes data from nodes.
+
+    for x, title, body in (
+        (65, "Wallets", ("Prepare transactions", "Sign with private keys", "or use a separate signer")),
+        (740, "Full node network", ("Independently validate", "transactions and blocks",
+                             "Relay eligible data")),
+        (1415, "Miners", ("Compete using", "proof of work", "Propose blocks")),
+    ):
+        lines.append(_box(x, 270, 440, 335, fill="#e8f0fb" if x == 740 else "#f4f7fb",
+                          stroke_width=4))
+        lines.append(_text(x + 220, 340, title, size=42, weight="700"))
+        lines.append(_line(x + 40, 365, x + 400, 365, stroke_width=2))
+        for j, line in enumerate(body):
+            lines.append(_text(x + 220, 425 + 56 * j, line, size=34))
+
+    lines.append(_text(622, 390, "Signed", size=32, fill="#374151"))
+    lines.append(_text(622, 428, "transactions", size=32, fill="#374151"))
+    lines.append(_text(1297, 390, "Proposed", size=32, fill="#374151"))
+    lines.append(_text(1297, 428, "blocks", size=32, fill="#374151"))
+    lines.append(_text(1297, 528, "Transactions", size=32, fill="#374151"))
+    lines.append(_text(988, 688, "Ledger data", size=32, anchor="start", fill="#374151"))
+
+    lines.append(_box(680, 740, 560, 190, stroke_width=4))
+    lines.append(_text(960, 808, "Block explorers", size=42, weight="700"))
+    lines.append(_text(960, 864, "Index and display ledger data", size=34))
+    lines.append(_text(960, 906, "for people to inspect", size=34))
+
+    lines.append(_text(960, 1005, "A role is a function, not necessarily a separate machine.",
+                       size=36, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g05() -> bytes:
+    text = """# G05 — Bitcoin network roles
+
+## Section
+
+Part II — II.2 Blockchain and distributed nodes
+
+## Purpose
+
+Distinguish wallets, full nodes, miners and block explorers.
+Explain how transaction and block information can flow among them
+without introducing a central record keeper.
+
+## Talk track
+
+- “A wallet manages signing access and helps prepare transactions.
+  A signing wallet or separate signer uses the necessary private
+  keys to authorize a spend. A wallet does not literally hold coins.”
+- “A signed transaction may be submitted to one or more nodes. Full
+  nodes independently validate transactions and blocks and relay
+  eligible information to peers; they maintain their own ledger view.”
+- “Miners compete using proof of work. A miner or mining pool can
+  assemble a candidate block from eligible transactions and propose
+  a block when sufficient proof of work has been found.”
+- “A full node still checks a proposed block against its rules;
+  miners cannot make invalid transactions valid by doing work.”
+- “A block explorer indexes and displays transaction and block data
+  obtained from nodes. It is a convenient viewing tool, not a
+  replacement for independent validation.”
+- “These are functions, not four necessarily separate machines.
+  For example, a miner can also operate a full node, and a wallet
+  can use its owner's node.”
+
+## Diagram reading order
+
+1. Start at wallets, with signed transactions entering the peer network.
+2. Read the full-node validation role.
+3. Follow the arrows between nodes and miners: transactions flow
+   toward miners, proposed blocks return for independent checks.
+4. Follow ledger data to the block explorer.
+5. Finish with the distinction between functions and physical machines.
+
+## Caveats
+
+- Arrows show selected information flows, not an exhaustive network
+  topology or a mandatory sequence of operations. Full nodes
+  exchange data directly with peers, as illustrated in G04.
+- Watch-only wallets cannot sign; hardware signers may sign externally.
+  Wallets may learn about balances and transactions from nodes or
+  service providers; not all wallets provide independent validation.
+- Not every consensus-valid unconfirmed transaction is relayed;
+  local relay and mempool policies also matter.
+- Mining pool participants may perform hashing without individually
+  constructing the block template. Nodes validate independently and
+  select a valid chain with the greatest cumulative proof of work;
+  node count is not a vote.
+- Block explorers can be incomplete, stale or incorrect. A display
+  alone does not prove validity.
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -470,6 +592,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G03-notes.md", notes_g03()),
         ("G04.svg", render_g04_svg()),
         ("G04-notes.md", notes_g04()),
+        ("G05.svg", render_g05_svg()),
+        ("G05-notes.md", notes_g05()),
     )
 
 

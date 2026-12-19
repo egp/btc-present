@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G05 — Bitcoin network roles</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G05 — Bitcoin network roles</text>
+  <text x="960" y="145" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">How transaction and block information moves between roles.</text>
+  <line x1="505" y1="450" x2="740" y2="450" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="740,450 722,440 722,460" fill="#4b5563"/>
+  <line x1="1415" y1="450" x2="1180" y2="450" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1180,450 1198,440 1198,460" fill="#4b5563"/>
+  <line x1="1180" y1="550" x2="1415" y2="550" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1415,550 1397,540 1397,560" fill="#4b5563"/>
+  <line x1="960" y1="605" x2="960" y2="740" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="960,740 950,722 970,722" fill="#4b5563"/>
+  <rect x="65" y="270" width="440" height="335" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="285" y="340" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Wallets</text>
+  <line x1="105" y1="365" x2="465" y2="365" stroke="#4b5563" stroke-width="2"/>
+  <text x="285" y="425" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Prepare transactions</text>
+  <text x="285" y="481" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Sign with private keys</text>
+  <text x="285" y="537" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">or use a separate signer</text>
+  <rect x="740" y="270" width="440" height="335" rx="24" ry="24" fill="#e8f0fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="960" y="340" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Full node network</text>
+  <line x1="780" y1="365" x2="1140" y2="365" stroke="#4b5563" stroke-width="2"/>
+  <text x="960" y="425" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Independently validate</text>
+  <text x="960" y="481" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">transactions and blocks</text>
+  <text x="960" y="537" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Relay eligible data</text>
+  <rect x="1415" y="270" width="440" height="335" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1635" y="340" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Miners</text>
+  <line x1="1455" y1="365" x2="1815" y2="365" stroke="#4b5563" stroke-width="2"/>
+  <text x="1635" y="425" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Compete using</text>
+  <text x="1635" y="481" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">proof of work</text>
+  <text x="1635" y="537" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Propose blocks</text>
+  <text x="622" y="390" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Signed</text>
+  <text x="622" y="428" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">transactions</text>
+  <text x="1297" y="390" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Proposed</text>
+  <text x="1297" y="428" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">blocks</text>
+  <text x="1297" y="528" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Transactions</text>
+  <text x="988" y="688" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="start" fill="#374151">Ledger data</text>
+  <rect x="680" y="740" width="560" height="190" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="960" y="808" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Block explorers</text>
+  <text x="960" y="864" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Index and display ledger data</text>
+  <text x="960" y="906" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">for people to inspect</text>
+  <text x="960" y="1005" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">A role is a function, not necessarily a separate machine.</text>
+</svg>
