@@ -1834,6 +1834,185 @@ authorizes spending without exporting the private keys.
     return text.encode("utf-8")
 
 
+def render_g14_svg() -> bytes:
+    from itertools import combinations
+
+    keys = ("A", "B", "C")
+    threshold = 2
+    pairs = tuple(combinations(keys, threshold))
+
+    lines = _svg_header("G14 — Multisignature authorization and recovery")
+    lines.append(_text(960, 90, "G14 — Multisignature authorization and recovery",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145,
+                       "Think of a safe that can be opened using any two of three different keys.",
+                       size=34, fill="#374151"))
+
+    # The threshold is a spending condition of the output, not a
+    # requirement for three particular hardware devices or people.
+    lines.append(_box(65, 220, 870, 580, fill="#f4f7fb", stroke="#1f2937"))
+    lines.append(_text(500, 282, "2-of-3 spending condition", size=42, weight="700"))
+    lines.append(_text(500, 339, "Three distinct signing keys", size=36, fill="#374151"))
+
+    for x, key in zip((100, 380, 660), keys):
+        lines.append(_box(x, 370, 240, 110, fill="#e8f0fb", stroke="#0f172a"))
+        lines.append(_text(x + 120, 438, f"Key {key}", size=40, weight="700"))
+
+    lines.append(_text(500, 545, "Any two can authorize a spend", size=36, weight="700"))
+    for x, (key1, key2) in zip((100, 380, 660), pairs):
+        lines.append(_box(x, 575, 240, 100, fill="#ecfdf5", stroke="#166534"))
+        lines.append(_text(x + 120, 637, f"{key1} + {key2}", size=42,
+                           weight="700", fill="#166534"))
+    lines.append(_text(500, 751, "One key alone is insufficient.", size=36,
+                       weight="700", fill="#991b1b"))
+
+    # Recovery status depends on distinct usable keys, not copies or devices;
+    # this comparison assumes unavailable keys cannot be restored.
+    lines.append(_box(985, 220, 870, 580, fill="#f4f7fb", stroke="#1f2937"))
+    lines.append(_text(1420, 282, "Recovery and redundancy", size=42, weight="700"))
+    lines.append(_text(1420, 339, "If unavailable keys cannot be recovered", size=34,
+                       fill="#374151"))
+    for y, unavailable, heading in (
+        (370, 1, "One key unavailable"),
+        (575, 2, "Two keys unavailable"),
+    ):
+        remaining = len(keys) - unavailable
+        can_authorize = remaining >= threshold
+        fill = "#ecfdf5" if can_authorize else "#fef2f2"
+        stroke = "#166534" if can_authorize else "#991b1b"
+        lines.append(_box(1020, y, 800, 175, fill=fill, stroke=stroke))
+        lines.append(_text(1420, y + 49, heading, size=38, weight="700"))
+        remainder = "Two usable keys remain" if remaining == 2 else "One usable key remains"
+        lines.append(_text(1420, y + 97, remainder, size=34))
+        outcome = "Threshold met" if can_authorize else "Not enough keys"
+        lines.append(_text(1420, y + 148, outcome, size=36, weight="700", fill=stroke))
+
+    lines.append(_text(960, 860,
+                       "Recovery also requires the wallet configuration and spending policy.",
+                       size=37, weight="700"))
+    lines.append(_text(960, 926,
+                       "A lost device is not a lost key if a usable backup can restore it.",
+                       size=35, fill="#374151"))
+    lines.append(_text(960, 1010,
+                       "Anyone controlling two authorized keys can authorize spending.",
+                       size=37, weight="700", fill="#991b1b"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g14() -> bytes:
+    text = """# G14 — Multisignature authorization and recovery
+
+## Section
+
+Part II — II.8 Multisignature and inheritance
+
+## Purpose
+
+Illustrate a two-of-three (2-of-3) multisignature spending
+condition using a conceptual safe analogy. Explain redundancy,
+the distinction between device loss and key loss, recovery
+configuration, and the risk of multiple compromised keys.
+
+## Talk track
+
+- “Imagine a safe with three different keys, arranged so any
+  two can open it. A Bitcoin output can likewise have a
+  spending condition requiring signatures from any two of
+  three distinct authorized keys.”
+- “Call the keys A, B and C. A and B can authorize a spend,
+  as can A and C, or B and C. One key alone is insufficient.
+  Two signatures produced using copies of the same key
+  do not satisfy this distinct-key threshold.”
+- “The keys might be held by one person on separate devices,
+  or by different authorized people or organizations. What
+  the network verifies is the specified signing condition,
+  not the number of devices or the identity of their owners.”
+- “Suppose one key becomes permanently unavailable. The other
+  two usable signing keys can still meet the threshold if
+  the required wallet configuration is available. If two
+  keys are permanently unavailable, the one remaining key
+  is not enough to authorize a spend under this policy.”
+- “Losing a hardware device does not necessarily mean losing
+  its signing key. A usable backup, together with any required
+  passphrase or other recovery information, may restore that
+  key. Backup copies of a key do not create additional distinct
+  authorized keys.”
+- “Multisignature improves resilience to certain failures and
+  compromises, but it does not eliminate risk. Someone who
+  compromises one signing key still needs another authorized
+  key. Someone who compromises two can meet the spending
+  threshold, so security and recovery arrangements both matter.”
+- “The wallet configuration matters too. In a conventional
+  deterministic multisignature wallet, recovery needs the
+  threshold, script type, all cosigner public key information
+  and derivation paths, including the public information for
+  keys that are unavailable. An appropriate output descriptor
+  or equivalent configuration backup helps reconstruct the
+  spending conditions.”
+- “Inheritance is therefore a planning problem: an authorized
+  successor needs a workable, secure route to the necessary
+  signing credentials and configuration, not simply possession
+  of a hardware wallet. Cryptographic authority to spend is
+  distinct from legal entitlement.”
+
+## Diagram reading order
+
+1. Start with the three distinct authorized keys.
+2. Read the three possible two-key pairs. Each can meet the
+   2-of-3 threshold if both produce valid signatures for the
+   intended transaction under the output's spending condition.
+3. Compare one permanently unavailable key with two permanently
+   unavailable keys; the number of usable keys determines
+   whether the threshold can still be met.
+4. Distinguish device loss, credential loss, and configuration
+   loss. Emphasize that multiple compromised keys are as
+   important a concern as multiple missing keys.
+
+## Caveats
+
+- The example is a conventional 2-of-3 multisignature policy,
+  such as a P2WSH 2-of-3 script with three distinct public keys.
+  It has no alternative recovery branch, timelock path or
+  other spending condition. Other wallet policies may behave
+  differently.
+- A two-key pair satisfies the threshold only when the keys
+  correspond to the authorized public keys and their signatures
+  are valid for the transaction. All other transaction rules
+  must also pass. A third available key allows a choice of
+  pairs rather than increasing the required threshold.
+- Three devices containing the same key are not three distinct
+  keys. Shared seeds, locations, access credentials, or other
+  dependencies can also create common failure or compromise
+  modes. Separate key sets and thoughtful backup arrangements
+  reduce some correlated risks but do not guarantee security.
+- Recovery requires enough usable distinct signing credentials
+  and the information needed to reconstruct the wallet's
+  spending conditions. A public configuration backup may
+  contain sensitive wallet metadata; it is not equivalent to
+  a private signing key.
+- Changing a spending policy does not rewrite already-created
+  outputs. A fresh policy normally requires authorizing a
+  transaction moving funds to outputs under that policy.
+- For inheritance, ensure the planned access arrangements
+  match applicable legal requirements. The talk is not
+  individualized estate or security advice. No recovery
+  service or particular custody arrangement is recommended.
+- No actual key material, wallet descriptors, addresses,
+  recovery words, private arrangements or production credentials
+  are shown. The safe is an analogy, not an illustration of
+  a particular physical locking mechanism.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Transactions — multisig](https://developer.bitcoin.org/devguide/transactions.html#multisig)
+- [BIP11: M-of-N Standard Transactions](https://github.com/bitcoin/bips/blob/master/bip-0011.mediawiki)
+- [Bitcoin Core: Output Script Descriptors](https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md)
+- [BIP141: Segregated Witness](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -1862,6 +2041,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G12-notes.md", notes_g12()),
         ("G13.svg", render_g13_svg()),
         ("G13-notes.md", notes_g13()),
+        ("G14.svg", render_g14_svg()),
+        ("G14-notes.md", notes_g14()),
     )
 
 

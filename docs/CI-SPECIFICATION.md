@@ -243,3 +243,11 @@ hardware signer responsibilities, independent observation,
 authorization and broadcast flows, directional topology,
 accessibility, synchronized notes, deterministic regeneration,
 corruption rejection, standalone SVG and frozen G12 preservation.
+
+## M06/G14 conceptual diagram regression tests
+
+Ten additional tests verify all three distinct authorized
+key pairs, recovery thresholds, key-loss and compromise
+conditions, configuration requirements, layout geometry,
+accessibility, synchronized notes, deterministic regeneration,
+corruption rejection, standalone SVG and frozen G13 preservation.
