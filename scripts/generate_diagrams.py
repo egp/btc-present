@@ -1014,6 +1014,161 @@ chain selection and the meaning of confirmations.
     return text.encode("utf-8")
 
 
+def render_g09_svg() -> bytes:
+    lines = _svg_header("G09 — Consensus rules and software changes")
+    lines.append(_text(960, 90, "G09 — Consensus rules and software changes",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145, "Publishing software does not automatically change the rules other nodes enforce.",
+                       size=34, fill="#374151"))
+
+    def arrow(x1, y, x2, stroke="#4b5563"):
+        lines.append(_line(x1, y, x2, y, stroke=stroke, stroke_width=4))
+        lines.append(
+            f'  <polygon points="{x2},{y} {x2-18},{y-10} {x2-18},{y+10}" '
+            f'fill="{stroke}"/>'
+        )
+
+    for x1, x2 in ((600, 700), (1220, 1320)):
+        arrow(x1, 268, x2)
+    for x, title, body1, body2 in (
+        (80, "Propose a change", "New consensus rule", "Open for review"),
+        (700, "Review and test", "Publish optional software", "No forced adoption"),
+        (1320, "Node operators choose", "Run existing or", "changed rules"),
+    ):
+        lines.append(_box(x, 185, 520, 165, fill="#f4f7fb", stroke_width=4))
+        lines.append(_text(x + 260, 235, title, size=38, weight="700"))
+        lines.append(_text(x + 260, 282, body1, size=33))
+        lines.append(_text(x + 260, 321, body2, size=33))
+
+    lines.append(_text(80, 415,
+                       "Hypothetical change: allow more new bitcoin per block",
+                       size=36, weight="700", anchor="start"))
+
+    # The identical candidate block is independently checked against
+    # two rule sets. This illustrates a rule relaxation (hard fork).
+    for x1, y1, x2, y2, head in (
+        (530, 625, 700, 562, "700,562 685,580 678,561"),
+        (530, 755, 700, 822, "700,822 678,823 685,804"),
+    ):
+        lines.append(_line(x1, y1, x2, y2, stroke_width=4))
+        lines.append(f'  <polygon points="{head}" fill="#4b5563"/>')
+    arrow(1220, 562, 1320, stroke="#991b1b")
+    arrow(1220, 822, 1320, stroke="#166534")
+
+    lines.append(_box(80, 570, 450, 240, fill="#e8f0fb",
+                      stroke="#0f172a", stroke_width=5))
+    lines.append(_text(305, 630, "Miner proposes block", size=37, weight="700"))
+    lines.append(_text(305, 688, "Subsidy above", size=35))
+    lines.append(_text(305, 735, "existing limit", size=35))
+    lines.append(_text(305, 780, "Valid proof of work", size=33, weight="700"))
+
+    for y, title, check, result in (
+        (475, "Full node: existing rules", "Checks existing subsidy limit",
+         "Block exceeds limit"),
+        (735, "Full node: changed rules", "Checks changed subsidy limit",
+         "Block meets new limit"),
+    ):
+        lines.append(_box(700, y, 520, 175, fill="#e8f0fb", stroke_width=4))
+        lines.append(_text(960, y + 52, title, size=37, weight="700"))
+        lines.append(_text(960, y + 103, check, size=33))
+        lines.append(_text(960, y + 149, result, size=33))
+
+    lines.append(_box(1320, 475, 520, 175, fill="#fef2f2",
+                      stroke="#991b1b", stroke_width=4))
+    lines.append(_text(1580, 535, "Block rejected", size=40, weight="700", fill="#991b1b"))
+    lines.append(_text(1580, 590, "Even with valid proof of work", size=34))
+
+    lines.append(_box(1320, 735, 520, 175, fill="#ecfdf5",
+                      stroke="#166534", stroke_width=4))
+    lines.append(_text(1580, 795, "May accept block", size=40, weight="700", fill="#166534"))
+    lines.append(_text(1580, 850, "Only if all other rules pass", size=34))
+
+    lines.append(_text(960, 965, "Developers cannot force other nodes to change their rules.",
+                       size=37, weight="700"))
+    lines.append(_text(960, 1010, "Incompatible rules can lead to separate chains.",
+                       size=34, fill="#374151"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g09() -> bytes:
+    text = """# G09 — Consensus rules and software changes
+
+## Section
+
+Part II — II.4 Consensus and software changes
+
+Part I — I.7 Bitcoin as an alternative (introductory explanation)
+
+## Purpose
+
+Show why developers cannot unilaterally impose consensus-rule
+changes. Distinguish software publication, voluntary adoption
+and independent full-node enforcement.
+
+## Talk track
+
+- “Software maintenance can improve performance, portability,
+  reliability or other behavior without changing which blocks and
+  transactions are valid. Changing monetary consensus rules is
+  a different matter.”
+- “Developers can propose a new rule, discuss it publicly, review
+  and test an implementation and publish software. A published
+  version does not automatically change the rules every live node
+  enforces. Operators choose the software they run; consensus
+  changes may also have activation conditions.”
+- “Imagine a hypothetical rule allowing more newly issued Bitcoin
+  in a block than the existing subsidy rule permits. A miner
+  proposes a block claiming that larger subsidy. Assume the
+  proof of work is valid and the block is otherwise well formed.”
+- “Full nodes running existing rules independently reject that
+  block because the claimed subsidy is too large. This is true
+  even if the miner has valid proof of work.”
+- “Nodes enforcing the proposed changed rule may accept the block,
+  provided its other consensus checks pass. The same candidate
+  can therefore be valid under one rule set and invalid under another.”
+- “A persistent split can occur if incompatible rule sets attract
+  participants and mining support. Publishing code, signaling
+  support, or producing work on an invalid branch cannot force
+  another node to accept a block rejected by its own rules.”
+- “This resistance to unilateral changes helps protect established
+  rules but can also make coordinated changes difficult.”
+
+## Diagram reading order
+
+1. Follow the proposal, review and publication process.
+2. Explain voluntary software choice and activation.
+3. Identify the identical hypothetical candidate block.
+4. Compare existing-rule and changed-rule validation outcomes.
+5. Emphasize why incompatible rules can produce separate chains.
+
+## Caveats
+
+- The example relaxes an existing monetary rule. It illustrates
+  a hard-fork-type change; it is not a claim that such a proposal
+  exists or would be adopted or economically successful.
+- A block subsidy is newly issued bitcoin, distinct from transaction
+  fees. Under existing rules the coinbase reward is bounded by
+  the permitted subsidy plus fees; the example assumes fees unchanged
+  and the reward exceeds that existing total limit.
+- A soft fork instead tightens validity rules so that upgraded
+  nodes reject some blocks that older nodes would accept.
+  Adoption and enforcement arrangements vary. Not every upgrade
+  causes a chain split, and neither the number of nodes nor a
+  software release alone determines economic adoption.
+- A valid block under changed rules is not necessarily selected:
+  nodes also choose among valid chains by cumulative work.
+- The example is about independently enforced rules, not a
+  guarantee that any particular monetary rule will never change.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Consensus Rule Changes](https://developer.bitcoin.org/devguide/block_chain.html#consensus-rule-changes)
+- [Bitcoin Core: block connection and validation](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -1032,6 +1187,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G07-notes.md", notes_g07()),
         ("G08.svg", render_g08_svg()),
         ("G08-notes.md", notes_g08()),
+        ("G09.svg", render_g09_svg()),
+        ("G09-notes.md", notes_g09()),
     )
 
 

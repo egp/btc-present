@@ -24,7 +24,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |
 | R19 | I.2, I.5; G03 ownership, custody, possession and control comparison; automated tests and presenter visual approval; supports LO-I-06 |
 | R20 | I.6, II.2, II.4; G04 centralized authority, shadow and backup databases, and independent Bitcoin validation; automated tests and presenter visual approval; G05 network roles and information flows, automated tests and presenter visual approval; supports LO-II-01; node-count and trust-model review |
-| R21 | I.7, II.2, II.3, II.4; G06 hash linkage and tamper detection; G07 UTXO-based double-spend prevention within and across blocks, independent full-node enforcement and competing-branch caveats; G08 proof of work, cumulative-work chain selection and confirmation counting; automated tests and presenter visual approval; supports LO-II-02; Q14/Q35 supplementary slides |
+| R21 | I.7, II.2, II.3, II.4; G06 hash linkage and tamper detection; G07 UTXO-based double-spend prevention within and across blocks, independent full-node enforcement and competing-branch caveats; G08 proof of work, cumulative-work chain selection and confirmation counting; G09 voluntary software adoption, independent consensus-rule enforcement and incompatible-rule outcomes, supporting LO-II-03; automated tests and presenter visual approval; supports LO-II-02; Q14/Q35 supplementary slides |
 | R22 | II.5–II.8; I.7 introductory treatment |
 | R23 | I.8, II.8–II.9; Q&A, handouts and risk review |
 | R24 | I.9, II.10; BIBLIOGRAPHY.md; M13 numbered FAQ slides |

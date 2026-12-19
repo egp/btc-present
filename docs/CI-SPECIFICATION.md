@@ -202,3 +202,11 @@ cumulative-work comparisons, chain selection, confirmation
 counting, branch geometry, synchronized notes, deterministic
 regeneration, corruption rejection, standalone SVG and
 frozen G07 preservation.
+
+## M06/G09 conceptual diagram regression tests
+
+Ten additional tests verify software proposal and voluntary
+adoption, independent consensus-rule enforcement, contrasting
+validation outcomes, branch geometry, synchronized notes,
+deterministic regeneration, corruption rejection, standalone
+SVG and frozen G08 preservation.
