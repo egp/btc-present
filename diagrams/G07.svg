@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G07 — The double-spend problem</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G07 — The double-spend problem</text>
+  <text x="960" y="145" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Each full node maintains a set of unspent transaction outputs (UTXO set).</text>
+  <text x="960" y="188" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">A pays Bob; B pays Carol. Both reference output X (transaction ID + output index).</text>
+  <text x="80" y="250" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="start" fill="#111111">Case 1 — A and B in the same candidate block</text>
+  <line x1="600" y1="365" x2="700" y2="365" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="700,365 682,355 682,375" fill="#4b5563"/>
+  <line x1="1220" y1="365" x2="1320" y2="365" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1320,365 1302,355 1302,375" fill="#4b5563"/>
+  <rect x="80" y="275" width="520" height="180" rx="24" ry="24" fill="#e8f0fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="340" y="327" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Before the block</text>
+  <text x="340" y="379" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">X present in UTXO set</text>
+  <text x="340" y="428" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Available to spend</text>
+  <rect x="700" y="275" width="520" height="180" rx="24" ry="24" fill="#e8f0fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="960" y="327" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Process payment A</text>
+  <text x="960" y="379" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Remove X from working set</text>
+  <text x="960" y="428" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Add A's spendable outputs</text>
+  <rect x="1320" y="275" width="520" height="180" rx="24" ry="24" fill="#fef2f2" stroke="#991b1b" stroke-width="4"/>
+  <text x="1580" y="327" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Check payment B</text>
+  <text x="1580" y="379" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">X now absent</text>
+  <text x="1580" y="428" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#991b1b">Reject entire block</text>
+  <text x="960" y="501" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Discard all tentative changes from this candidate block.</text>
+  <text x="80" y="575" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="start" fill="#111111">Case 2 — Successive blocks on the same chain</text>
+  <line x1="600" y1="690" x2="700" y2="690" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="700,690 682,680 682,700" fill="#4b5563"/>
+  <line x1="1220" y1="690" x2="1320" y2="690" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1320,690 1302,680 1302,700" fill="#4b5563"/>
+  <rect x="80" y="600" width="520" height="180" rx="24" ry="24" fill="#e8f0fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="340" y="652" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Accept block N with A</text>
+  <text x="340" y="704" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Remove X from UTXO set</text>
+  <text x="340" y="753" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Add A's spendable outputs</text>
+  <rect x="700" y="600" width="520" height="180" rx="24" ry="24" fill="#e8f0fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="960" y="652" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">After block N</text>
+  <text x="960" y="704" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">X absent from UTXO set</text>
+  <text x="960" y="753" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">A's new outputs recorded</text>
+  <rect x="1320" y="600" width="520" height="180" rx="24" ry="24" fill="#fef2f2" stroke="#991b1b" stroke-width="4"/>
+  <text x="1580" y="652" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Check block N+1 with B</text>
+  <text x="1580" y="704" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">X still absent</text>
+  <text x="1580" y="753" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#991b1b">Reject block N+1</text>
+  <text x="960" y="826" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Block N remains in this chain; the later block is rejected.</text>
+  <text x="960" y="950" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Miners propose blocks, but full nodes enforce the spending rule independently.</text>
+  <text x="960" y="1005" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Competing branches may each contain one spend; nodes choose the valid chain with most cumulative work.</text>
+</svg>

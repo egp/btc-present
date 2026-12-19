@@ -186,3 +186,11 @@ Ten additional tests verify intact hash linkage, altered-block
 mismatch detection, illustrative hash labeling, link geometry,
 accessibility, synchronized notes, deterministic regeneration,
 corruption rejection, standalone SVG and frozen G05 preservation.
+
+## M06/G07 conceptual diagram regression tests
+
+Ten additional tests verify same-block atomic rejection,
+successive-block UTXO validation, independent full-node
+enforcement, validation sequence geometry, synchronized notes,
+deterministic regeneration, corruption rejection, standalone SVG
+and frozen G06 preservation.

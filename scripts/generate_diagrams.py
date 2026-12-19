@@ -710,6 +710,156 @@ why proof of work matters for resistance to rewriting history.
     return text.encode("utf-8")
 
 
+def render_g07_svg() -> bytes:
+    lines = _svg_header("G07 — The double-spend problem")
+    lines.append(_text(960, 90, "G07 — The double-spend problem", size=44, weight="700"))
+    lines.append(_text(960, 145, "Each full node maintains a set of unspent transaction outputs (UTXO set).",
+                       size=34, fill="#374151"))
+    lines.append(_text(960, 188, "A pays Bob; B pays Carol. Both reference output X (transaction ID + output index).",
+                       size=32, fill="#374151"))
+
+    # The arrows show the order of checks and state transitions, not
+    # transfers of funds. All changes inside case 1 are tentative.
+    cases = (
+        (275, "Case 1 — A and B in the same candidate block",
+         (
+             ("Before the block", "X present in UTXO set", "Available to spend"),
+             ("Process payment A", "Remove X from working set", "Add A's spendable outputs"),
+             ("Check payment B", "X now absent", "Reject entire block"),
+         ),
+         "Discard all tentative changes from this candidate block."),
+        (600, "Case 2 — Successive blocks on the same chain",
+         (
+             ("Accept block N with A", "Remove X from UTXO set", "Add A's spendable outputs"),
+             ("After block N", "X absent from UTXO set", "A's new outputs recorded"),
+             ("Check block N+1 with B", "X still absent", "Reject block N+1"),
+         ),
+         "Block N remains in this chain; the later block is rejected."),
+    )
+
+    for y, heading, steps, outcome in cases:
+        lines.append(_text(80, y - 25, heading, size=37, weight="700", anchor="start"))
+        for x1, x2 in ((600, 700), (1220, 1320)):
+            mid_y = y + 90
+            lines.append(_line(x1, mid_y, x2, mid_y, stroke_width=4))
+            lines.append(
+                f'  <polygon points="{x2},{mid_y} {x2-18},{mid_y-10} '
+                f'{x2-18},{mid_y+10}" fill="#4b5563"/>'
+            )
+
+        for i, (x, step) in enumerate(zip((80, 700, 1320), steps)):
+            heading_text, action, result = step
+            rejected = i == 2
+            lines.append(_box(x, y, 520, 180,
+                              fill="#fef2f2" if rejected else "#e8f0fb",
+                              stroke="#991b1b" if rejected else "#1f2937",
+                              stroke_width=4))
+            lines.append(_text(x + 260, y + 52, heading_text, size=38, weight="700"))
+            lines.append(_text(x + 260, y + 104, action, size=34))
+            lines.append(_text(x + 260, y + 153, result, size=34,
+                               weight="700" if rejected else "400",
+                               fill="#991b1b" if rejected else "#111111"))
+        lines.append(_text(960, y + 226, outcome, size=34, weight="700"))
+
+    lines.append(_text(960, 950,
+                       "Miners propose blocks, but full nodes enforce the spending rule independently.",
+                       size=36, weight="700"))
+    lines.append(_text(960, 1005,
+                       "Competing branches may each contain one spend; nodes choose the valid chain with most cumulative work.",
+                       size=32, fill="#374151"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g07() -> bytes:
+    text = """# G07 — The double-spend problem
+
+## Section
+
+Part I — I.7 Bitcoin as an alternative
+
+Part II — II.3 Mining and double-spending
+
+## Purpose
+
+Explain not merely that conflicting payments cannot coexist in one
+valid history, but how each full node enforces that rule using its
+unspent transaction output set (UTXO set).
+
+## Talk track
+
+- “Miners propose blocks, but full nodes enforce the spending rule
+  independently.”
+- “Alice previously received some Bitcoin. Output X is one specific
+  unspent transaction output (UTXO). A would pay Bob; B would pay Carol.
+  Both refer to X.”
+- “An input identifies the exact earlier output using its transaction
+  identifier (TXID) and output index. A full node maintains a UTXO set
+  associated with the chain state it is validating, together with the
+  output values and spending conditions. It checks each referenced
+  output is present, checks authorization and other applicable rules,
+  then consumes the inputs and adds the new spendable outputs.”
+- “Case 1: a miner proposes a block containing A followed by B.
+  The node processes A against a temporary working view of the UTXO
+  set. A consumes X, so X is removed and A's new outputs are added.
+  When the node checks B, X is no longer present. That makes the
+  entire candidate block invalid, not just B. The tentative changes
+  from the invalid block are discarded; A is not confirmed by it.”
+- “Case 2: a valid block N containing A is already connected. X has
+  been removed from the UTXO set and A's new outputs recorded. If a
+  later block N+1 extending this chain includes B, its input X is
+  missing or spent. That later block is invalid; block N remains
+  connected in this history.”
+- “Either A or B could be selected on a valid branch. Seeing one first
+  does not guarantee confirmation. Two competing branches might
+  include different spends; each branch is validated against its
+  own predecessor state. A reorganization can undo earlier
+  state changes and apply those of the selected valid chain.”
+- “Nodes select the valid chain with the greatest cumulative proof of
+  work. Confirmations reduce reversal risk but do not guarantee
+  absolute finality.”
+
+## Diagram reading order
+
+1. Identify the two competing transactions, both referencing output X.
+2. Follow the temporary UTXO state within the same candidate block.
+3. Explain why the whole block is rejected when B cannot find X.
+4. Follow the persistent UTXO state across accepted block N and the
+   subsequent invalid block N+1.
+5. Distinguish independent full-node enforcement from mining.
+6. Qualify the example: competing branches and reorganizations are
+   possible; the rule applies to each valid transaction history.
+
+## Caveats
+
+- The example assumes each payment is otherwise valid and authorized
+  and omits fees, change, amounts and unrelated inputs.
+- Output X is not the entire wallet balance or a serial number for
+  a physical coin. UTXOs are identified by exact transaction outpoints.
+- Case 1 assumes A is listed before B in the proposed block. Reversing
+  their order would still invalidate a block containing both.
+- A missing input cannot be spent regardless of a valid signature.
+  Spending conditions and other consensus checks must also pass.
+- The same rule applies if a conflicting spend of X appears in any
+  later descendant block, not only the immediately following block.
+- The diagram does not depict local mempool admission or replacement
+  policies for pending payments. Those policies are not consensus
+  acceptance of a block. A valid transaction may create multiple
+  outputs, and rebroadcasting the identical transaction is distinct
+  from creating a conflicting spend.
+- No claim is made that the first payment seen must win, pending
+  payments are final, or node count is a vote.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Block Chain](https://developer.bitcoin.org/devguide/block_chain.html)
+- [Bitcoin Developer Reference: Transactions](https://developer.bitcoin.org/reference/transactions.html)
+- [Bitcoin Core: transaction input validation](https://github.com/bitcoin/bitcoin/blob/master/src/consensus/tx_verify.cpp)
+- [Bitcoin Core: block connection and validation](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -724,6 +874,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G05-notes.md", notes_g05()),
         ("G06.svg", render_g06_svg()),
         ("G06-notes.md", notes_g06()),
+        ("G07.svg", render_g07_svg()),
+        ("G07-notes.md", notes_g07()),
     )
 
 
