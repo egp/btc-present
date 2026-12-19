@@ -226,3 +226,12 @@ material, independent authorization checks, rejection conditions,
 signature scope, data-flow geometry, accessibility, synchronized
 notes, deterministic regeneration, corruption rejection,
 standalone SVG and frozen G10 preservation.
+
+## M06/G12 conceptual diagram regression tests
+
+Ten additional tests verify complete consumption of earlier
+outputs, distinct payment and change outputs, exact integer
+satoshi conservation, miner fee and change calculation,
+transaction topology, accessibility, synchronized notes,
+deterministic regeneration, corruption rejection, standalone
+SVG and frozen G11 preservation.

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G12 — Transaction inputs, outputs, change and fees</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G12 — Transaction inputs, outputs, change and fees</text>
+  <text x="960" y="145" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Example: spend complete earlier outputs and return the remainder as change.</text>
+  <text x="300" y="226" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Previous unspent</text>
+  <text x="300" y="267" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">outputs (UTXOs)</text>
+  <text x="1620" y="247" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">New transaction outputs</text>
+  <rect x="65" y="335" width="470" height="155" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="300" y="390" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Earlier output 1</text>
+  <text x="300" y="446" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="400" text-anchor="middle" fill="#111111">60,000 sats</text>
+  <line x1="535" y1="412" x2="700" y2="412" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="700,412 682,402 682,422" fill="#4b5563"/>
+  <text x="617" y="388" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Input 1</text>
+  <rect x="65" y="575" width="470" height="155" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="300" y="630" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#111111">Earlier output 2</text>
+  <text x="300" y="686" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="400" text-anchor="middle" fill="#111111">40,000 sats</text>
+  <line x1="535" y1="652" x2="700" y2="652" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="700,652 682,642 682,662" fill="#4b5563"/>
+  <text x="617" y="628" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Input 2</text>
+  <text x="300" y="792" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#991b1b">Both consumed in full.</text>
+  <rect x="700" y="300" width="520" height="435" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="4"/>
+  <text x="960" y="363" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#111111">Construct transaction</text>
+  <line x1="728" y1="392" x2="1192" y2="392" stroke="#4b5563" stroke-width="2"/>
+  <text x="728" y="451" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="start" fill="#111111">Total inputs</text>
+  <text x="1192" y="451" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="end" fill="#111111">100,000 sats</text>
+  <text x="728" y="514" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="start" fill="#111111">Total payments</text>
+  <text x="1192" y="514" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="end" fill="#111111">−70,000 sats</text>
+  <text x="728" y="575" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="start" fill="#111111">Fee</text>
+  <text x="1192" y="575" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="end" fill="#111111">−1,000 sats</text>
+  <line x1="728" y1="603" x2="1192" y2="603" stroke="#4b5563" stroke-width="2"/>
+  <text x="728" y="672" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="start" fill="#111111">Change</text>
+  <text x="1192" y="672" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="end" fill="#111111">29,000 sats</text>
+  <rect x="1385" y="300" width="470" height="125" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1620" y="345" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Payment A</text>
+  <text x="1620" y="394" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="400" text-anchor="middle" fill="#111111">50,000 sats</text>
+  <line x1="1220" y1="362" x2="1385" y2="362" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1385,362 1367,352 1367,372" fill="#4b5563"/>
+  <text x="1302" y="338" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Output 1</text>
+  <rect x="1385" y="455" width="470" height="125" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1620" y="500" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Payment B</text>
+  <text x="1620" y="549" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="400" text-anchor="middle" fill="#111111">20,000 sats</text>
+  <line x1="1220" y1="517" x2="1385" y2="517" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1385,517 1367,507 1367,527" fill="#4b5563"/>
+  <text x="1302" y="493" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Output 2</text>
+  <rect x="1385" y="610" width="470" height="125" rx="24" ry="24" fill="#ecfdf5" stroke="#166534" stroke-width="4"/>
+  <text x="1620" y="655" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Spender's change</text>
+  <text x="1620" y="704" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="400" text-anchor="middle" fill="#111111">29,000 sats</text>
+  <line x1="1220" y1="672" x2="1385" y2="672" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1385,672 1367,662 1367,682" fill="#4b5563"/>
+  <text x="1302" y="648" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Output 3</text>
+  <text x="1620" y="792" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#166534">Change is a new unspent output.</text>
+  <text x="960" y="881" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Change = total inputs − total payments − fee</text>
+  <text x="960" y="938" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#166534">100,000 sats − 70,000 sats − 1,000 sats = 29,000 sats</text>
+  <text x="960" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">After accounting for the payments and the miner's fee, the remaining value becomes change.</text>
+</svg>

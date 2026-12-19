@@ -1468,6 +1468,193 @@ native SegWit pay-to-witness-public-key-hash (P2WPKH) example.
     return text.encode("utf-8")
 
 
+def render_g12_svg() -> bytes:
+    # Integer satoshis. These are invented amounts, not a fee recommendation.
+    inputs = (60_000, 40_000)
+    payments = (50_000, 20_000)
+    fee = 1_000
+    total_in = sum(inputs)
+    total_payments = sum(payments)
+    change = total_in - total_payments - fee
+
+    lines = _svg_header("G12 — Transaction inputs, outputs, change and fees")
+    lines.append(_text(960, 90, "G12 — Transaction inputs, outputs, change and fees",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145,
+                       "Example: spend complete earlier outputs and return the remainder as change.",
+                       size=34, fill="#374151"))
+
+    lines.append(_text(300, 226, "Previous unspent", size=38, weight="700"))
+    lines.append(_text(300, 267, "outputs (UTXOs)", size=38, weight="700"))
+    lines.append(_text(1620, 247, "New transaction outputs", size=38, weight="700"))
+
+    # Each input spends one previous output in full. Each new output is
+    # separately represented. Deliberately no arrow or output box for the fee.
+    def arrow(x1, x2, y, label):
+        lines.append(_line(x1, y, x2, y, stroke_width=4))
+        lines.append(f'  <polygon points="{x2},{y} {x2-18},{y-10} {x2-18},{y+10}" '
+                     'fill="#4b5563"/>')
+        lines.append(_text((x1 + x2) // 2, y - 24, label, size=32, fill="#374151"))
+
+    for i, (y, value) in enumerate(zip((335, 575), inputs)):
+        lines.append(_box(65, y, 470, 155, fill="#f4f7fb", stroke="#1f2937"))
+        lines.append(_text(300, y + 55, f"Earlier output {i+1}", size=38, weight="700"))
+        lines.append(_text(300, y + 111, f"{value:,} sats", size=40))
+        arrow(535, 700, y + 77, f"Input {i+1}")
+    lines.append(_text(300, 792, "Both consumed in full.", size=34, weight="700",
+                       fill="#991b1b"))
+
+    # The wallet calculates the change from the selected inputs, intended
+    # payments and fee. The fee is implicit in the resulting transaction.
+    lines.append(_box(700, 300, 520, 435, fill="#e8f0fb", stroke="#0f172a"))
+    lines.append(_text(960, 363, "Construct transaction", size=40, weight="700"))
+    lines.append(_line(728, 392, 1192, 392, stroke_width=2))
+    for y, label, value in (
+        (451, "Total inputs", f"{total_in:,} sats"),
+        (514, "Total payments", f"−{total_payments:,} sats"),
+        (575, "Fee", f"−{fee:,} sats"),
+    ):
+        lines.append(_text(728, y, label, size=32, anchor="start"))
+        lines.append(_text(1192, y, value, size=34, anchor="end"))
+    lines.append(_line(728, 603, 1192, 603, stroke_width=2))
+    lines.append(_text(728, 672, "Change", size=37, weight="700", anchor="start"))
+    lines.append(_text(1192, 672, f"{change:,} sats", size=37, weight="700", anchor="end"))
+
+    for i, (y, label, value) in enumerate((
+        (300, "Payment A", payments[0]),
+        (455, "Payment B", payments[1]),
+        (610, "Spender's change", change),
+    )):
+        is_change = i == 2
+        fill = "#ecfdf5" if is_change else "#f4f7fb"
+        stroke = "#166534" if is_change else "#1f2937"
+        lines.append(_box(1385, y, 470, 125, fill=fill, stroke=stroke))
+        lines.append(_text(1620, y + 45, label, size=37, weight="700"))
+        lines.append(_text(1620, y + 94, f"{value:,} sats", size=38))
+        arrow(1220, 1385, y + 62, f"Output {i+1}")
+    lines.append(_text(1620, 792, "Change is a new unspent output.", size=32,
+                       weight="700", fill="#166534"))
+
+    lines.append(_text(960, 881, "Change = total inputs − total payments − fee",
+                       size=42, weight="700"))
+    lines.append(_text(960, 938,
+                       f"{total_in:,} sats − {total_payments:,} sats − {fee:,} sats = {change:,} sats",
+                       size=38, weight="700", fill="#166534"))
+    lines.append(_text(960, 1010,
+                       "After accounting for the payments and the miner's fee, the remaining value becomes change.",
+                       size=34, fill="#374151"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g12() -> bytes:
+    text = """# G12 — Transaction inputs, outputs, change and fees
+
+## Section
+
+Part II — II.6 Transactions and wallets
+
+## Purpose
+
+Show how a Bitcoin wallet selects complete earlier unspent
+transaction outputs (UTXOs) to fund payments and a fee, and
+returns the remainder as a new change output. Illustrate
+conservation of value using exact integer satoshis.
+
+## Talk track
+
+- “Imagine using two banknotes to pay two bills and receiving
+  change. A Bitcoin transaction likewise uses earlier outputs
+  in their entirety. An input references a particular earlier
+  output and supplies the required spending authorization.”
+- “In our example, the wallet selects two unspent outputs:
+  60,000 sats and 40,000 sats. The total inputs are 100,000 sats.”
+- “The wallet intends to make two payments: 50,000 sats and
+  20,000 sats, a total of 70,000 sats. The wallet suggests a fee
+  of 1,000 sats. The spender can adjust the fee, causing the
+  wallet to recalculate change. With inputs and payments held
+  fixed, increasing the fee to 1,100 sats reduces the change to 28,900 sats.”
+- “The change is the value that is not paid to the recipients
+  or spent on the fee: 100,000 − 70,000 − 1,000 = 29,000 sats.
+  The wallet creates a new output for this remainder, typically
+  using a fresh address it controls.”
+- “The two old outputs are consumed in full. The remainder is
+  not an unspent piece of either old output; it is represented
+  by a new unspent output under a new spending condition.”
+- “In accounting terms, the input value is allocated among
+  the two payments, the miner's fee and the change. The
+  transaction records three new outputs: the two recipient
+  payments and the change. The network can independently
+  calculate the fee by subtracting the value of all new
+  outputs, including change, from the input total.”
+- “The new output total is 99,000 sats. The difference,
+  100,000 − 99,000 = 1,000 sats, is the fee. The miner of the
+  containing block may claim transaction fees through the
+  block's separate coinbase transaction.”
+- “The wallet manages these spending credentials and tracks
+  outputs; the ledger records the transaction and its outputs.
+  No physical coins move between devices.”
+
+## Exact example
+
+| Component | Satoshis |
+|---|---:|
+| Earlier output 1 | 60,000 |
+| Earlier output 2 | 40,000 |
+| Total inputs | 100,000 |
+| Payment A | 50,000 |
+| Payment B | 20,000 |
+| Total payments | 70,000 |
+| Fee | 1,000 |
+| Change | 29,000 |
+| Total new outputs (payments plus change) | 99,000 |
+
+- Wallet calculation: change = total inputs − total payments − fee.
+- Protocol calculation: fee = total inputs − total new outputs.
+- Conservation: 100,000 = 50,000 + 20,000 + 29,000 + 1,000.
+
+## Diagram reading order
+
+1. Start with the two previously unspent outputs on the left.
+2. Calculate the total payment and fee, then the remainder.
+3. Follow the arrows to the three newly created outputs.
+4. Emphasize that the change is itself a new output, and
+   that the fee is implicit in the difference of totals.
+
+## Caveats
+
+- The illustration assumes an ordinary valid, non-coinbase
+  transaction. If included in an accepted block, the referenced
+  unspent outputs are removed from the active-chain UTXO set
+  and the new spendable outputs are added. A proposed or relayed
+  transaction is not necessarily confirmed.
+- The example uses invented amounts, not observed transactions,
+  exchange rates or fee recommendations. A satoshi is one
+  hundred-millionth of a bitcoin. Fees depend on transaction
+  virtual size, fee rate and available block space, not simply
+  the amount transferred. A wallet may revise coin selection,
+  fee and change together while constructing a transaction.
+- An exact match can avoid creating a change output. Depending
+  on transaction structure, more than one change output is
+  possible. A third party cannot always tell which outputs
+  represent payments and which represent change.
+- The banknote analogy is only about spending a previous
+  denomination in full and returning the remainder. No old
+  Bitcoin output is split or partly retained as an unspent
+  output; new outputs are created with their own conditions.
+- Each input must satisfy its referenced output's conditions,
+  and the transaction must pass all other validation rules.
+  In particular, the same input cannot be spent twice.
+- No actual keys, addresses or transaction identifiers appear.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Transactions — fees and change](https://developer.bitcoin.org/devguide/transactions.html#transaction-fees-and-change)
+- [Bitcoin Developer Guide: Block Chain — transaction data](https://developer.bitcoin.org/devguide/block_chain.html)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -1492,6 +1679,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G10-notes.md", notes_g10()),
         ("G11.svg", render_g11_svg()),
         ("G11-notes.md", notes_g11()),
+        ("G12.svg", render_g12_svg()),
+        ("G12-notes.md", notes_g12()),
     )
 
 
