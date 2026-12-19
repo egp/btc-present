@@ -313,6 +313,153 @@ the distinctions to tangible assets and financial records.
     return text.encode("utf-8")
 
 
+def render_g04_svg() -> bytes:
+    lines = _svg_header("G04 — Centralized versus distributed ledgers")
+    lines.append(_text(960, 90, "G04 — Centralized versus distributed ledgers",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145, "Who checks the records and decides which updates are valid?",
+                       size=34, fill="#374151"))
+
+    # Two parallel panels with the same visual scale.
+    lines.append(_box(80, 190, 850, 710, fill="#ffffff", stroke_width=3))
+    lines.append(_box(990, 190, 850, 710, fill="#ffffff", stroke_width=3))
+    lines.append(_text(505, 250, "Centralized ledger", size=42, weight="700"))
+    lines.append(_text(1415, 250, "Distributed ledger (Bitcoin)", size=42, weight="700"))
+
+    # All clients connect to one logical authority. Secondary copies are
+    # controlled by that institution, not independently authoritative peers.
+    for x1, y1, x2, y2 in (
+        (250, 410, 370, 460),
+        (505, 410, 505, 460),
+        (760, 410, 640, 460),
+    ):
+        lines.append(_line(x1, y1, x2, y2, stroke_width=4))
+
+    for x, label in ((140, "Client A"), (395, "Client B"), (650, "Client C")):
+        lines.append(_box(x, 315, 220, 95, stroke_width=3))
+        lines.append(_text(x + 110, 375, label, size=36, weight="700"))
+
+    # Dashed connections show copies, not client access or peer validation.
+    for x1, y1, x2, y2 in ((390, 600, 305, 690), (620, 600, 705, 690)):
+        lines.append(
+            f'  <line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
+            'stroke="#4b5563" stroke-width="4" stroke-dasharray="12 8"/>'
+        )
+    lines.append(_box(285, 460, 440, 140, fill="#e8f0fb",
+                      stroke="#0f172a", stroke_width=5))
+    lines.append(_text(505, 515, "Institution", size=40, weight="700"))
+    lines.append(_text(505, 565, "Authoritative ledger", size=33))
+    lines.append(_text(505, 656, "Copies", size=32, fill="#374151"))
+
+    for x, label, purpose in (
+        (140, "Shadow DB", "Replica"),
+        (540, "Backup DB", "Recovery copy"),
+    ):
+        lines.append(_box(x, 690, 330, 120, fill="#f4f7fb", stroke_width=3))
+        lines.append(_text(x + 165, 738, label, size=37, weight="700"))
+        lines.append(_text(x + 165, 785, purpose, size=32))
+
+    lines.append(_text(505, 860, "Clients rely on the institution's record.",
+                       size=34, fill="#374151"))
+
+    # Full nodes exchange information over peer links and validate independently.
+    # Links are illustrative; Bitcoin is not a four-node full mesh.
+    for x1, y1, x2, y2 in (
+        (1375, 380, 1455, 380),
+        (1220, 445, 1220, 645),
+        (1610, 445, 1610, 645),
+        (1375, 710, 1455, 710),
+        (1490, 445, 1340, 645),
+    ):
+        lines.append(_line(x1, y1, x2, y2, stroke_width=4))
+
+    for x, y, label in (
+        (1065, 315, "Full node A"), (1455, 315, "Full node B"),
+        (1065, 645, "Full node C"), (1455, 645, "Full node D"),
+    ):
+        lines.append(_box(x, y, 310, 130, fill="#e8f0fb",
+                          stroke="#0f172a", stroke_width=3))
+        lines.append(_text(x + 155, y + 51, label, size=37, weight="700"))
+        lines.append(_text(x + 155, y + 100, "Validates updates", size=32))
+
+    lines.append(_text(1415, 838, "Full nodes independently verify updates",
+                       size=34, fill="#374151"))
+    lines.append(_text(1415, 876, "and maintain their own ledger views.",
+                       size=34, fill="#374151"))
+
+    lines.append(_text(960, 990,
+                       "A ledger can have many copies and still be centrally controlled.",
+                       size=36, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g04() -> bytes:
+    text = """# G04 — Centralized versus distributed ledgers
+
+## Section
+
+Part I — I.6 Trust
+
+Part II — II.2 Blockchain and distributed nodes
+
+## Purpose
+
+Contrast a centralized record authority with independent validation
+in Bitcoin. The distinction is authority, not merely how many
+computers or copies of the records exist.
+
+## Talk track
+
+- “A ledger is a record of transactions or balances.”
+- “On the left, the clients rely on the institution to maintain its
+  authoritative record. The institution can operate many computers,
+  backup systems and internal verification procedures. The dashed
+  links show a shadow database (replica) and a backup database
+  (recovery copy), both under the same institution's authority.”
+- “On the right, Bitcoin full nodes exchange transactions, blocks and
+  other network messages. Each independently applies its consensus
+  rules and maintains a ledger view of the valid chain it selects.”
+- “Full nodes can temporarily have different valid views, for example
+  when they have received different blocks. Shared rules and selection
+  of the valid chain with the greatest accumulated proof of work
+  help the network converge; node count is not a voting mechanism.”
+- “The connections show information exchange, not permission to spend.
+  A wallet's signing credentials are a separate matter.”
+- “Institutional arrangements may provide dispute resolution and
+  legal protections. Bitcoin reduces reliance on a central record
+  keeper, but introduces other dependencies and responsibilities.”
+
+## Diagram reading order
+
+1. Read the central institution and its authoritative ledger.
+2. Trace the three client links to that institution.
+3. Follow the dashed links to the shadow and backup databases; these
+   are copies under one authority, not independent record authorities.
+4. Compare the peer links and independently validating full nodes.
+5. Emphasize that many copies alone do not establish decentralization.
+
+## Caveats
+
+- The panels are conceptual, not network censuses or measured topologies.
+- Institutions can replicate ledgers; one logical authority need not
+  correspond to a single server or physical location. A replica and
+  a recovery backup need not have identical freshness or purposes.
+  Either may reside off-site or support recovery/failover without
+  becoming an independently authoritative peer. The dashed links
+  are conceptual copies, not a specific replication protocol.
+- Bitcoin nodes need not all connect directly to each other or be
+  operated by independent legal entities. Pruned full nodes validate
+  the chain without retaining every historical block indefinitely.
+- Independent validation does not mean each full node creates blocks,
+  that everyone can spend the same funds, or that validation is a
+  majority vote by node count. Mining and chain selection follow later.
+- The diagram does not imply zero trust, instant network agreement,
+  or immunity from outages, censorship attempts or software defects.
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -321,6 +468,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G02-notes.md", notes_g02()),
         ("G03.svg", render_g03_svg()),
         ("G03-notes.md", notes_g03()),
+        ("G04.svg", render_g04_svg()),
+        ("G04-notes.md", notes_g04()),
     )
 
 

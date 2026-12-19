@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G04 — Centralized versus distributed ledgers</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G04 — Centralized versus distributed ledgers</text>
+  <text x="960" y="145" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Who checks the records and decides which updates are valid?</text>
+  <rect x="80" y="190" width="850" height="710" rx="24" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="3"/>
+  <rect x="990" y="190" width="850" height="710" rx="24" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="3"/>
+  <text x="505" y="250" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Centralized ledger</text>
+  <text x="1415" y="250" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Distributed ledger (Bitcoin)</text>
+  <line x1="250" y1="410" x2="370" y2="460" stroke="#4b5563" stroke-width="4"/>
+  <line x1="505" y1="410" x2="505" y2="460" stroke="#4b5563" stroke-width="4"/>
+  <line x1="760" y1="410" x2="640" y2="460" stroke="#4b5563" stroke-width="4"/>
+  <rect x="140" y="315" width="220" height="95" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="3"/>
+  <text x="250" y="375" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Client A</text>
+  <rect x="395" y="315" width="220" height="95" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="3"/>
+  <text x="505" y="375" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Client B</text>
+  <rect x="650" y="315" width="220" height="95" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="3"/>
+  <text x="760" y="375" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Client C</text>
+  <line x1="390" y1="600" x2="305" y2="690" stroke="#4b5563" stroke-width="4" stroke-dasharray="12 8"/>
+  <line x1="620" y1="600" x2="705" y2="690" stroke="#4b5563" stroke-width="4" stroke-dasharray="12 8"/>
+  <rect x="285" y="460" width="440" height="140" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="5"/>
+  <text x="505" y="515" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#111111">Institution</text>
+  <text x="505" y="565" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="400" text-anchor="middle" fill="#111111">Authoritative ledger</text>
+  <text x="505" y="656" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#374151">Copies</text>
+  <rect x="140" y="690" width="330" height="120" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="3"/>
+  <text x="305" y="738" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Shadow DB</text>
+  <text x="305" y="785" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Replica</text>
+  <rect x="540" y="690" width="330" height="120" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="3"/>
+  <text x="705" y="738" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Backup DB</text>
+  <text x="705" y="785" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Recovery copy</text>
+  <text x="505" y="860" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Clients rely on the institution's record.</text>
+  <line x1="1375" y1="380" x2="1455" y2="380" stroke="#4b5563" stroke-width="4"/>
+  <line x1="1220" y1="445" x2="1220" y2="645" stroke="#4b5563" stroke-width="4"/>
+  <line x1="1610" y1="445" x2="1610" y2="645" stroke="#4b5563" stroke-width="4"/>
+  <line x1="1375" y1="710" x2="1455" y2="710" stroke="#4b5563" stroke-width="4"/>
+  <line x1="1490" y1="445" x2="1340" y2="645" stroke="#4b5563" stroke-width="4"/>
+  <rect x="1065" y="315" width="310" height="130" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="3"/>
+  <text x="1220" y="366" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Full node A</text>
+  <text x="1220" y="415" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Validates updates</text>
+  <rect x="1455" y="315" width="310" height="130" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="3"/>
+  <text x="1610" y="366" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Full node B</text>
+  <text x="1610" y="415" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Validates updates</text>
+  <rect x="1065" y="645" width="310" height="130" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="3"/>
+  <text x="1220" y="696" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Full node C</text>
+  <text x="1220" y="745" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Validates updates</text>
+  <rect x="1455" y="645" width="310" height="130" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="3"/>
+  <text x="1610" y="696" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Full node D</text>
+  <text x="1610" y="745" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Validates updates</text>
+  <text x="1415" y="838" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Full nodes independently verify updates</text>
+  <text x="1415" y="876" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">and maintain their own ledger views.</text>
+  <text x="960" y="990" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">A ledger can have many copies and still be centrally controlled.</text>
+</svg>

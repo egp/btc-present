@@ -165,3 +165,10 @@ Ten additional tests verify distinct concepts, aligned questions
 and examples, layout geometry, accessibility metadata, synchronized
 notes, deterministic regeneration, corruption rejection, standalone
 SVG and preservation of the frozen G02 artifacts.
+
+## M06/G04 conceptual diagram regression tests
+
+Ten additional tests verify centralized and peer network topology,
+distinct shadow and backup database connections, accessibility,
+layout geometry, synchronized notes, deterministic regeneration,
+corruption rejection, standalone SVG and frozen G03 preservation.
