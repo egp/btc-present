@@ -218,3 +218,11 @@ receiving-address roles, forward derivation, address-type scope,
 security caveats, accessibility, layout geometry, synchronized
 notes, deterministic regeneration, corruption rejection,
 standalone SVG and frozen G09 preservation.
+
+## M06/G11 conceptual diagram regression tests
+
+Ten additional tests verify signing inputs, public verification
+material, independent authorization checks, rejection conditions,
+signature scope, data-flow geometry, accessibility, synchronized
+notes, deterministic regeneration, corruption rejection,
+standalone SVG and frozen G10 preservation.

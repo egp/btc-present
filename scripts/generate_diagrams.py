@@ -1301,6 +1301,173 @@ for one common single-key Bitcoin address type.
     return text.encode("utf-8")
 
 
+def render_g11_svg() -> bytes:
+    lines = _svg_header("G11 — Digital signing and signature verification")
+    lines.append(_text(960, 90, "G11 — Digital signing and signature verification",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145, "Single-key native SegWit example (continuing G10)",
+                       size=34, fill="#374151"))
+
+    # The wide arrows carry the signed transaction, not private credentials.
+    def arrow(x1, y1, x2, y2):
+        lines.append(_line(x1, y1, x2, y2, stroke_width=4))
+        if x1 == x2:
+            points = f"{x2},{y2} {x2-10},{y2-18} {x2+10},{y2-18}"
+        else:
+            points = f"{x2},{y2} {x2-18},{y2-10} {x2-18},{y2+10}"
+        lines.append(f'  <polygon points="{points}" fill="#4b5563"/>')
+
+    arrow(595, 605, 760, 605)
+    arrow(1160, 605, 1325, 605)
+
+    # Signing side: the secret and transaction data feed the signing operation.
+    lines.append(_box(65, 240, 530, 550, fill="#e8f0fb", stroke="#0f172a"))
+    lines.append(_text(330, 300, "Signer", size=42, weight="700"))
+    lines.append(_box(90, 335, 230, 125, fill="#fef2f2", stroke="#991b1b"))
+    lines.append(_text(205, 385, "Private key", size=34, weight="700"))
+    lines.append(_text(205, 426, "Secret", size=32, fill="#991b1b"))
+    lines.append(_box(340, 335, 230, 125, fill="#ffffff", stroke="#0f172a"))
+    lines.append(_text(455, 385, "Transaction", size=34, weight="700"))
+    lines.append(_text(455, 426, "details", size=32))
+    arrow(205, 460, 205, 535)
+    arrow(455, 460, 455, 535)
+    lines.append(_box(100, 535, 460, 135, fill="#ffffff", stroke="#0f172a"))
+    lines.append(_text(330, 588, "Create signature", size=37, weight="700"))
+    lines.append(_text(330, 635, "using transaction data", size=34))
+    lines.append(_text(330, 744, "Private key stays secret.", size=34, weight="700",
+                       fill="#991b1b"))
+
+    # The public verification material accompanies the spending transaction.
+    lines.append(_box(760, 340, 400, 390, fill="#f4f7fb", stroke="#1f2937"))
+    lines.append(_text(960, 400, "Signed transaction", size=38, weight="700"))
+    lines.append(_line(790, 430, 1130, 430, stroke_width=2))
+    for y, label in ((494, "Transaction details"),
+                     (556, "Public key"),
+                     (618, "Digital signature")):
+        lines.append(_text(960, y, label, size=35))
+    lines.append(_text(960, 690, "No private key", size=32, weight="700",
+                       fill="#991b1b"))
+    lines.append(_text(677, 566, "Send", size=32, fill="#374151"))
+    lines.append(_text(1242, 566, "Check", size=32, fill="#374151"))
+
+    # Independent validation: an attacker cannot just supply their own key
+    # and signature, because the earlier output fixes the spending condition.
+    lines.append(_box(1325, 240, 530, 550, fill="#ecfdf5", stroke="#166534"))
+    lines.append(_text(1590, 300, "Independent full node", size=39, weight="700"))
+    lines.append(_box(1350, 335, 480, 140, fill="#ffffff", stroke="#166534"))
+    lines.append(_text(1590, 386, "Public key matches", size=36, weight="700"))
+    lines.append(_text(1590, 433, "the spending condition", size=34))
+    lines.append(_box(1350, 520, 480, 140, fill="#ffffff", stroke="#166534"))
+    lines.append(_text(1590, 571, "Signature verifies", size=36, weight="700"))
+    lines.append(_text(1590, 618, "against transaction data", size=34))
+    lines.append(_text(1590, 744, "Both checks must pass.", size=34, weight="700",
+                       fill="#166534"))
+
+    lines.append(_text(960, 860, "If either check fails, the node rejects the transaction.",
+                       size=38, weight="700", fill="#991b1b"))
+    lines.append(_text(960, 923,
+                       "Changing a signed payment amount or recipient invalidates the signature.",
+                       size=34, fill="#374151"))
+    lines.append(_text(960, 1010,
+                       "A valid signature is necessary but not sufficient: all other transaction rules must also pass.",
+                       size=35, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g11() -> bytes:
+    text = """# G11 — Digital signing and signature verification
+
+## Section
+
+Part II — II.5 Public and private keys
+
+## Purpose
+
+Show how secret signing credentials authorize a particular spend
+while every full node independently checks the authorization
+without possessing the secret. Continue the G10 single-key
+native SegWit pay-to-witness-public-key-hash (P2WPKH) example.
+
+## Talk track
+
+- “The signer prepares to authorize a particular transaction.
+  It uses the private key and a cryptographic digest of the
+  transaction data being signed to create a digital signature.
+  This is not a picture of a handwritten signature.”
+- “The signed transaction includes the transaction details,
+  the public key and the signature. The private key is not
+  sent to the Bitcoin network. In this example the public key
+  and signature are in the input's witness.”
+- “How can a full node know that this signature is from the
+  appropriate key? It independently retrieves the referenced
+  earlier unspent transaction output and checks that the hash
+  of the provided public key matches that output's spending
+  condition. A signature made using just anyone's private key
+  is not sufficient to spend this output.”
+- “The node also calculates the appropriate transaction digest
+  and verifies the signature using the provided public key.
+  It does not need the private key in order to verify the
+  signature.”
+- “For the usual all-outputs signing mode used in this example,
+  changing a payment amount or destination after signing makes
+  the original signature fail verification. The altered
+  transaction would require new authorization.”
+- “Neither the signer nor the miner can exempt a transaction
+  from these rules. Each full node independently checks the
+  spending authorization, as well as the other consensus rules,
+  including the double-spend rules discussed in G07.”
+
+## Diagram reading order
+
+1. The private key and transaction details enter the signing
+   operation, on the left.
+2. The transaction and its public verification material travel
+   to the network; the private key does not.
+3. Follow the two distinct authorization checks on the right:
+   match the public key to the earlier output's condition,
+   then verify the signature against the transaction data.
+4. A failing authorization check makes this spend invalid.
+   Passing both is necessary, but not sufficient.
+
+## Caveats
+
+- The simple single-key example uses native SegWit P2WPKH
+  with an ECDSA signature and SIGHASH_ALL without
+  SIGHASH_ANYONECANPAY. The valid witness has the signature
+  and public key, and the previous output commits to the
+  HASH160 of that key. Different scripts and Taproot
+  output types may require different authorization checks.
+- Bitcoin signatures commit to data selected by the signature
+  hash mode and input type. In this example the signature
+  commits to all transaction outputs (including their amounts
+  and spending conditions); it does not sign every serialized
+  byte of the final transaction. BIP143 defines the digest
+  procedure for this witness version. The verifier reconstructs
+  that digest from the relevant transaction and previous-output
+  data.
+- A valid signature demonstrates cryptographic authorization
+  under the specified key and rules, not the signer's identity,
+  legal title, informed consent or absence of theft. Compromised
+  private keys and signing devices can produce valid signatures.
+  Verify the intended recipient and amount before signing.
+- Other transaction rules still apply, such as the referenced
+  output being unspent and input/output value constraints.
+  Transaction relay also depends on local policy; successful
+  authorization does not guarantee inclusion or confirmation.
+- The depiction assumes correct, secure signing; it is not a
+  claim that every signing program or device protects its
+  secrets. No actual key material or transaction data is shown.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Transactions](https://developer.bitcoin.org/devguide/transactions.html)
+- [BIP141: Segregated Witness](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki)
+- [BIP143: Transaction Signature Verification for Version 0 Witness Program](https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -1323,6 +1490,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G09-notes.md", notes_g09()),
         ("G10.svg", render_g10_svg()),
         ("G10-notes.md", notes_g10()),
+        ("G11.svg", render_g11_svg()),
+        ("G11-notes.md", notes_g11()),
     )
 
 
