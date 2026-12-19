@@ -582,6 +582,134 @@ without introducing a central record keeper.
     return text.encode("utf-8")
 
 
+def render_g06_svg() -> bytes:
+    lines = _svg_header("G06 — Blocks and cryptographic hash linkage")
+    lines.append(_text(960, 90, "G06 — Blocks and cryptographic hash linkage",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145, "Each block records the preceding block's hash. Illustrative hashes.",
+                       size=34, fill="#374151"))
+
+    def link(x1, y1, x2, y2, broken=False):
+        # The arrows indicate the preceding hash value recorded by the next
+        # block, not the direction of the stored previous-hash reference.
+        if broken:
+            mid_x, mid_y = (x1 + x2) // 2, (y1 + y2) // 2
+            lines.append(_line(x1, y1, x1 + 45, y1 - 36,
+                               stroke="#991b1b", stroke_width=4))
+            lines.append(_line(x2 - 45, y2 + 36, x2, y2,
+                               stroke="#991b1b", stroke_width=4))
+            lines.append(_text(mid_x, mid_y + 18, "×", size=60,
+                               weight="700", fill="#991b1b"))
+        else:
+            lines.append(_line(x1, y1, x2, y2, stroke_width=4))
+            lines.append(
+                f'  <polygon points="{x2},{y2} {x2-8},{y2+20} {x2-21},{y2+3}" '
+                'fill="#4b5563"/>'
+            )
+
+    lines.append(_text(100, 210, "Original chain", size=38,
+                       weight="700", anchor="start"))
+    lines.append(_text(100, 575, "After changing Block B's transactions",
+                       size=38, weight="700", anchor="start"))
+
+    for y, altered in ((235, False), (600, True)):
+        link(580, y + 228, 720, y + 115)
+        link(1200, y + 228, 1340, y + 115, broken=altered)
+        blocks = (
+            (100, "Block A", "not shown", "Transactions", "4A2F"),
+            (720, "Block B", "4A2F", "Transactions changed" if altered else "Transactions",
+             "9F20" if altered else "C3D4"),
+            (1340, "Block C", "C3D4", "Transactions", "E5F6"),
+        )
+        for x, label, previous, transactions, current in blocks:
+            changed = altered and label == "Block B"
+            stale = altered and label == "Block C"
+            lines.append(_box(x, y, 480, 270,
+                              fill="#fef2f2" if changed else "#f4f7fb",
+                              stroke="#991b1b" if changed or stale else "#1f2937",
+                              stroke_width=4))
+            lines.append(_text(x + 240, y + 60, label, size=40, weight="700"))
+            lines.append(_text(x + 240, y + 115, f"Previous hash: {previous}",
+                               size=34, weight="700" if stale else "400",
+                               fill="#991b1b" if stale else "#111111"))
+            lines.append(_text(x + 240, y + 170, transactions, size=34,
+                               fill="#991b1b" if changed else "#111111"))
+            lines.append(_line(x + 35, y + 190, x + 445, y + 190, stroke_width=2))
+            lines.append(_text(x + 240, y + 228, f"Block hash: {current}",
+                               size=36, weight="700",
+                               fill="#991b1b" if changed else "#111111"))
+
+    lines.append(_text(960, 956, "Mismatch: Block C still records Block B's old hash.",
+                       size=36, weight="700", fill="#991b1b"))
+    lines.append(_text(960, 1008, "Rewriting a valid chain also requires new proof of work.",
+                       size=36, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g06() -> bytes:
+    text = """# G06 — Blocks and cryptographic hash linkage
+
+## Section
+
+Part II — II.2 Blockchain and distributed nodes
+
+## Purpose
+
+Show how each block records the preceding block's hash and how
+changing a block can invalidate linkage to its successor. Preview
+why proof of work matters for resistance to rewriting history.
+
+## Talk track
+
+- “A block contains transactions and a header. A cryptographic hash
+  is a compact, deterministic digital fingerprint. Bitcoin's block
+  hash is computed from its block header, which includes a commitment
+  to the transactions (the Merkle root) and the previous block hash.”
+- “Read the top row from left to right. Block A's illustrative hash
+  4A2F appears in Block B's previous-hash field. Block B's hash C3D4
+  appears in Block C's previous-hash field.”
+- “In the bottom row, imagine changing the transactions in Block B
+  and recomputing the transaction commitment and header hash.
+  The new illustrative hash is 9F20 instead of C3D4. Block C has not
+  been changed and still records the original C3D4, so the link fails.”
+- “A node also checks the transaction commitment and other consensus
+  rules. Merely changing stored transaction data without updating
+  its commitment would fail validation even before this link check.”
+- “Hash linkage exposes the inconsistency; hashing alone does not
+  prevent someone from recomputing a chain of hashes. To produce
+  a competing valid Bitcoin history, the affected blocks must satisfy
+  the rules and proof-of-work requirements. We will explain cumulative
+  work and confirmations separately.”
+
+## Diagram reading order
+
+1. Read Block A's hash and Block B's recorded previous hash.
+2. Read Block B's hash and Block C's recorded previous hash.
+3. Compare the altered Block B in the lower row with the original.
+4. Locate the mismatch between its new hash and Block C's old reference.
+5. Distinguish hash linkage from proof-of-work resistance to rewriting.
+
+## Caveats
+
+- The short hexadecimal values are illustrative labels, not calculated
+  Bitcoin hashes. Actual Bitcoin block hashes are 256-bit values.
+  Block A is not necessarily the genesis block; its predecessor is
+  outside the illustration.
+- The arrows show where a hash value is recorded; the actual stored
+  reference in a block is to its predecessor.
+- Different data can theoretically share a hash; finding a relevant
+  collision or second preimage is computationally infeasible under
+  the assumed security of the hash function.
+- The lower row illustrates a broken candidate chain, not a valid
+  accepted history. Updating the references is not enough to satisfy
+  transaction validity, proof of work and chain-selection rules.
+- No claim of absolute immutability is made. Confirmations and
+  cumulative proof of work affect the risk of reorganization.
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -594,6 +722,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G04-notes.md", notes_g04()),
         ("G05.svg", render_g05_svg()),
         ("G05-notes.md", notes_g05()),
+        ("G06.svg", render_g06_svg()),
+        ("G06-notes.md", notes_g06()),
     )
 
 

@@ -179,3 +179,10 @@ Ten additional tests verify distinct network responsibilities,
 directional information flows, arrow geometry, accessibility,
 synchronized notes, deterministic regeneration, corruption
 rejection, standalone SVG and frozen G04 preservation.
+
+## M06/G06 conceptual diagram regression tests
+
+Ten additional tests verify intact hash linkage, altered-block
+mismatch detection, illustrative hash labeling, link geometry,
+accessibility, synchronized notes, deterministic regeneration,
+corruption rejection, standalone SVG and frozen G05 preservation.
