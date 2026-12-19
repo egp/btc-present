@@ -1655,6 +1655,185 @@ conservation of value using exact integer satoshis.
     return text.encode("utf-8")
 
 
+def render_g13_svg() -> bytes:
+    lines = _svg_header("G13 — Blockchain, wallet software and hardware signer")
+    lines.append(_text(960, 90, "G13 — Blockchain, wallet software and hardware signer",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145,
+                       "Example: wallet software with a separate hardware signing device.",
+                       size=34, fill="#374151"))
+
+    # Opposing arrows explicitly distinguish observation, authorization
+    # and broadcast. Only public information and signing data move between
+    # these components; the hardware signer's private keys are not exported.
+    def arrow(x1, x2, y, labels):
+        lines.append(_line(x1, y, x2, y, stroke_width=4))
+        rear = x2 - 18 if x2 > x1 else x2 + 18
+        lines.append(f'  <polygon points="{x2},{y} {rear},{y-10} {rear},{y+10}" '
+                     'fill="#4b5563"/>')
+        for i, label in enumerate(reversed(labels)):
+            lines.append(_text((x1 + x2) // 2, y - 28 - 38 * i, label,
+                               size=32, fill="#374151"))
+
+    arrow(515, 735, 425, ("Transaction", "data"))
+    arrow(735, 515, 635, ("Signed", "transaction"))
+    arrow(1185, 1405, 425, ("Unsigned", "transaction"))
+    arrow(1405, 1185, 635, ("Signatures",))
+
+    # Ledger and current UTXO state: the latter is maintained by the full node.
+    lines.append(_box(65, 250, 450, 510, fill="#f4f7fb", stroke="#1f2937"))
+    lines.append(_text(290, 312, "Bitcoin network", size=42, weight="700"))
+    lines.append(_text(290, 359, "Full node", size=34, fill="#374151"))
+    lines.append(_box(90, 392, 400, 132, fill="#ffffff", stroke="#1f2937"))
+    lines.append(_text(290, 441, "Blockchain", size=38, weight="700"))
+    lines.append(_text(290, 489, "Transaction history", size=34))
+    lines.append(_box(90, 555, 400, 132, fill="#ffffff", stroke="#1f2937"))
+    lines.append(_text(290, 604, "UTXO set", size=38, weight="700"))
+    lines.append(_text(290, 652, "Tracks unspent outputs", size=32))
+    lines.append(_text(290, 725, "Ledger and validation", size=32, weight="700"))
+
+    # This wallet is deliberately watch-only, not a general claim about
+    # every software wallet.
+    lines.append(_box(735, 250, 450, 510, fill="#e8f0fb", stroke="#0f172a"))
+    lines.append(_text(960, 312, "Wallet software", size=42, weight="700"))
+    lines.append(_text(960, 359, "Watch-only example", size=34, fill="#374151"))
+    lines.append(_line(765, 387, 1155, 387, stroke_width=2))
+    for y, label in (
+        (442, "Public keys and metadata"),
+        (500, "Calculates balance"),
+        (558, "Builds transactions"),
+        (616, "Broadcasts after signing"),
+    ):
+        lines.append(_text(960, y, label, size=32))
+    lines.append(_text(960, 725, "No private signing keys", size=32, weight="700"))
+
+    # A dedicated signing device protects the credentials and independently
+    # displays the proposed payment for the user's review.
+    lines.append(_box(1405, 250, 450, 510, fill="#fef2f2", stroke="#991b1b"))
+    lines.append(_text(1630, 312, "Hardware signer", size=42, weight="700"))
+    lines.append(_text(1630, 359, "Signing device", size=34, fill="#374151"))
+    lines.append(_line(1435, 387, 1825, 387, stroke_width=2))
+    lines.append(_text(1630, 442, "Protects private keys", size=34, weight="700"))
+    lines.append(_text(1630, 500, "Review recipient, amount", size=32))
+    lines.append(_text(1630, 548, "and fee on the device", size=32))
+    lines.append(_text(1630, 616, "Sign after approval", size=34, weight="700"))
+    lines.append(_text(1630, 725, "Private keys stay here", size=32, weight="700",
+                       fill="#991b1b"))
+
+    lines.append(_text(960, 849,
+                       "The ledger records spendable outputs. The signer holds keys, not bitcoin.",
+                       size=37, weight="700"))
+    lines.append(_text(960, 923,
+                       "The wallet can monitor funds even when the signer is disconnected.",
+                       size=36, fill="#374151"))
+    lines.append(_text(960, 1010,
+                       "Observation does not require private keys. Spending requires authorization.",
+                       size=37, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g13() -> bytes:
+    text = """# G13 — Blockchain, wallet software and hardware signer
+
+## Sections
+
+Part II — II.6 Transactions and wallets; II.7 conceptual
+preparation for hardware signing (screenshots deferred under D56).
+
+## Purpose
+
+Distinguish ledger state from wallet records and signing
+credentials. Show how wallet software can monitor funds and
+prepare transactions while a separate hardware signer
+authorizes spending without exporting the private keys.
+
+## Talk track
+
+- “Where are the bitcoins? The blockchain records transactions
+  and their spending conditions. A full node independently
+  validates its active chain and maintains the resulting
+  unspent transaction output (UTXO) set.”
+- “Wallet software identifies the outputs it can track using
+  its public key information and spending conditions. It uses
+  transaction data to display a calculated balance and history.
+  Those displays are not themselves the funds.”
+- “This example is a watch-only software wallet that uses a
+  separate hardware signer. The software can monitor receipts
+  and prepare transactions without holding private signing
+  keys. Disconnecting the hardware signer does not remove the
+  outputs from the ledger.”
+- “When spending, the software selects inputs and constructs
+  the intended payments, fee and change, as shown in G12.
+  It passes transaction details and the needed signing
+  metadata to the hardware device.”
+- “Review the destination, amount and fee on the device's
+  trusted display before approving the signature. The signer
+  uses its private keys and returns signatures, not the private
+  keys themselves. This is the G11 authorization operation.”
+- “The networked wallet finalizes the transaction after all
+  required authorizations are present and broadcasts it.
+  Full nodes independently check the spending conditions,
+  signatures and every other transaction validity rule.”
+- “Receiving funds or watching the balance does not inherently
+  need a private-key operation. Spending does. A hardware
+  signer can remain disconnected while no spending is needed.”
+- “The hardware contains signing credentials, not physical or
+  digital coins. If the device is lost, recovery depends on
+  the relevant backups and wallet configuration, not on
+  recovering coins from that device.”
+
+## Diagram reading order
+
+1. The network's full node validates the blockchain and
+   maintains the current UTXO set.
+2. Transaction data goes to the watch-only wallet.
+3. An unsigned transaction and associated signing information
+   travel from the wallet to the hardware signer.
+4. After approval, signatures return to the wallet.
+5. The finalized signed transaction is broadcast to the
+   network. Validation and confirmation remain separate.
+
+## Caveats
+
+- The watch-only/hardware-signer division is one wallet
+  architecture, not a description of every wallet. A
+  full-service software wallet may also manage private signing
+  keys and sign locally.
+- A synchronized wallet needs appropriate public key and
+  script information plus access to relevant transaction
+  data. A wallet may use its own full node or a third-party
+  server; the trust and privacy implications differ.
+  Watch-only data such as extended public keys and output
+  descriptors can reveal transaction history and are not
+  necessarily information to publish.
+- A partially signed Bitcoin transaction (PSBT) can include
+  signing metadata as well as the unsigned transaction.
+  Depending on the workflow, a signer may return signatures
+  within a PSBT or return signed transaction data. The
+  diagram abstracts these transport formats.
+- A hardware signer is not necessarily air-gapped, and
+  its protections depend on the device, software, backups,
+  and correct use. Verify payment details and receiving
+  addresses against the intended wallet using a trusted
+  display when available. Watch-only observation and address
+  derivation do not require an ongoing connection to the
+  signer once the relevant public information is configured.
+- Success in signing is not confirmation of the transaction.
+  No actual keys, recovery phrases, production addresses,
+  balances, transaction identifiers or device screenshots
+  appear. The diagram is illustrative and does not assume
+  a live demonstration.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Wallets — signing-only wallets](https://developer.bitcoin.org/devguide/wallets.html#signing-only-wallets)
+- [Bitcoin Developer Guide: Transactions](https://developer.bitcoin.org/devguide/transactions.html)
+- [BIP174: Partially Signed Bitcoin Transaction Format](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -1681,6 +1860,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G11-notes.md", notes_g11()),
         ("G12.svg", render_g12_svg()),
         ("G12-notes.md", notes_g12()),
+        ("G13.svg", render_g13_svg()),
+        ("G13-notes.md", notes_g13()),
     )
 
 

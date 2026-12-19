@@ -235,3 +235,11 @@ satoshi conservation, miner fee and change calculation,
 transaction topology, accessibility, synchronized notes,
 deterministic regeneration, corruption rejection, standalone
 SVG and frozen G11 preservation.
+
+## M06/G13 conceptual diagram regression tests
+
+Ten additional tests verify ledger, watch-only wallet and
+hardware signer responsibilities, independent observation,
+authorization and broadcast flows, directional topology,
+accessibility, synchronized notes, deterministic regeneration,
+corruption rejection, standalone SVG and frozen G12 preservation.
