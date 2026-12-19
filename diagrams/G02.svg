@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G02 — Money versus wealth</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G02 — Money versus wealth</text>
+  <text x="960" y="145" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Money is one kind of asset, not the whole of wealth.</text>
+  <rect x="100" y="205" width="1720" height="695" rx="24" ry="24" fill="#ffffff" stroke="#1f2937" stroke-width="5"/>
+  <text x="960" y="275" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">Assets with economic value</text>
+  <text x="960" y="325" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Things you own or have a financial claim to</text>
+  <rect x="150" y="365" width="765" height="480" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="4"/>
+  <text x="532" y="440" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" text-anchor="middle" fill="#111111">Money</text>
+  <text x="532" y="503" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Generally accepted for payment</text>
+  <text x="532" y="553" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">and used to quote prices</text>
+  <line x1="210" y1="605" x2="855" y2="605" stroke="#4b5563" stroke-width="2"/>
+  <text x="532" y="680" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Currency (notes and coins)</text>
+  <text x="532" y="750" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Spendable bank deposits</text>
+  <rect x="1005" y="365" width="765" height="480" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1388" y="440" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" text-anchor="middle" fill="#111111">Other assets</text>
+  <text x="1388" y="503" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Valuable, but not generally</text>
+  <text x="1388" y="553" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">used to make payments</text>
+  <line x1="1065" y1="605" x2="1710" y2="605" stroke="#4b5563" stroke-width="2"/>
+  <text x="1388" y="670" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Homes and real estate</text>
+  <text x="1388" y="735" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Shares in businesses</text>
+  <text x="1388" y="800" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="400" text-anchor="middle" fill="#111111">Gift cards (restricted use)</text>
+  <text x="960" y="990" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#111111">Net wealth = total value of assets − debts.</text>
+</svg>

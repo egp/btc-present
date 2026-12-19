@@ -128,29 +128,115 @@ Explain that money has three distinct functions:
     return text.encode("utf-8")
 
 
+def render_g02_svg() -> bytes:
+    lines = _svg_header("G02 — Money versus wealth")
+    lines.append(_text(960, 90, "G02 — Money versus wealth", size=44, weight="700"))
+    lines.append(_text(960, 145, "Money is one kind of asset, not the whole of wealth.",
+                       size=34, fill="#374151"))
+
+    # The enclosing box represents assets before subtracting debts.
+    lines.append(_box(100, 205, 1720, 695, fill="#ffffff", stroke_width=5))
+    lines.append(_text(960, 275, "Assets with economic value", size=44, weight="700"))
+    lines.append(_text(960, 325, "Things you own or have a financial claim to",
+                       size=34, fill="#374151"))
+
+    # Money is included in assets rather than opposed to wealth.
+    lines.append(_box(150, 365, 765, 480, fill="#e8f0fb", stroke="#0f172a"))
+    lines.append(_text(532, 440, "Money", size=48, weight="700"))
+    lines.append(_text(532, 503, "Generally accepted for payment", size=36))
+    lines.append(_text(532, 553, "and used to quote prices", size=36))
+    lines.append(_line(210, 605, 855, 605, stroke_width=2))
+    lines.append(_text(532, 680, "Currency (notes and coins)", size=36))
+    lines.append(_text(532, 750, "Spendable bank deposits", size=36))
+
+    # Other assets can have value without being generally accepted money.
+    lines.append(_box(1005, 365, 765, 480))
+    lines.append(_text(1388, 440, "Other assets", size=48, weight="700"))
+    lines.append(_text(1388, 503, "Valuable, but not generally", size=36))
+    lines.append(_text(1388, 553, "used to make payments", size=36))
+    lines.append(_line(1065, 605, 1710, 605, stroke_width=2))
+    lines.append(_text(1388, 670, "Homes and real estate", size=36))
+    lines.append(_text(1388, 735, "Shares in businesses", size=36))
+    lines.append(_text(1388, 800, "Gift cards (restricted use)", size=36))
+
+    lines.append(_text(960, 990, "Net wealth = total value of assets − debts.",
+                       size=40, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g02() -> bytes:
+    text = """# G02 — Money versus wealth
+
+## Section
+
+Part I — I.2 Money versus wealth
+
+## Purpose
+
+Distinguish money from other assets, distinguish currency from money more
+broadly, and introduce net wealth.
+
+## Talk track
+
+- “Money is an asset, but not every asset is money.”
+- “Currency here means circulating notes and coins. Spendable bank deposits
+  are another familiar form of money, even though they are recorded electronically.”
+- “A home or shares in a business can have substantial economic value without
+  being generally accepted as payment at a grocery store.”
+- “A merchant gift card represents a restricted claim on the issuer;
+  it is prepaid purchasing power, not generally accepted money.”
+- “To estimate net wealth, subtract debts from the value of assets.
+  Owning a home with a mortgage is different from owning it free of debt.”
+
+## Diagram reading order
+
+1. Read the enclosing assets box.
+2. Compare the money and other assets boxes; both are inside assets.
+3. Use the examples to distinguish currency from other money and
+   generally accepted money from restricted purchasing power.
+4. Finish with the net wealth formula.
+
+## Caveats
+
+- The boxes are conceptual; their areas do not represent quantities, proportions
+  of anyone's wealth, investment recommendations or relative merits.
+- Money can serve as a store of value imperfectly; other assets can also store
+  value without serving as everyday money.
+- Some assets take time or incur costs to sell. Asset values can change;
+  gift cards depend on issuer terms and solvency.
+- The division is illustrative rather than an exhaustive formal classification.
+  Currency can have broader meanings in other contexts.
+"""
+    return text.encode("utf-8")
+
+
+def _artifacts() -> tuple[tuple[str, bytes], ...]:
+    return (
+        ("G01.svg", render_g01_svg()),
+        ("G01-notes.md", notes_g01()),
+        ("G02.svg", render_g02_svg()),
+        ("G02-notes.md", notes_g02()),
+    )
+
+
 def regenerate(root: Path) -> tuple[Path, ...]:
     diagrams = root / "diagrams"
     diagrams.mkdir(parents=True, exist_ok=True)
 
-    g01_svg = diagrams / "G01.svg"
-    g01_notes = diagrams / "G01-notes.md"
-
-    g01_svg.write_bytes(render_g01_svg())
-    g01_notes.write_bytes(notes_g01())
-    return (g01_svg, g01_notes)
+    outputs = []
+    for filename, content in _artifacts():
+        path = diagrams / filename
+        path.write_bytes(content)
+        outputs.append(path)
+    return tuple(outputs)
 
 
 def check(root: Path) -> None:
-    expected_svg = render_g01_svg()
-    expected_notes = notes_g01()
-
-    actual_svg = (root / "diagrams" / "G01.svg").read_bytes()
-    actual_notes = (root / "diagrams" / "G01-notes.md").read_bytes()
-
-    if actual_svg != expected_svg:
-        raise ValueError("diagrams/G01.svg is not deterministic or not up to date")
-    if actual_notes != expected_notes:
-        raise ValueError("diagrams/G01-notes.md is not deterministic or not up to date")
+    for filename, expected in _artifacts():
+        actual = (root / "diagrams" / filename).read_bytes()
+        if actual != expected:
+            raise ValueError(f"diagrams/{filename} is not deterministic or not up to date")
 
 
 def main() -> None:

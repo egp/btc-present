@@ -151,3 +151,10 @@ Unittest discovery includes the ten G01 tests in
 tests/test_diagrams_g01.py. Conceptual diagrams retain automated
 GREEN regression tests and separate presenter visual approval,
 without a mandatory separate RED checkpoint (D55).
+
+## M06/G02 conceptual diagram regression tests
+
+Ten additional tests verify deterministic generation, conceptual
+labels, nested asset geometry, accessibility metadata, synchronized
+notes, corruption rejection, standalone SVG and preservation of
+the frozen G01 artifacts.

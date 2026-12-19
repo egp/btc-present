@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -67,9 +66,7 @@ class TestDiagramsG01(unittest.TestCase):
     def test_WB_G01_007_corruption_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "diagrams").mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / "diagrams" / "G01.svg", root / "diagrams" / "G01.svg")
-            shutil.copyfile(ROOT / "diagrams" / "G01-notes.md", root / "diagrams" / "G01-notes.md")
+            generate_diagrams.regenerate(root)
             (root / "diagrams" / "G01.svg").write_text("corrupted\n")
             with self.assertRaises(ValueError):
                 generate_diagrams.check(root)
@@ -78,10 +75,10 @@ class TestDiagramsG01(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             outputs = generate_diagrams.regenerate(root)
-            self.assertEqual(
-                tuple(p.relative_to(root).as_posix() for p in outputs),
-                ("diagrams/G01.svg", "diagrams/G01-notes.md"),
-            )
+            relative = tuple(p.relative_to(root).as_posix() for p in outputs)
+            self.assertEqual(relative[:2], ("diagrams/G01.svg", "diagrams/G01-notes.md"))
+            self.assertEqual(len(relative), len(set(relative)))
+            self.assertTrue(all(p.is_file() for p in outputs))
             generate_diagrams.check(root)
 
     def test_WB_G01_009_no_external_dependencies_in_svg(self):
