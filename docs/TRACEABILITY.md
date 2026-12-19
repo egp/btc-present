@@ -10,7 +10,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R04 | I.1, I.8, II.1, II.9; editorial and release review |
 | R05 | M10 Google Slides decks; authoring review |
 | R06 | M12 primary handouts; print and page-count review |
-| R07 | II.7; M07 prepared screenshots |
+| R07 | II.7; M07 deferred under D56; reassess for Part II; no live wallet demonstrations |
 | R08 | II.7; M07 device and privacy review |
 | R09 | I.4; M04 DS01 retained inputs and exact transformations; M05 C01 SVG and interpretation notes complete; presenter visual approval; C02 SVG and interpretation notes complete; presenter visual approval; release review pending |
 | R10 | I.7; M04/M05 sats/USD data and chart |
@@ -29,7 +29,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R23 | I.8, II.8–II.9; Q&A, handouts and risk review |
 | R24 | I.9, II.10; BIBLIOGRAPHY.md; M13 numbered FAQ slides |
 | R25 | Both outlines, learning-objective tables; M14 comprehension review |
-| R26 | I.3, I.7; consistent comparison criteria and trade-offs |
+| R26 | I.3, I.7; consistent comparison criteria and trade-offs; G01 three functions of money, automated tests and presenter visual approval |
 | R27 | I.4, I.7; M04/M05 methodology and chart labeling review; C03 SVG and interpretation notes complete; presenter visual approval; C04 SVG and interpretation notes complete with plain-language bank balance and purchasing-power explanations; presenter visual approval; C05A/C05B SVG and interpretation notes complete; presenter visual approval; C06 SVG and interpretation notes complete; presenter visual approval; C07 SVG and interpretation notes complete; presenter visual approval; C08 SVG and interpretation notes complete with historical quotation, partial-year and licensing disclosures; presenter visual approval; C09 SVG and interpretation notes complete; presenter visual approval; C10 SVG and interpretation notes complete with 2009–2050 display range, exact block heights and approximate calendar years; presenter visual approval; C11 combined issuance SVG and interpretation notes complete; preferred presentation chart (D50); presenter visual approval; C12 M1/M2 SVG and interpretation notes complete with explicit May 2020 M1 definition break; presenter visual approval; C13 M2 growth versus CPI inflation SVG and interpretation notes complete with matched-month methodology and causal limitations; presenter visual approval; C14 nominal federal debt SVG and interpretation notes complete with fiscal-year transition and logarithmic scale; presenter visual approval; C15 inflation-adjusted federal debt SVG and interpretation notes complete with fiscal-year-end CPI alignment and logarithmic scale; presenter visual approval; C16 federal debt-to-GDP SVG and interpretation notes complete with fiscal-year transition and 100% reference line; presenter visual approval; release review pending |
 | R28 | I.8, II.9; Q37 supporting explanation |
 | R29 | I.7; Q08 supplementary answer |

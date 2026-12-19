@@ -24,8 +24,8 @@ Develop two independent, accessible, technically accurate educational presentati
 | M02 | Freeze Part I outline | Presenter approves narrative and 40-minute allocation, including preview of approved Part II; traceability coverage plan established |
 | M04 | Acquire historical data | Sources, acquisition dates, definitions and limitations documented |
 | M05 | Generate charts | Retained inputs, reproducible transformations and automated tests |
-| M06 | Develop diagrams | Technical accuracy and legibility reviewed |
-| M07 | Prepare wallet screenshots | Dedicated test environment; privacy and accuracy reviewed |
+| M06 | Develop G01–G14 diagrams | Automated GREEN tests, technical accuracy and presenter visual approval (D55) |
+| M07 | Prepare wallet screenshots (deferred, D56) | Reconsider for Part II; if reinstated, dedicated test environment and privacy and accuracy review |
 | M08 | Develop Part I slides and speaker notes | Each slide and its notes reviewed together against approved outline and timing |
 | M09 | Develop Part II slides and speaker notes | Each slide and its notes reviewed together against approved outline and timing |
 | M10 | Create Google Slides | Both decks accessible to presenter with corresponding speaker notes |
@@ -58,7 +58,7 @@ Candidate sources: BLS and FRED for CPI; archived early Bitcoin quotations and d
 
 ## Demonstration approach
 
-Use prepared Sparrow Wallet screenshots and a physical Trezor Safe 7. Prefer a dedicated Signet demonstration wallet and label it as test-network Bitcoin with no intended monetary value. Show viewing, receiving, preparing, verifying, signing and broadcasting a transaction, and independently inspecting it. No live transaction is required. Do not use production wallets or reveal signing credentials, wallet identifiers or personal transaction history.
+Wallet screenshots are deferred under D56 and may be reinstated for Part II. Retain the physical Trezor Safe 7 demonstration without exposing production wallets. Prefer a dedicated Signet demonstration wallet and label it as test-network Bitcoin with no intended monetary value. Show viewing, receiving, preparing, verifying, signing and broadcasting a transaction, and independently inspecting it. No live transaction is required. Do not use production wallets or reveal signing credentials, wallet identifiers or personal transaction history.
 
 ## Workflow
 

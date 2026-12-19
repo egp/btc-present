@@ -144,3 +144,10 @@ Unittest discovery verifies DS08 source integrity, exact rational inflation-adju
 ## M05/C16 chart regression tests
 
 Unittest discovery verifies DS08 source integrity, exact published OMB debt-to-GDP ratios, all 82 observations including the 1976 transition quarter, chronological spacing, linear percentage geometry, 100% reference line, distinguishable series, source attribution, synchronized interpretation notes, corruption rejection and preservation of prior chart artifacts.
+
+## M06/G01 conceptual diagram regression tests
+
+Unittest discovery includes the ten G01 tests in
+tests/test_diagrams_g01.py. Conceptual diagrams retain automated
+GREEN regression tests and separate presenter visual approval,
+without a mandatory separate RED checkpoint (D55).

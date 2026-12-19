@@ -52,6 +52,9 @@
 
 | D54 | Withdraw DS09 and C17 from the presentation | Presenter excludes material with unresolved provenance or redistribution concerns. Supersedes D45. D52 and D53 development retained only in the local archive. |
 
+| D55 | Skip separate RED checkpoints for G01–G14; retain automated GREEN tests and presenter visual approval | Conceptual diagram development workflow |
+| D56 | Defer M07 wallet screenshots; reconsider for Part II | Presenter-directed scope reduction; no live wallet demonstrations |
+
 ## Proposed implementation decisions — pending review
 
 | ID | Proposal | Rationale |

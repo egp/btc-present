@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G01 — Three functions of money</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G01 — Three functions of money</text>
+  <text x="960" y="135" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#374151">Money is useful because it performs three different jobs.</text>
+  <rect x="760" y="430" width="400" height="180" rx="24" ry="24" fill="#e8f0fb" stroke="#0f172a" stroke-width="5"/>
+  <text x="960" y="505" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle" fill="#111111">Money</text>
+  <text x="960" y="550" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#374151">A tool for exchange,</text>
+  <text x="960" y="580" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#374151">pricing, and saving</text>
+  <line x1="760" y1="520" x2="470" y2="300" stroke="#4b5563" stroke-width="4"/>
+  <rect x="150" y="180" width="420" height="240" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="360" y="255" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Medium of Exchange</text>
+  <text x="360" y="315" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#111111">Used to buy and sell</text>
+  <text x="360" y="360" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#374151">Example: pay a grocery bill</text>
+  <line x1="1160" y1="500" x2="1440" y2="290" stroke="#4b5563" stroke-width="4"/>
+  <rect x="1330" y="170" width="450" height="240" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1555" y="245" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Unit of Account</text>
+  <text x="1555" y="305" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#111111">Prices are quoted in it</text>
+  <text x="1555" y="350" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#374151">Example: bread costs 3 dollars</text>
+  <line x1="1135" y1="580" x2="1450" y2="770" stroke="#4b5563" stroke-width="4"/>
+  <rect x="1320" y="700" width="480" height="240" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1560" y="775" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#111111">Store of Value</text>
+  <text x="1560" y="835" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#111111">Can carry purchasing power over time</text>
+  <text x="1560" y="880" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#374151">Example: save for next month</text>
+  <text x="960" y="1020" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="middle" fill="#4b5563">A good money usually serves all three functions, but not always equally well.</text>
+</svg>
