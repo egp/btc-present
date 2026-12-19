@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">G08 — Proof of work, chain selection and confirmations</title>
+  <desc id="desc">Audience-facing conceptual diagram for the Bitcoin presentation.</desc>
+  <rect x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+  <text x="960" y="90" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#111111">G08 — Proof of work, chain selection and confirmations</text>
+  <text x="960" y="145" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#374151">Full nodes select the valid chain with the greatest cumulative work.</text>
+  <line x1="600" y1="268" x2="700" y2="268" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="700,268 682,258 682,278" fill="#4b5563"/>
+  <line x1="1220" y1="268" x2="1320" y2="268" stroke="#4b5563" stroke-width="4"/>
+  <polygon points="1320,268 1302,258 1302,278" fill="#4b5563"/>
+  <rect x="80" y="185" width="520" height="165" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="340" y="235" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Miners search</text>
+  <text x="340" y="282" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Try many header hashes</text>
+  <text x="340" y="321" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">until hash ≤ target</text>
+  <rect x="700" y="185" width="520" height="165" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="960" y="235" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Miners propose a block</text>
+  <text x="960" y="282" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Successful hash meets target</text>
+  <text x="960" y="321" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Proof is easy to check</text>
+  <rect x="1320" y="185" width="520" height="165" rx="24" ry="24" fill="#e8f0fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1580" y="235" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Full nodes verify</text>
+  <text x="1580" y="282" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Check proof of work</text>
+  <text x="1580" y="321" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">and every consensus rule</text>
+  <text x="80" y="415" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="start" fill="#111111">Competing valid branches — each new block contributes 1 illustrative work unit</text>
+  <line x1="330" y1="612" x2="435" y2="552" stroke="#4b5563" stroke-width="4"/>
+  <line x1="330" y1="700" x2="435" y2="812" stroke="#4b5563" stroke-width="4"/>
+  <rect x="80" y="575" width="250" height="170" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="205" y="640" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">Common</text>
+  <text x="205" y="690" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">block</text>
+  <rect x="435" y="475" width="265" height="155" rx="24" ry="24" fill="#ecfdf5" stroke="#166534" stroke-width="4"/>
+  <text x="567" y="527" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Block A1</text>
+  <text x="567" y="571" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">Payment here</text>
+  <text x="567" y="610" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">+1 work unit</text>
+  <line x1="700" y1="552" x2="790" y2="552" stroke="#4b5563" stroke-width="4"/>
+  <rect x="790" y="475" width="265" height="155" rx="24" ry="24" fill="#ecfdf5" stroke="#166534" stroke-width="4"/>
+  <text x="922" y="527" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Block A2</text>
+  <text x="922" y="584" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">+1 work unit</text>
+  <line x1="1055" y1="552" x2="1145" y2="552" stroke="#4b5563" stroke-width="4"/>
+  <rect x="1145" y="475" width="265" height="155" rx="24" ry="24" fill="#ecfdf5" stroke="#166534" stroke-width="4"/>
+  <text x="1277" y="527" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Block A3</text>
+  <text x="1277" y="584" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">+1 work unit</text>
+  <rect x="1490" y="475" width="350" height="155" rx="24" ry="24" fill="#ecfdf5" stroke="#166534" stroke-width="4"/>
+  <text x="1665" y="531" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">3 work units</text>
+  <text x="1665" y="587" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#166534">Selected</text>
+  <rect x="435" y="735" width="265" height="155" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="567" y="787" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Block B1</text>
+  <text x="567" y="844" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">+1 work unit</text>
+  <line x1="700" y1="812" x2="790" y2="812" stroke="#4b5563" stroke-width="4"/>
+  <rect x="790" y="735" width="265" height="155" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="922" y="787" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">Block B2</text>
+  <text x="922" y="844" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="400" text-anchor="middle" fill="#111111">+1 work unit</text>
+  <rect x="1490" y="735" width="350" height="155" rx="24" ry="24" fill="#f4f7fb" stroke="#1f2937" stroke-width="4"/>
+  <text x="1665" y="791" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="700" text-anchor="middle" fill="#111111">2 work units</text>
+  <text x="1665" y="847" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="400" text-anchor="middle" fill="#111111">Valid, not selected</text>
+  <text x="922" y="689" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#166534">Payment: 3 confirmations (its block + 2 following)</text>
+  <text x="960" y="1005" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="middle" fill="#111111">More confirmations reduce reversal risk, but do not guarantee finality.</text>
+</svg>

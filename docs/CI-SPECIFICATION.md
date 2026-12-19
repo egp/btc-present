@@ -194,3 +194,11 @@ successive-block UTXO validation, independent full-node
 enforcement, validation sequence geometry, synchronized notes,
 deterministic regeneration, corruption rejection, standalone SVG
 and frozen G06 preservation.
+
+## M06/G08 conceptual diagram regression tests
+
+Ten additional tests verify proof-of-work responsibilities,
+cumulative-work comparisons, chain selection, confirmation
+counting, branch geometry, synchronized notes, deterministic
+regeneration, corruption rejection, standalone SVG and
+frozen G07 preservation.

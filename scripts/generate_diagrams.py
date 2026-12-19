@@ -860,6 +860,160 @@ unspent transaction output set (UTXO set).
     return text.encode("utf-8")
 
 
+def render_g08_svg() -> bytes:
+    lines = _svg_header("G08 — Proof of work, chain selection and confirmations")
+    lines.append(_text(960, 90, "G08 — Proof of work, chain selection and confirmations",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145, "Full nodes select the valid chain with the greatest cumulative work.",
+                       size=34, fill="#374151"))
+
+    def arrow(x1, y, x2):
+        lines.append(_line(x1, y, x2, y, stroke_width=4))
+        lines.append(
+            f'  <polygon points="{x2},{y} {x2-18},{y-10} {x2-18},{y+10}" '
+            'fill="#4b5563"/>'
+        )
+
+    # Mining search, block proposal, independent rule enforcement.
+    for x1, x2 in ((600, 700), (1220, 1320)):
+        arrow(x1, 268, x2)
+    for x, title, first, second in (
+        (80, "Miners search", "Try many header hashes", "until hash ≤ target"),
+        (700, "Miners propose a block", "Successful hash meets target", "Proof is easy to check"),
+        (1320, "Full nodes verify", "Check proof of work", "and every consensus rule"),
+    ):
+        lines.append(_box(x, 185, 520, 165, fill="#e8f0fb" if x == 1320 else "#f4f7fb"))
+        lines.append(_text(x + 260, 235, title, size=37, weight="700"))
+        lines.append(_text(x + 260, 282, first, size=32))
+        lines.append(_text(x + 260, 321, second, size=32))
+
+    lines.append(_text(80, 415,
+                       "Competing valid branches — each new block contributes 1 illustrative work unit",
+                       size=36, weight="700", anchor="start"))
+
+    # A common ancestor and two illustrative valid branches.
+    # The common work cancels when comparing the branches.
+    lines.append(_line(330, 612, 435, 552, stroke_width=4))
+    lines.append(_line(330, 700, 435, 812, stroke_width=4))
+    lines.append(_box(80, 575, 250, 170, fill="#f4f7fb"))
+    lines.append(_text(205, 640, "Common", size=37, weight="700"))
+    lines.append(_text(205, 690, "block", size=37, weight="700"))
+
+    work_per_block = 1
+    branches = (
+        ("A", 475, ("A1", "A2", "A3")),
+        ("B", 735, ("B1", "B2")),
+    )
+    totals = {name: len(blocks) * work_per_block for name, _, blocks in branches}
+    for name, y, blocks in branches:
+        for i, label in enumerate(blocks):
+            x = 435 + 355 * i
+            if i:
+                lines.append(_line(x - 90, y + 77, x, y + 77, stroke_width=4))
+            lines.append(_box(x, y, 265, 155,
+                              fill="#ecfdf5" if name == "A" else "#f4f7fb",
+                              stroke="#166534" if name == "A" else "#1f2937"))
+            lines.append(_text(x + 132, y + 52, f"Block {label}", size=36, weight="700"))
+            if label == "A1":
+                lines.append(_text(x + 132, y + 96, "Payment here", size=32))
+                lines.append(_text(x + 132, y + 135, f"+{work_per_block} work unit", size=32))
+            else:
+                lines.append(_text(x + 132, y + 109, f"+{work_per_block} work unit", size=32))
+
+        selected = totals[name] == max(totals.values())
+        lines.append(_box(1490, y, 350, 155,
+                          fill="#ecfdf5" if selected else "#f4f7fb",
+                          stroke="#166534" if selected else "#1f2937"))
+        lines.append(_text(1665, y + 56, f"{totals[name]} work units",
+                           size=37, weight="700"))
+        lines.append(_text(1665, y + 112, "Selected" if selected else "Valid, not selected",
+                           size=34, weight="700" if selected else "400",
+                           fill="#166534" if selected else "#111111"))
+
+    confirmations = len(branches[0][2])  # A1 is the containing block.
+    lines.append(_text(922, 689,
+                       f"Payment: {confirmations} confirmations (its block + {confirmations - 1} following)",
+                       size=34, weight="700", fill="#166534"))
+    lines.append(_text(960, 1005,
+                       "More confirmations reduce reversal risk, but do not guarantee finality.",
+                       size=36, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g08() -> bytes:
+    text = """# G08 — Proof of work, chain selection and confirmations
+
+## Section
+
+Part II — II.3 Mining and double-spending
+
+## Purpose
+
+Explain the mining search, independent validation, cumulative-work
+chain selection and the meaning of confirmations.
+
+## Talk track
+
+- “A miner searches for a block header whose cryptographic hash,
+  interpreted as a number, is at or below the target. Changing the
+  header lets the miner try a different hash. Most attempts fail;
+  there is no guaranteed completion time.”
+- “A successful hash is inexpensive for another computer to check.
+  A smaller target generally requires more attempts. The block
+  must also satisfy every other applicable consensus rule; proof
+  of work does not make invalid transactions valid.”
+- “Two valid blocks may extend the same predecessor, producing
+  competing branches. Each full node independently selects the
+  valid chain with the greatest cumulative proof of work among
+  the chains it knows; this is not a vote by node count.”
+- “The diagram assigns one illustrative work unit to each new
+  block. The common ancestor's work is shared and cancels in
+  the comparison. Branch A adds three units; branch B adds two.
+  A is selected in this example; B is valid but not selected.”
+- “The example payment appears in block A1. Its containing block
+  counts as one confirmation; A2 and A3 add one each, so it has
+  three confirmations in the selected chain.”
+- “Replacing that confirmed payment would require a competing
+  valid history that overtakes the selected chain in cumulative
+  work. More confirmations generally make reversal harder under
+  the usual security assumptions; they do not guarantee finality.”
+
+## Diagram reading order
+
+1. Trace miner search, block proposal and full-node validation.
+2. Start at the shared ancestor and follow the two valid branches.
+3. Compare cumulative work added after the common block.
+4. Count A1, A2 and A3 to explain the three confirmations.
+5. Emphasize that a valid but unselected branch could later gain work.
+
+## Caveats
+
+- The work units are illustrative, not measured hashes, hashrate,
+  elapsed time, energy, or actual block-chain work values. A block's
+  contribution to chainwork is derived from its proof-of-work target,
+  not the actual number of failed hashes or the successful hash's
+  exact value. More blocks need not mean more cumulative work.
+- The example assumes both branches have passed all consensus
+  checks and have the same work per new block. Invalid chains
+  are never selected merely because of claimed work.
+- Competing branches may temporarily have equal work or be known
+  to different nodes. Nodes can temporarily disagree about the tip.
+- A transaction outside the selected chain has no confirmations in
+  that chain. A reorganization can remove or change confirmations.
+- The diagram does not quantify probabilities or prescribe a
+  confirmation threshold. Reversal risk depends on network and
+  adversarial conditions, among other factors.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Block Chain](https://developer.bitcoin.org/devguide/block_chain.html)
+- [Bitcoin Core: proof-of-work target](https://github.com/bitcoin/bitcoin/blob/master/src/pow.h)
+- [Bitcoin Core: block connection and validation](https://github.com/bitcoin/bitcoin/blob/master/src/validation.cpp)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -876,6 +1030,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G06-notes.md", notes_g06()),
         ("G07.svg", render_g07_svg()),
         ("G07-notes.md", notes_g07()),
+        ("G08.svg", render_g08_svg()),
+        ("G08-notes.md", notes_g08()),
     )
 
 
