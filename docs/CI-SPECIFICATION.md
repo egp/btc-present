@@ -210,3 +210,11 @@ adoption, independent consensus-rule enforcement, contrasting
 validation outcomes, branch geometry, synchronized notes,
 deterministic regeneration, corruption rejection, standalone
 SVG and frozen G08 preservation.
+
+## M06/G10 conceptual diagram regression tests
+
+Ten additional tests verify distinct private-key, public-key and
+receiving-address roles, forward derivation, address-type scope,
+security caveats, accessibility, layout geometry, synchronized
+notes, deterministic regeneration, corruption rejection,
+standalone SVG and frozen G09 preservation.

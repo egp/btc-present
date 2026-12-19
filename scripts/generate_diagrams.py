@@ -1169,6 +1169,138 @@ and independent full-node enforcement.
     return text.encode("utf-8")
 
 
+def render_g10_svg() -> bytes:
+    lines = _svg_header("G10 — Private keys, public keys and Bitcoin addresses")
+    lines.append(_text(960, 90, "G10 — Private keys, public keys and Bitcoin addresses",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145,
+                       "Example: a single-key receiving address using native SegWit key-hash.",
+                       size=34, fill="#374151"))
+
+    # Derivation arrows, not payments. This specific address type encodes
+    # a public-key hash; other Bitcoin address types differ.
+    for x1, x2 in ((505, 740), (1180, 1415)):
+        y = 485
+        lines.append(_line(x1, y, x2, y, stroke_width=4))
+        lines.append(
+            f'  <polygon points="{x2},{y} {x2-18},{y-10} {x2-18},{y+10}" '
+            'fill="#4b5563"/>'
+        )
+
+    for x, title, rows, status, fill, stroke in (
+        (65, "Private key", ("Secret number", "Used to sign", "spending transactions"),
+         "KEEP SECRET", "#fef2f2", "#991b1b"),
+        (740, "Public key", ("Derived from private key", "Used to verify", "digital signatures"),
+         "NOT SECRET", "#e8f0fb", "#0f172a"),
+        (1415, "Receiving address", ("Encodes a", "public-key hash",
+                                     "Payment destination"),
+         "SHARE TO RECEIVE", "#ecfdf5", "#166534"),
+    ):
+        lines.append(_box(x, 300, 440, 380, fill=fill, stroke=stroke, stroke_width=4))
+        lines.append(_text(x + 220, 371, title, size=42, weight="700"))
+        lines.append(_line(x + 35, 398, x + 405, 398, stroke_width=2))
+        for j, row in enumerate(rows):
+            lines.append(_text(x + 220, 456 + 49 * j, row, size=34))
+        lines.append(_text(x + 220, 635, status, size=33, weight="700", fill=stroke))
+
+    lines.append(_text(622, 410, "Elliptic-curve", size=32, fill="#374151"))
+    lines.append(_text(622, 450, "math", size=32, fill="#374151"))
+    lines.append(_text(1297, 410, "Hash and", size=32, fill="#374151"))
+    lines.append(_text(1297, 450, "encode", size=32, fill="#374151"))
+
+    lines.append(_text(960, 795, "Forward derivation is easy.",
+                       size=40, weight="700"))
+    lines.append(_text(960, 853,
+                       "Recovering the private key from the public key is computationally infeasible",
+                       size=35, weight="700"))
+    lines.append(_text(960, 900, "with known classical methods.",
+                       size=35, weight="700"))
+    lines.append(_text(960, 1010, "Share the receiving address — never the private key or recovery words.",
+                       size=36, weight="700", fill="#991b1b"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g10() -> bytes:
+    text = """# G10 — Private keys, public keys and Bitcoin addresses
+
+## Section
+
+Part II — II.5 Public and private keys
+
+## Purpose
+
+Distinguish the secret authorization credential, its public
+verification key and a receiving address. Illustrate derivation
+for one common single-key Bitcoin address type.
+
+## Talk track
+
+- “A private key is a secret number in a permitted range. A wallet
+  or signing device uses securely generated secret material to
+  create or derive private keys. A private key is not a resettable
+  website password.”
+- “Elliptic-curve mathematics derives the corresponding public
+  key from the private key. Creating the public key is easy for
+  someone with the private key. Recovering that private key from the
+  public key is computationally infeasible with known classical
+  methods, assuming sound cryptography and secure key generation.”
+- “The private key is used to make a digital signature; the public
+  key is used to verify it. Correct signing does not require
+  disclosing the private key.”
+- “A receiving address is not the same thing as the public key.
+  For this native SegWit pay-to-witness-public-key-hash example
+  (P2WPKH), hash the public key and encode the witness program in
+  the checksummed Bech32 address format.”
+- “The payer uses the address to construct an output with the
+  corresponding spending condition. Bitcoin remains represented
+  by transaction outputs in the ledger; the address is not an
+  account containing coins.”
+- “Share the intended receiving address when receiving a payment.
+  Never share the private key or recovery words. Public information
+  alone does not give the ability to create the required signature.”
+
+## Diagram reading order
+
+1. Start with the private key and its secret status.
+2. Follow the forward derivation to the public verification key.
+3. Follow the hash and encoding step to the example receiving address.
+4. Emphasize the computationally one-way relationship and distinct
+   roles of signing, verification and receiving.
+
+## Caveats
+
+- This diagram is specifically a single-key native SegWit key-hash
+  example. Other address types may encode script hashes, different
+  witness programs or an output public key; addresses are not
+  universally hashes of a single public key.
+- In the depicted P2WPKH case, the witness program is the 20-byte
+  HASH160 (RIPEMD-160 of SHA-256) of the serialized public key.
+  Bech32 encoding adds a network prefix, witness version and
+  checksum. Encoding itself is reversible; it is not encryption.
+- Bitcoin private keys are scalars in the secp256k1 group range,
+  not arbitrary passwords; wallets may derive multiple keys from
+  a single backup. Recovery words can protect or reconstruct
+  signing credentials and must be kept secret.
+- The public key and address are not signing secrets, but sharing
+  or reusing public information can reduce privacy. An address
+  should be checked against the intended recipient and network.
+- The computational claim assumes current classical cryptographic
+  security, not mathematical impossibility or protection against
+  every future technology or compromised device.
+- No actual keys, recovery material, addresses or transaction
+  identifiers are included in the illustration.
+
+## Technical references
+
+- [Bitcoin Developer Guide: Wallets](https://developer.bitcoin.org/devguide/wallets.html)
+- [BIP141: Segregated Witness](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki)
+- [BIP173: Bech32 addresses](https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki)
+- [BIP350: Bech32m addresses](https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki)
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
@@ -1189,6 +1321,8 @@ def _artifacts() -> tuple[tuple[str, bytes], ...]:
         ("G08-notes.md", notes_g08()),
         ("G09.svg", render_g09_svg()),
         ("G09-notes.md", notes_g09()),
+        ("G10.svg", render_g10_svg()),
+        ("G10-notes.md", notes_g10()),
     )
 
 
