@@ -158,3 +158,10 @@ Ten additional tests verify deterministic generation, conceptual
 labels, nested asset geometry, accessibility metadata, synchronized
 notes, corruption rejection, standalone SVG and preservation of
 the frozen G01 artifacts.
+
+## M06/G03 conceptual diagram regression tests
+
+Ten additional tests verify distinct concepts, aligned questions
+and examples, layout geometry, accessibility metadata, synchronized
+notes, deterministic regeneration, corruption rejection, standalone
+SVG and preservation of the frozen G02 artifacts.

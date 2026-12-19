@@ -211,12 +211,116 @@ broadly, and introduce net wealth.
     return text.encode("utf-8")
 
 
+def render_g03_svg() -> bytes:
+    lines = _svg_header("G03 — Ownership, custody, possession and control")
+    lines.append(_text(960, 90, "G03 — Ownership, custody, possession and control",
+                       size=44, weight="700"))
+    lines.append(_text(960, 145, "Four different questions about the same asset.",
+                       size=34, fill="#374151"))
+
+    # Headings for aligned comparisons.
+    lines.append(_text(120, 230, "Concept", size=34, weight="700", anchor="start"))
+    lines.append(_text(520, 230, "Key question", size=34, weight="700", anchor="start"))
+    lines.append(_text(1185, 230, "Your car at a repair shop", size=34,
+                       weight="700", anchor="start"))
+
+    rows = (
+        ("Ownership", ("Who has legal ownership", "of the asset?"),
+         ("You own the car.",)),
+        ("Custody", ("Who is entrusted with", "safekeeping?"),
+         ("The shop looks after", "the car.")),
+        ("Possession", ("Who physically holds", "the asset?"),
+         ("The shop physically", "holds the car.")),
+        ("Control", ("Who can actually use,", "move or transfer it?"),
+         ("A mechanic with the key", "can move the car.")),
+    )
+
+    for i, (label, question, example) in enumerate(rows):
+        y = 260 + 165 * i
+        lines.append(_box(90, y, 1740, 145,
+                          fill="#e8f0fb" if i % 2 == 0 else "#f4f7fb",
+                          stroke_width=2, rx=18, ry=18))
+        lines.append(_line(485, y + 18, 485, y + 127, stroke_width=2))
+        lines.append(_line(1150, y + 18, 1150, y + 127, stroke_width=2))
+        lines.append(_text(120, y + 87, label, size=40, weight="700", anchor="start"))
+        for j, line in enumerate(question):
+            lines.append(_text(520, y + 62 + j * 43, line,
+                               size=36, anchor="start"))
+        first_y = y + 84 if len(example) == 1 else y + 62
+        for j, line in enumerate(example):
+            lines.append(_text(1185, first_y + j * 43, line,
+                               size=36, anchor="start"))
+
+    lines.append(_text(960, 1000, "Practical control does not establish legal ownership.",
+                       size=38, weight="700"))
+    lines.append("</svg>")
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def notes_g03() -> bytes:
+    text = """# G03 — Ownership, custody, possession and control
+
+## Section
+
+Part I — I.5 Where is wealth stored?
+
+## Purpose
+
+Distinguish four concepts that can apply to the same asset. Use the
+familiar example of an owner's car left at a repair shop; then connect
+the distinctions to tangible assets and financial records.
+
+## Talk track
+
+- “You still own your car when you leave it at a repair shop.”
+- “Custody asks who is entrusted with looking after the car.”
+- “Possession asks who physically holds it. The shop has both custody
+  and physical possession in this example.”
+- “Control asks who can practically use, move or transfer an asset.
+  A mechanic with the working key can move the car; that ability
+  alone does not give the mechanic ownership or unlimited permission.”
+- “These roles can coincide or be divided among different people.
+  The ability to act may depend on contracts, permissions or systems.”
+- “For real estate, occupancy, legal title and the practical ability
+  to enter or use a property are not necessarily the same.”
+- “A bank deposit is normally a claim on a bank, not a pile of specific
+  banknotes held aside for you. You can request payments subject to
+  the account's terms; the bank administers the account and executes
+  eligible payments.”
+- “With Bitcoin, the ability to authorize a spend is distinct from
+  legal entitlement to the funds. We will return to custody and
+  signing authority later.”
+
+## Diagram reading order
+
+1. Read ownership and custody: legal rights versus safekeeping.
+2. Read possession: physical holding in the car example.
+3. Read control: practical ability to act.
+4. Emphasize that the terms are related but not interchangeable.
+
+## Caveats
+
+- The repair-shop comparison is illustrative, not a statement about
+  the legal terms or liabilities of every repair arrangement.
+- Physical possession does not map literally to intangible financial
+  claims or distributed ledger records.
+- Custody arrangements, ownership rights and practical control can vary.
+  A person's ability to authorize a transaction does not by itself
+  prove legal ownership.
+- The diagram does not describe the attendees' holdings or recommend
+  any custody arrangement.
+"""
+    return text.encode("utf-8")
+
+
 def _artifacts() -> tuple[tuple[str, bytes], ...]:
     return (
         ("G01.svg", render_g01_svg()),
         ("G01-notes.md", notes_g01()),
         ("G02.svg", render_g02_svg()),
         ("G02-notes.md", notes_g02()),
+        ("G03.svg", render_g03_svg()),
+        ("G03-notes.md", notes_g03()),
     )
 
 

@@ -22,7 +22,7 @@ Maps all 41 approved requirements to intended content, process controls or accep
 | R16 | M07/M14/M18 privacy review; local gate CI09 (limited screening) |
 | R17 | I.1, II.1; editorial review of slides, handouts and links |
 | R18 | M10/M12/M14 legibility, contrast and grayscale print review |
-| R19 | I.2, I.5; ownership and custody comparison |
+| R19 | I.2, I.5; G03 ownership, custody, possession and control comparison; automated tests and presenter visual approval; supports LO-I-06 |
 | R20 | I.6, II.2, II.4; node-count and trust-model review |
 | R21 | I.7, II.3, II.4; Q14/Q35 supplementary slides |
 | R22 | II.5–II.8; I.7 introductory treatment |
