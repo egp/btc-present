@@ -251,3 +251,11 @@ key pairs, recovery thresholds, key-loss and compromise
 conditions, configuration requirements, layout geometry,
 accessibility, synchronized notes, deterministic regeneration,
 corruption rejection, standalone SVG and frozen G13 preservation.
+
+## M08 Part I opening
+
+Unittest discovery checks I.1-01 and I.1-02 in part-1/I.1.md against the
+approved I.1 time allocation. It rejects missing or reordered IDs, mismatched
+note headings, empty required content and invalid timing. Presenter review
+checks meaning, spoken pacing and transitions. M10/M11 cover the rendered
+deck and its notes. This check covers only the opening.

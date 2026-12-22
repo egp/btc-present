@@ -54,6 +54,7 @@
 
 | D55 | Skip separate RED checkpoints for G01–G14; retain automated GREEN tests and presenter visual approval | Conceptual diagram development workflow |
 | D56 | Defer M07 wallet screenshots; reconsider for Part II | Presenter-directed scope reduction; no live wallet demonstrations |
+| D57 | Skip separate RED checkpoints for remaining presentation work. Reserve RED/GREEN for coding tasks. | Presenter direction after M06. Retain automated tests, local GREEN, presenter review, commit and remote CI. |
 
 ## Proposed implementation decisions — pending review
 
