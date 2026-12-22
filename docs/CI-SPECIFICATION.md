@@ -259,3 +259,12 @@ approved I.1 time allocation. It rejects missing or reordered IDs, mismatched
 note headings, empty required content and invalid timing. Presenter review
 checks meaning, spoken pacing and transitions. M10/M11 cover the rendered
 deck and its notes. This check covers only the opening.
+
+## M08 Part I money versus wealth
+
+Unittest discovery checks five ordered I.2 slide and note pairs, nonempty
+screen text, objective, delivery text, transition and sources, an I.2
+objective ID and an external reference per pair, and positive durations
+totaling the approved outline allocation. Corruption tests exercise these
+checks offline. Citation accuracy, conceptual coverage, projected readability
+and actual pacing require human review.
